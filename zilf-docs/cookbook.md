@@ -67,6 +67,7 @@
 <==? .X 1>  ;  True
 <SET X (1 2 3)>
 <==? .X (1 2 3)>  ;  False
+<==? "Hello" "Hello">  ;  True (in ZILF, unlike classic MDL)
 ```
 
 
@@ -74,6 +75,50 @@
 ```zil
 <=? 1 1>  ;  TRUE
 <=? 1 2 1>  ;  TRUE
+```
+
+
+### ADD-TELL-TOKENS
+```zil
+;  Example (zillib 0.9 tokens)
+<ADD-TELL-TOKENS
+    T *                  <PRINT-DEF .X>
+    A *                  <PRINT-INDEF .X>
+    CT *                 <PRINT-CDEF .X>
+    CA *                 <PRINT-CINDEF .X>
+    NOUN-PHRASE *        <PRINT-NOUN-PHRASE .X>
+    OBJSPEC *            <PRINT-OBJSPEC .X>
+    SYNTAX-LINE *        <PRINT-SYNTAX-LINE .X>
+    WORD *               <PRINT-WORD .X>
+    MATCHING-WORD * * *  <PRINT-MATCHING-WORD .X .Y .Z>>
+```
+
+
+### AGAIN
+```zil
+;  MDL example with automatic PROG activation
+<DEFINE TEST-AUTO-ACT ()
+    <PROG ((X 0))
+        <SET X <+ .X 1>>
+        <PRIN1 .X>
+        <COND (<=? .X 5> <RETURN T>)>
+        <AGAIN>>>
+
+;  Z-code example restarting a ROUTINE (X keeps value without default)
+<ROUTINE TEST-AGAIN-1 ("AUX" X)
+    <SET X <+ .X 1>>
+    <TELL N .X " ">
+    <COND (<=? .X 5> <RETURN>)>
+    <AGAIN>>
+;  <TEST-AGAIN-1>  ;  "1 2 3 4 5"
+
+;  Z-code example restarting a named BIND block
+<ROUTINE TEST-AGAIN-3 ()
+    <BIND ACT1 ((X 0))
+        <SET X <+ .X 1>>
+        <TELL N .X " ">
+        <COND (<=? .X 5> <RETURN>)>
+        <AGAIN .ACT1>>>
 ```
 
 
@@ -118,6 +163,15 @@
 ```
 
 
+### APPLYTYPE
+```zil
+<NEWTYPE WINNER LIST>
+<APPLYTYPE WINNER>  ;  #FALSE
+<APPLYTYPE WINNER <FUNCTION (W "TUPLE" T) (!.W !.T)>>
+<#WINNER (A B C) <+ 1 2> q>  ;  (A B C 3 q)
+```
+
+
 ### ASCII
 ```zil
 <ASCII !\A>  ;  65
@@ -138,6 +192,17 @@
 
 <TEST>  ;  X is not assigned.
 <TEST 1>  ; X is assigned.
+```
+
+
+### ASSOCIATIONS
+```zil
+;  Put all ASOCs in a LIST
+<PROG ((A <ASSOCIATIONS>))
+    <COND (<NOT .A> '())
+          (T (.A !<MAPF ,LIST
+              <FUNCTION () <COND (<SET A <NEXT .A>> .A)
+                                 (T <MAPSTOP>)>>>))>>
 ```
 
 
@@ -787,6 +852,10 @@ A  ;  5
 ### FILE-FLAGS
 ```zil
 <FILE-FLAGS CLEAN-STACK? MDL-ZIL?>
+
+<FILE-FLAGS MDL-ZIL?>
+<SETG X 123>  ;  Compiles as GLOBAL
+<DEFINE MDL-ZIL-TEST () <TELL N ,X CR>>  ;  Compiles as ROUTINE
 ```
 
 
@@ -805,6 +874,24 @@ A  ;  5
 <DEFINE INC-FORM (A) 
     <FORM SET .A <FORM + 1 <FORM LVAL .A>>>> 
 <INC-FORM X>  ;  <SET X <+ 1 .X>>
+```
+
+
+### FUNCTION
+```zil
+<<FUNCTION (X1 X2) <+ .X1 .X2>> 5 4>  ;  9
+
+<SETG SQUARE <FUNCTION (X) <* .X .X>>>
+<SQUARE 5>  ;  25
+
+<SETG POWER-TO <FUNCTION ACT (X "OPT" (Y 2))
+    <COND (<=? .Y 0> <RETURN 1 .ACT>)>
+    <REPEAT ((Z 1) (I 0))
+        <SET Z <* .Z .X>>
+        <SET I <+ .I 1>>
+        <COND (<=? .I .Y> <RETURN .Z>)>>>>
+<POWER-TO 2 3>  ;  8
+<POWER-TO 3 0>  ;  1
 ```
 
 
@@ -838,6 +925,17 @@ A  ;  5
 ```zil
 <GC>  ;  T
 <GC 0 T 5>  ;  T
+```
+
+
+### GDECL
+```zil
+<GDECL (X) FIX>
+<GDECL (X) <OR FIX STRING>>
+<GDECL (X) <LIST FIX ANY FIX>>       ;  At least 3 elements
+<GDECL (X) !<LIST FIX ANY FIX>>      ;  Exactly 3 elements
+<GDECL (X) <LIST [3 FIX]>>
+<GDECL (X) <LIST [OPT FIX] [REST FIX]>>
 ```
 
 
@@ -1302,6 +1400,8 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
 ```zil
 <SET X 1>
 <N==? .X 1>  ;  False
+<SET X (1 2 3)>
+<N==? .X (1 2 3)>  ;  True
 ```
 
 
@@ -2197,11 +2297,17 @@ THEI   <THEI-PRINT>>
 
 ### VERSION?
 ```zil
-<VERSION? 
-  (ZIP <ROUTINE RTN-ZIP () ...>) 
-  (XZIP <ROUTINE RTN-XZIP () ...>) 
-  (ELSE <ROUTINE RTN-OTHER () ...>) 
- >
+;  Compile-time (outside ROUTINE)
+<VERSION?
+  (ZIP <ROUTINE RTN-ZIP () ...>)
+  (XZIP <ROUTINE RTN-XZIP () ...>)
+  (ELSE <ROUTINE RTN-OTHER () ...>)>
+
+;  Runtime (inside ROUTINE)
+<VERSION?
+  (ZIP <SET X 1> <SET Y 1>)
+  (XZIP <SET X 2> <SET Y 2>)
+  (ELSE <SET X 3> <SET Y 2>)>
 ```
 
 
@@ -2304,6 +2410,7 @@ THEI   <THEI-PRINT>>
 <==? .X 1>  ;  True
 <SET X (1 2 3)>
 <==? .X (1 2 3)>  ;  False
+<==? "Hello" "Hello">  ;  True (in ZILF, unlike classic MDL)
 ```
 
 
@@ -2311,6 +2418,34 @@ THEI   <THEI-PRINT>>
 ```zil
 <=? 1 1>  ;  TRUE
 <=? 1 2 1>  ;  TRUE
+```
+
+
+### AGAIN
+```zil
+;  MDL example with automatic PROG activation
+<DEFINE TEST-AUTO-ACT ()
+    <PROG ((X 0))
+        <SET X <+ .X 1>>
+        <PRIN1 .X>
+        <COND (<=? .X 5> <RETURN T>)>
+        <AGAIN>>>
+
+;  Z-code example restarting a ROUTINE (X keeps value without default)
+<ROUTINE TEST-AGAIN-1 ("AUX" X)
+    <SET X <+ .X 1>>
+    <TELL N .X " ">
+    <COND (<=? .X 5> <RETURN>)>
+    <AGAIN>>
+;  <TEST-AGAIN-1>  ;  "1 2 3 4 5"
+
+;  Z-code example restarting a named BIND block
+<ROUTINE TEST-AGAIN-3 ()
+    <BIND ACT1 ((X 0))
+        <SET X <+ .X 1>>
+        <TELL N .X " ">
+        <COND (<=? .X 5> <RETURN>)>
+        <AGAIN .ACT1>>>
 ```
 
 
@@ -3133,6 +3268,8 @@ THEI   <THEI-PRINT>>
 ```zil
 <SET X 1>
 <N==? .X 1>  ;  False
+<SET X (1 2 3)>
+<N==? .X (1 2 3)>  ;  True
 ```
 
 
@@ -3615,11 +3752,17 @@ MDL/Zapf: <SETG MYVAR 42>  ;  Store 42 in global atom MYVAR
 
 ### VERSION?
 ```zil
-<VERSION? 
-  (ZIP <ROUTINE RTN-ZIP () ...>) 
-  (XZIP <ROUTINE RTN-XZIP () ...>) 
-  (ELSE <ROUTINE RTN-OTHER () ...>) 
- >
+;  Compile-time (outside ROUTINE)
+<VERSION?
+  (ZIP <ROUTINE RTN-ZIP () ...>)
+  (XZIP <ROUTINE RTN-XZIP () ...>)
+  (ELSE <ROUTINE RTN-OTHER () ...>)>
+
+;  Runtime (inside ROUTINE)
+<VERSION?
+  (ZIP <SET X 1> <SET Y 1>)
+  (XZIP <SET X 2> <SET Y 2>)
+  (ELSE <SET X 3> <SET Y 2>)>
 ```
 
 
@@ -3681,6 +3824,17 @@ MDL/Zapf: <SETG MYVAR 42>  ;  Store 42 in global atom MYVAR
 
 
 ## Parser System
+
+### ADD-WORD
+```zil
+<SETG NEW-PARSER? T>
+<COMPILATION-FLAG WORD-FLAGS-IN-TABLE T>
+<COMPILATION-FLAG ONE-BYTE-PARTS-OF-SPEECH <>>
+<ADD-WORD FOO NOUN <> 12345>
+<ADD-WORD BAR PREP>
+<SYNONYM BAR BAZ>
+```
+
 
 ### ADJ-SYNONYM
 ```zil
