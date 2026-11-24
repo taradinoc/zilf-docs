@@ -57,7 +57,9 @@ MDL and Z-code built-in predicate that returns true if value is 1, otherwise fal
 ### ==?
 **Usage:** `<==? value1 value2>`
 
-MDL and Z-code predicate that returns TRUE if value1 and value2 are the same object (or equal to any subsequent argument in Z-code), otherwise FALSE.
+MDL and Z-code predicate that returns TRUE if value1 and value2 are the same object (same pointer for structured types, same type and value for unstructured types; in Z-code, compares value1 against value2..valueN), otherwise FALSE.
+
+> **Note:** ZILF defines "the same object" more loosely than classic MDL: STRINGs are ==? if they contain the same text, and LVALs/GVALs are ==? if they refer to the same ATOM.
 
 **History:** Zapf syntax: EQUAL?, Inform syntax: je
 
@@ -78,6 +80,13 @@ MDL and Z-code predicate that returns TRUE if value1 and value2 are of the same 
 **Usage:** `<ADD-TELL-TOKENS {pattern form} ...>`
 
 ZIL library function that adds new pattern and form definitions to the current TELL-TOKENS for use in TELL.
+
+Each pattern starts with either a single ATOM (other than *) or a LIST of ATOMs defining synonyms. Patterns may optionally include placeholders to match and capture parameter values:
+* * matches and captures any value.
+* An ADECL whose left side is * (e.g., *:FIX) matches and captures any value matching the DECL pattern on the right.
+* A GVAL (e.g., ,PRSO) matches that exact GVAL without capturing it.
+
+Each pattern is followed by a FORM inserted in place of the TELL token when matched. Form elements must be ATOM, FIX, STRING, FALSE, LVAL, GVAL, or an empty FORM, and the form must contain one positional LVAL placeholder for each captured parameter in order.
 
 ---
 
@@ -143,7 +152,9 @@ Z-code built-in function (<APPLY routine values ...>) that calls a Z-machine rou
 ### APPLYTYPE
 **Usage:** `<APPLYTYPE atom [handler]>`
 
-MDL built-in function that tells the TYPE atom how it should be applied in a FORM, or returns the active handler if called without handler.
+MDL built-in function that tells the TYPE atom how it should be applied in a FORM. If called without a handler, returns the currently active handler, or FALSE if none is set.
+
+> **Note:** It is possible to replace the handler even on predefined TYPEs. See EVALTYPE, NEWTYPE, and PRINTTYPE.
 
 ---
 
@@ -181,7 +192,9 @@ Z-code built-in predicate (<ASSIGNED? name>) that tests if an optional argument 
 ### ASSOCIATIONS
 **Usage:** `<ASSOCIATIONS>`
 
-MDL built-in function that returns the first ASOC entry in the association chain, or FALSE if empty.
+MDL built-in function that gives access to the association chain, returning the first ASOC entry in the chain or FALSE if the chain is empty. Each ASOC entry contains three elements: ITEM, INDICATOR, and VALUE.
+
+> **Note:** Note that ZILF adds new associations at the end of the chain rather than at the top as classic MDL does. See AVALUE, GETPROP, INDICATOR, ITEM, NEXT, and PUTPROP.
 
 ---
 
@@ -702,7 +715,12 @@ MDL built-in function that performs the first EVAL of the value. In case the val
 ### FILE-FLAGS
 **Usage:** `<FILE-FLAGS {CLEAN-STACK? | MDL-ZIL? | SENTENCE-ENDS? | ZAP-TO-SOURCE-DIRECTORY?} ...>`
 
-ZIL library function that sets per-file compilation flags (CLEAN-STACK?, MDL-ZIL?, SENTENCE-ENDS?, ZAP-TO-SOURCE-DIRECTORY?).
+ZIL library function that sets per-file compilation flags. Calling <FILE-FLAGS> with no arguments clears all flags.
+
+* CLEAN-STACK?: Generates extra code to remove unneeded values from the stack (prevents stack overflow at the cost of slightly larger code).
+* MDL-ZIL?: Treats top-level SETG as GLOBAL and DEFINE as ROUTINE (while SETG20 and DEFINE20 retain MDL semantics).
+* SENTENCE-ENDS?: Version 6 only; treats two spaces after a period or question mark as a sentence end in TELL (a space followed by an embedded newline produces two spaces instead of collapsing).
+* ZAP-TO-SOURCE-DIRECTORY?: Ignored by ZILF.
 
 ---
 
@@ -743,7 +761,15 @@ ZIL library predicate.
 
 **Alternative Usage:** `#FUNCTION ([activation] arg-list [decl] expressions ...)`
 
-MDL built-in function that creates an applicable FUNCTION object taking an argument list, optional declarations, and body expressions.
+MDL built-in function that creates an applicable FUNCTION object. When called, it evaluates all expressions in order and returns the result of the last expression.
+
+The arg-list may contain required arguments and these special tokens (in order):
+* "BIND": Followed by an ATOM bound to the caller's ENVIRONMENT.
+* "OPT" (alias "OPTIONAL"): Optional arguments, optionally given default values as 2-element lists (name default).
+* "ARGS": Followed by an ATOM bound to a LIST of all remaining unevaluated arguments (mutually exclusive with "TUPLE").
+* "TUPLE": Followed by an ATOM bound to a TUPLE of all remaining evaluated arguments (mutually exclusive with "ARGS").
+* "AUX" (alias "EXTRA"): Local variables, optionally initialized via (name default).
+* "NAME" (alias "ACT"): Followed by an ATOM naming the function's activation (equivalent to placing activation before arg-list).
 
 ---
 
@@ -809,7 +835,16 @@ MDL built-in function.
 ### GDECL
 **Usage:** `<GDECL (atoms ...) decl ...>`
 
-MDL built-in function that declares the type/structure pattern for the global values of the listed ATOMs.
+MDL built-in function that declares the type/structure pattern for the global values of the listed ATOMs, pairing one or more (atoms ...) lists with decl patterns.
+
+A decl pattern may contain:
+* A TYPE name, or <PRIMTYPE type> to match any type with that primitive type.
+* ANY (any type), STRUCTURED (<STRUCTURED? x> is true), APPLICABLE (<APPLICABLE? x> is true), or a QUOTEd ATOM (=? match).
+* Structure patterns: <structure patterns ...> (at least these elements) or segment !<structure patterns ...> (exact length, no extra elements).
+* Repetition and optional groups inside structures: [number patterns ...], [REST patterns ...] (must be last), and [OPT patterns ...] (only [REST ...] may follow).
+* Compound alternatives: <OR decl ...>.
+
+> **Note:** See DECL?, DECL-CHECK, GET-DECL, and PUT-DECL for checking and aliasing declaration patterns.
 
 ---
 
@@ -1297,7 +1332,9 @@ ZIL library function that defines an atom with value that will never be changed.
 ### N==?
 **Usage:** `<N==? value1 value2>`
 
-MDL and Z-code predicate that returns false if value1 and value2 are the same object, otherwise true. Opposite of ==?.
+MDL and Z-code predicate that returns FALSE if value1 and value2 are the same object (or in Z-code, if value1 equals any of value2..valueN), otherwise TRUE. Opposite of ==?.
+
+> **Note:** ZILF defines "the same object" more loosely than classic MDL (strings with equal text and LVALs/GVALs referencing the same ATOM are considered ==?). See ==?.
 
 ---
 
@@ -2260,16 +2297,16 @@ Version 8
 ### VERSION?
 **Usage:** `<VERSION? (version-spec body ...) ...>`
 
-ZIL library predicate that tells the compiler to use different code-blocks depending on the setting of VERSION. 
+ZIL library predicate (outside ROUTINE) and Z-code conditional (inside ROUTINE) that selects different code blocks depending on the Z-machine VERSION (at runtime inside a routine, checked against header ZVERSION bytes 0-1).
 
-The version-spec can be:
-* 3 (ZIP) 
-* 4 (EZIP) 
-* 5 (XZIP) 
-* 6 (YZIP) 
-* 7 
-* 8 
-* ELSE/T
+Valid version-spec values:
+* 3 (ZIP)
+* 4 (EZIP)
+* 5 (XZIP)
+* 6 (YZIP)
+* 7
+* 8
+* ELSE / T
 
 ---
 
