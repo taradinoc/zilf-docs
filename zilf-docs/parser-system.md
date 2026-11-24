@@ -6,7 +6,11 @@
 ### ADD-WORD
 **Usage:** `<ADD-WORD atom-or-string [part-of-speech] [value] [flags]>`
 
-ZIL parser library function (used with NEW-PARSER? T) that adds a word to the vocabulary with optional part-of-speech, value, and flags.
+ZIL parser library function that adds a word to the vocabulary with optional part-of-speech, value, and flags. Requires the Version 6 new parser (<SETG NEW-PARSER? T>).
+
+To use ADD-WORD, the game must define bootstrap structures and functions: CLASSIFIED/CLASSIFICATIONS (global LIST of parts of speech), GET-CLASSIFICATION (FUNCTION returning a part-of-speech ID), DEFSTRUCT VERB-DATA, DEFSTRUCT VWORD, and a SET-DEFSTRUCT-FILE-DEFAULTS setup call. Two compilation flags control vocabulary layout: WORD-FLAGS-IN-TABLE (creates WORD-FLAG-TABLE) and ONE-BYTE-PARTS-OF-SPEECH (1-byte vs. 2-byte classification field).
+
+> **Note:** Note that zillib (ZILF's standard library) does not support the new parser. Infocom used the new parser in Arthur, Shogun, Zork Zero, Abyss, and Restaurant. Common word flags include FIRST-PERSON (8), PLURAL-FLAG (16), SECOND-PERSON (32), THIRD-PERSON (64), PRESENT-TENSE (256), PAST-TENSE (512), FUTURE-TENSE (1024), and POSSESSIVE (16384).
 
 ---
 
