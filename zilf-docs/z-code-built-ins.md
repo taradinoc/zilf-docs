@@ -57,7 +57,9 @@ MDL and Z-code built-in predicate that returns true if value is 1, otherwise fal
 ### ==?
 **Usage:** `<==? value1 value2>`
 
-MDL and Z-code predicate that returns TRUE if value1 and value2 are the same object (or equal to any subsequent argument in Z-code), otherwise FALSE.
+MDL and Z-code predicate that returns TRUE if value1 and value2 are the same object (same pointer for structured types, same type and value for unstructured types; in Z-code, compares value1 against value2..valueN), otherwise FALSE.
+
+> **Note:** ZILF defines "the same object" more loosely than classic MDL: STRINGs are ==? if they contain the same text, and LVALs/GVALs are ==? if they refer to the same ATOM.
 
 **History:** Zapf syntax: EQUAL?, Inform syntax: je
 
@@ -949,7 +951,9 @@ Move object1 to be the first child of object2. Children of object1 move with it.
 ### N==?
 **Usage:** `<N==? value1 value2>`
 
-MDL and Z-code predicate that returns false if value1 and value2 are the same object, otherwise true. Opposite of ==?.
+MDL and Z-code predicate that returns FALSE if value1 and value2 are the same object (or in Z-code, if value1 equals any of value2..valueN), otherwise TRUE. Opposite of ==?.
+
+> **Note:** ZILF defines "the same object" more loosely than classic MDL (strings with equal text and LVALs/GVALs referencing the same ATOM are considered ==?). See ==?.
 
 ---
 
@@ -1649,16 +1653,16 @@ Z-code built-in function that returns true if sum($0040:PLENTH (byte 26-27 in he
 ### VERSION?
 **Usage:** `<VERSION? (version-spec body ...) ...>`
 
-ZIL library predicate that tells the compiler to use different code-blocks depending on the setting of VERSION. 
+ZIL library predicate (outside ROUTINE) and Z-code conditional (inside ROUTINE) that selects different code blocks depending on the Z-machine VERSION (at runtime inside a routine, checked against header ZVERSION bytes 0-1).
 
-The version-spec can be:
-* 3 (ZIP) 
-* 4 (EZIP) 
-* 5 (XZIP) 
-* 6 (YZIP) 
-* 7 
-* 8 
-* ELSE/T
+Valid version-spec values:
+* 3 (ZIP)
+* 4 (EZIP)
+* 5 (XZIP)
+* 6 (YZIP)
+* 7
+* 8
+* ELSE / T
 
 ---
 
