@@ -95,6 +95,14 @@ zilf:zapfSyntax rdf:type owl:DatatypeProperty ;
                 rdfs:comment "Equivalent ZAPF assembler mnemonic."@en .
 
 
+###  http://example.org/zilf/zMachineVersionRange
+zilf:zMachineVersionRange rdf:type owl:DatatypeProperty ;
+                          rdfs:domain zilf:LanguageConstruct ;
+                          rdfs:range xsd:string ;
+                          rdfs:label "Z-machine version range"@en ;
+                          rdfs:comment "Human-readable or version-specific support range when support varies by version or ZILF context."@en .
+
+
 ###  http://example.org/zilf/zilfIgnored
 zilf:zilfIgnored rdf:type owl:DatatypeProperty ;
                  rdfs:domain zilf:LanguageConstruct ;
@@ -257,7 +265,8 @@ zilf:ADD-WORD rdf:type owl:NamedIndividual ,
                     zilf:ParserDirective ;
            skos:broader zilf:ParserSystem ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:NEW-ADD-WORD ;
+           skos:related zilf:NEW-ADD-WORD ,
+                        zilf:VOC ;
            skos:definition """ZIL parser library function that adds a word to the vocabulary with optional part-of-speech, value, and flags. Requires the Version 6 new parser (<SETG NEW-PARSER? T>).
 
 To use ADD-WORD, the game must define bootstrap structures and functions: CLASSIFIED/CLASSIFICATIONS (global LIST of parts of speech), GET-CLASSIFICATION (FUNCTION returning a part-of-speech ID), DEFSTRUCT VERB-DATA, DEFSTRUCT VWORD, and a SET-DEFSTRUCT-FILE-DEFAULTS setup call. Two compilation flags control vocabulary layout: WORD-FLAGS-IN-TABLE (creates WORD-FLAG-TABLE) and ONE-BYTE-PARTS-OF-SPEECH (1-byte vs. 2-byte classification field)."""@en ;
@@ -324,6 +333,7 @@ Z-code built-in function (<AGAIN [activation]>) that restarts a BIND, DO, PROG, 
         <TELL N .X " ">
         <COND (<=? .X 5> <RETURN>)>
         <AGAIN .ACT1>>>"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<AGAIN [activation]>"@en .
 
 
@@ -334,6 +344,7 @@ zilf:ALLTYPES rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
               skos:broader zilf:CoreFunctions ;
               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/TYPE?> ;
               skos:definition "MDL built-in function that returns a VECTOR containing the ATOMs which can currently be returned by TYPE or PRIMTYPE."@en ;
               skos:prefLabel "<ALLTYPES>"@en .
 
@@ -347,6 +358,9 @@ zilf:AND rdf:type owl:NamedIndividual ,
          skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/AND?> ,
+                        zilf:NOT ,
+                        zilf:OR ;
          skos:definition "MDL built-in function that is a boolean AND. Requires that all expressions evaluate to true to return true. Exits on the first expression that evaluates to false (rest of expressions are not evaluated)."@en ;
          skos:editorialNote "Because 0 is considered false and all other values are considered true inside a routine AND returns 0 if one expression is false or the value of the last expression if all expressions are true. Because false is its own TYPE outside a routine AND returns #FALSE if one of the expressions is false or the value of the last expression if all expressions are true."@en ;
          skos:example """<AND <=? 1 1> <N=? 1 2>>  ;  True
@@ -354,6 +368,7 @@ zilf:AND rdf:type owl:NamedIndividual ,
 <SET X <AND 1 2 3 0 4>>  ;  X is set to 4 (outside routine in MDL) or 0 (inside routine in Z-code)
 <SET X <AND 1 2 3 <> 4>>  ;  X is set to #FALSE
 <SET X <AND 1 4 3 2>>  ;  X is set to 2"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
          skos:prefLabel "<AND expressions...>"@en .
 
 
@@ -371,6 +386,7 @@ zilf:ANDB rdf:type owl:NamedIndividual ,
            skos:example """<ANDB 33 96>  ;  32
 <ANDB 33 96 64>  ;  0"""@en ;
            zilf:aliasOf zilf:BAND ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<ANDB numbers ...>"@en .
 
 
@@ -392,6 +408,7 @@ Z-code built-in function (<APPLY routine values ...>) that calls a Z-machine rou
 <APPLY <GET ,MYROUTINES 1> .X>  ;  <ROUTINE1 .X>
 <APPLY <GET ,MYROUTINES 2> .X>  ;  <ROUTINE2 .X>
 <APPLY <GETP .OBJECT ,P?ACTION>>  ;  Call ACTION-routine on OBJECT"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<APPLY routine values...>"@en .
 
 
@@ -402,6 +419,8 @@ zilf:APPLYTYPE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:EVALTYPE ,
+                        zilf:PRINTTYPE ;
            skos:definition "MDL built-in function that tells the TYPE atom how it should be applied in a FORM. If called without a handler, returns the currently active handler, or FALSE if none is set."@en ;
            skos:editorialNote "It is possible to replace the handler even on predefined TYPEs. See EVALTYPE, NEWTYPE, and PRINTTYPE."@en ;
            skos:example """<NEWTYPE WINNER LIST>
@@ -418,6 +437,7 @@ zilf:ASCII rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:STRING ;
            skos:definition "MDL built-in function that converts a number to a character or a character to a number."@en ;
            skos:example """<ASCII !\\A>  ;  65
 <ASCII 65>  ;  !\\A"""@en ;
@@ -472,6 +492,7 @@ zilf:ATOM rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:PNAME ;
           skos:definition "MDL built-in that returns a newly created ATOM with pname (string). The ATOM is not on any OBLIST and therefore has the trailer !-#FALSE () attached to it."@en ;
           skos:example """<ATOM \"FOO\">  ;  FOO!-#FALSE ()
 <==? <ATOM \"FOO\"> <ATOM \"FOO\">>  ;  #FALSE"""@en ;
@@ -485,6 +506,8 @@ zilf:AVALUE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:INDICATOR ,
+                        zilf:ITEM ;
             skos:definition "MDL built-in function that returns the value part from an asoc entry, of TYPE ASOC, in the ASSOCIATION chain."@en ;
             skos:editorialNote "See ASSOCIATIONS, GETPROP, INDICATOR, ITEM, NEXT and PUTPROP."@en ;
             skos:example """<DEFINE LAST-ASOC ()
@@ -507,6 +530,8 @@ zilf:BACK rdf:type owl:NamedIndividual ,
           skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:SUBSTRUC ,
+                        zilf:TOP ;
           skos:definition """MDL built-in function (<BACK array [count]>) that moves count elements back in a VECTOR or STRING array.
 
 Z-code built-in function (<BACK table [bytes]>) that returns table with address moved bytes back (or aliases SUB for numbers). If the count moves past the start of the table no error is raised. Default value for bytes is 1. 
@@ -515,6 +540,7 @@ Note that this is not a copy of the table, it is pointing to the same table with
           skos:example """<GLOBAL TBL1 <TABLE 1 2 3 4>>  ;  TBL1 = [1 2 3 4]
 <GLOBAL TBL2 <REST ,TBL1 4>>  ;  TBL2 = [3 4] Move 4 because WORD-table!
 <SETG TBL2 <BACK ,TBL2 2>>  ;  TBL2 = [2 3 4]"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
           skos:prefLabel "<BACK table [bytes]>"@en .
 
 
@@ -606,6 +632,7 @@ Z-code built-in (<BIND [activation] (bindings...) expressions...>): Inside a ROU
     <PRINC \" END\">
 >
 <TEST-BIND-AS-REPEAT>  ;  \"START 123 END\""""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
           skos:prefLabel "<BIND [activation] (bindings ...) [decl] expressions ...>"@en .
 
 
@@ -642,7 +669,13 @@ zilf:BLOCK rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:ENDBLOCK ;
+           skos:related zilf:ENDBLOCK ,
+                        <http://example.org/zilf/OBLIST?> ,
+                        zilf:INSERT ,
+                        zilf:LOOKUP ,
+                        zilf:MOBLIST ,
+                        zilf:REMOVE ,
+                        zilf:ROOT ;
            skos:definition "MDL built-in function that  pushes current binding of the local ATOM OBLIST and rebinds it with the LIST of oblist supplied as argument and returns the new <LVAL OBLIST>. Usually you want <ROOT> as the last oblist in LIST. <ENDBLOCK> then restores the local ATOM OBLIST to its previous value."@en ;
            skos:example """<SETG FOO 111>
 <SET BAR 222>
@@ -725,6 +758,7 @@ zilf:BUZZ rdf:type owl:NamedIndividual ,
                     zilf:ParserDirective ;
           skos:broader zilf:ParserSystem ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:SYNTAX ;
           skos:definition "ZIL parser library function that creates words in the vocabulary with the part-of-speech BUZZ."@en ;
           skos:editorialNote "These are words that can be ignored by the parser or have special handling in the parser."@en ;
           skos:example """<BUZZ A AN AND ANY ALL EVERY EVERYTHING BUT EXCEPT OF ONE
@@ -905,6 +939,7 @@ zilf:CHTYPE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:NEWTYPE ;
            skos:altLabel "#type value"@en ;
            skos:definition "MDL built-in function that returns a new object with TYPE type and the same data part as value, provided their PRIMTYPE matches."@en ;
            skos:example """<CHTYPE !\\A FIX>  ;  65
@@ -919,6 +954,7 @@ zilf:CLEAR rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
            skos:broader zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:SPLIT ;
            skos:definition "Clears window with given window-number. If window-number is -1 it unsplit all windows and then clears the resulting window. If window-number is -2 it clears all windows without unsplitting."@en ;
            skos:editorialNote "ZILF supports CLEAR in versions 4-."@en ;
            skos:example "<CLEAR 0>  ;  Clears window 0 (the \"main\"-window)"@en ;
@@ -936,6 +972,7 @@ zilf:CLOSE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OPEN ;
            skos:definition "MDL built-in function that closes the channel opened by OPEN and returns the channel."@en ;
            skos:editorialNote "See READSTRING for and example of CLOSE."@en ;
            skos:prefLabel "<CLOSE channel>"@en .
@@ -977,6 +1014,9 @@ zilf:COMPILATION-FLAG rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                       skos:broader zilf:CoreFunctions ;
                       skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:COMPILATION-FLAG-DEFAULT ,
+                        zilf:COMPILATION-FLAG-VALUE ,
+                        zilf:IFFLAG ;
                       skos:definition """ZIL library function that defines a COMPILATION-FLAG named atom-or-string initialized to value. If no value is supplied it defaults to TRUE. The name of the flag can either be an ATOM or a STRING whose text becomes the ATOM. 
 
 The flag can then be read by COMPILATION-FLAG-VALUE or used as a condition in 
@@ -996,6 +1036,7 @@ zilf:COMPILATION-FLAG-DEFAULT rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                               skos:broader zilf:CoreFunctions ;
                               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:COMPILATION-FLAG ;
                               skos:definition """ZIL library function that defines a COMPILATION-FLAG named atom-or-string initialized to value. If no value is supplied it defaults to TRUE. The name of the flag can either be an ATOM or a STRING whose text becomes the ATOM. 
 
 The flag can then be read by COMPILATION-FLAG-VALUE or used as a condition in IFFLAG."""@en ;
@@ -1016,6 +1057,7 @@ zilf:COMPILATION-FLAG-VALUE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                             skos:broader zilf:CoreFunctions ;
                             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:COMPILATION-FLAG ;
                             skos:definition "ZIL library function that returns the value of the COMPILATION-FLAG atom-or-string. If no atom-or-string is defined it returns FALSE."@en ;
                             skos:example """<COMPILATION-FLAG MYFLAG 123>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  123
@@ -1084,6 +1126,7 @@ MDL built-in (<COND (condition body ...) ...>): Outside a ROUTINE, evaluates eac
   (<=? .SWITCH 3>
     <TELL \"Variable SWITCH = 3\" CR>)
 >"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
           skos:prefLabel "<COND (condition expressions...)...>"@en .
 
 
@@ -1094,6 +1137,7 @@ zilf:CONS rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:LIST ;
           skos:definition "MDL built-in function that adds first to the front of list, without copying list, and returns the resulting LIST. References to list are not affected."@en ;
           skos:editorialNote "CONS means \"construct\"."@en ;
           skos:example """<CONS 1 (2 3)>  ;  (1 2 3)
@@ -1172,6 +1216,7 @@ zilf:CURGET rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
             skos:broader zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:CURSET ;
             skos:definition "CURGET puts the current cursor row in record 0 and current cursor column in record 1 of the supplied table.Both row and column are WORD (16-bit)."@en ;
             skos:editorialNote "ZILF supports CURGET in versions 4-."@en ;
             skos:example """<GLOBAL CURTABLE <TABLE 0 0>>
@@ -1194,12 +1239,14 @@ zilf:CURSET rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
             skos:broader zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:CURGET ;
             skos:altLabel "<CURSET row column [window-number]>  ;  \"Versions: 6-\""@en ;
             skos:definition "CURSET moves the cursor to row and column in the current window (or supplied window-number)."@en ;
             skos:editorialNote "ZILF supports CURSET in versions 4-."@en ;
             skos:example "<CURSET 1 1>  ;  Move cursor to upper left corner in current window"@en ;
             skos:historyNote "In versions 4-5 it is only possible to move the cursor in the upper window (window-number = 1). In versions 6-, if row is -1 then the cursor is turned off (-2 turns it back on)."@en ;
            zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4-5 (upper window only), 6- (window arg & cursor -1/-2)"^^xsd:string ;
             skos:prefLabel "<CURSET row column>  ;  \"Versions: 4-5\""@en .
 
 
@@ -1477,6 +1524,7 @@ zilf:DECL-CHECK rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                 skos:broader zilf:CoreFunctions ;
                 skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GDECL ;
                 skos:definition "MDL built-in function that turns off or on type declaration checking. It is initially on."@en ;
                 skos:example """<DECL-CHECK <>>
 <GDECL (FOO) FIX>
@@ -1537,7 +1585,9 @@ zilf:DEFINE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:DEFINE20 ;
+           skos:related zilf:DEFINE20 ,
+                        zilf:DEFMAC ,
+                        zilf:FUNCTION ;
             skos:definition "MDL built-in function that  assigns the global variable name with a FUNCTION. See FUNCTION for an explanation of activation, arg-list, decl and expressions."@en ;
             skos:editorialNote "<DEFINE name ...> is equivalent to <SETG name #FUNCTION ...> with the exception that DEFINE protects from overwriting a name with a new FUNCTION (this behaviour can be changed by setting REDEFINE to true, instead of false)."@en ;
             skos:example """<DEFINE MYADD (X1 X2) <+ .X1 .X2>>
@@ -1657,6 +1707,8 @@ zilf:DEFMAC rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:DEFINE ,
+                        zilf:EXPAND ;
             skos:definition "MDL built-in function that  has the same syntax as DEFINE, but defines a MACRO instead of a FUNCTION. A MACRO is evaluated two times, the first evaluation inserts the arguments in the MACRO and creates an object that is evaluated during the second evaluation. The first evaluation is done at “top-level”, in other words during compilation. EXPAND is used to perform the first evaluation."@en ;
             skos:editorialNote "Note that two identical calls to a MACRO always generate the same result from the first evaluation."@en ;
             skos:example """<DEFMAC INC (ATM \"OPTIONAL\" (N 1))
@@ -1675,6 +1727,8 @@ zilf:DEFSTRUCT rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                skos:broader zilf:CoreFunctions ;
                skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:NEWTYPE ,
+                        zilf:SET-DEFSTRUCT-FILE-DEFAULTS ;
                skos:definition """MDL built-in function that creates abstract record structures and creates an user-defined TYPE. In practice DEFSTRUCT builds a couple of MACROs that can be used to create and access instances of the structure.
 
 type-name is the name of the new structure-type. There will also be a new TYPE with type-name and the MACRO, MAKE-[type-name] is created that can be used to create new instances of this new TYPE.
@@ -1834,6 +1888,8 @@ zilf:DIRECTIONS rdf:type owl:NamedIndividual ,
                     zilf:ParserDirective ;
                 skos:broader zilf:ParserSystem ;
                 skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MAP-DIRECTIONS ,
+                        zilf:SYNTAX ;
                 skos:definition "ZIL parser library function that creates words in the vocabulary with the part-of-speech DIRECTION."@en ;
                 skos:editorialNote "DIRECTIONS are often defined in the parser and the order is usually tightly tied to the parser. Be careful if you change these. You can use DIR-SYNONYM if you, for example, want to add FORE, AFT, PORT and STARBOARD."@en ;
                 skos:example "<DIRECTIONS NORTH SOUTH EAST WEST NE NW SE SW IN OUT UP DOWN>"@en ;
@@ -1885,6 +1941,8 @@ Later versions can format output text to width (number of characters if width is
             skos:historyNote "Zapf syntax: DIROUT, Inform syntax: output_stream"@en ;
            zilf:zapfSyntax "DIROUT"^^xsd:string ;
            zilf:informSyntax "output_stream"^^xsd:string ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:zMachineVersionRange "1-5 (2 args), 6- (3 args with width)"^^xsd:string ;
             skos:prefLabel "<DIROUT stream-number [table]>  ;  Versions -5"@en .
 
 
@@ -1920,6 +1978,7 @@ zilf:DIV rdf:type owl:NamedIndividual ,
            skos:historyNote "Zapf syntax: DIV, Inform syntax: div"@en ;
            zilf:zapfSyntax "DIV"^^xsd:string ;
            zilf:informSyntax "div"^^xsd:string ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "</ numbers ...>"@en .
 
 
@@ -2084,6 +2143,7 @@ The behavior of DO depends on the syntax used for each part. If the third value 
         <TELL " " N .I>>
       
     <CRLF>>"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
         skos:prefLabel "<DO (name start end [step]) [(END expressions ...)] expressions ...>"@en .
 
 
@@ -2194,6 +2254,7 @@ zilf:ENTRY rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:PACKAGE ;
            skos:definition "MDL package system that creates/moves one or more ATOMs to the external OBLIST in a PACKAGE. ENTRY is only valid inside a PACKAGE, if it's used outside an error is raised."@en ;
            skos:editorialNote "See PACKAGE, RENTRY, USE, USE-WHEN."@en ;
            skos:example """<REMOVE ANSWER>  ;  \"Secure that ATOM not on any OBLIST\"
@@ -2268,6 +2329,7 @@ zilf:EVAL rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:FORM ;
           skos:definition "MDL built-in function that evaluates value (usually a FORM created by FORM or QUOTE)."@en ;
           skos:editorialNote "It is possible to supply an environment for EVAL. This tells EVAL from which environment. EVAL should take variable bindings. See The MDL Programming Language, chap. 9.7 for more about the environment."@en ;
           skos:example """<SET F '<+ 1 2>> 
@@ -2303,6 +2365,8 @@ zilf:EVALTYPE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
               skos:broader zilf:CoreFunctions ;
               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:APPLYTYPE ,
+                        zilf:PRINTTYPE ;
               skos:definition "MDL built-in function that tells the TYPE atom how it should be evaluated by EVAL. If EVALTYPE is called without a handler then the currently active handler is returned. If there is no active handler, FALSE is returned."@en ;
               skos:editorialNote "Note that it is possible to replace the handler with a new handler, even on the predefined TYPEs. See APPLYTYPE, NEWTYPE and PRINTTYPE."@en ;
               skos:example """<NEWTYPE GRITCH LIST>
@@ -2326,6 +2390,7 @@ zilf:EXPAND rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:DEFMAC ;
             skos:definition "MDL built-in function that performs the first EVAL of the value. In case the value is a MACRO only the first EVAL is done."@en ;
             skos:example """<DEFMAC INC2 (ATM \"OPTIONAL\" (N 1))
     <PARSE \"<SET %.ATM <+ %.ATM %.N>>\">>
@@ -2380,6 +2445,7 @@ zilf:FILE-LENGTH rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                  skos:broader zilf:CoreFunctions ;
                  skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OPEN ;
                  skos:definition "MDL built-in function that returns the size, in bytes, of the file on channel. FILE-LENGTH returns FALSE if the file is closed."@en ;
                  skos:example """;  \"ZILF ver 0.9\"
 <SET CH <OPEN \"READ\" \"../zillib/parser.zil\">>
@@ -2421,6 +2487,7 @@ The following numbers map to font types.
            zilf:zapfSyntax "FONT"^^xsd:string ;
            zilf:informSyntax "set_font"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5 (number), 6- (number [window-number])"^^xsd:string ;
           skos:prefLabel "Version 5: <FONT number>, Version 6-: <FONT number [window-number]>"@en .
 
 
@@ -2431,6 +2498,8 @@ zilf:FORM rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:EVAL ,
+                        zilf:QUOTE ;
           skos:definition "MDL built-in function that creates a FORM without evaluating it. This is analogous to LIST and VECTOR but with \"<>\" instead of \"()\" or \"[]\". In many cases it is possible to use QUOTE to achieve the same result."@en ;
           skos:example """<FORM + 1 2>  ;  <+ 1 2> 
 <DEFINE INC-FORM (A) 
@@ -2483,6 +2552,7 @@ zilf:FUNCTION rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:DEFINE ;
            skos:altLabel "#FUNCTION ([activation] arg-list [decl] expressions ...)"@en ;
            skos:definition """MDL built-in function that creates an applicable FUNCTION object. When called, it evaluates all expressions in order and returns the result of the last expression.
 
@@ -2644,6 +2714,10 @@ zilf:GDECL rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/DECL?> ,
+                        zilf:DECL-CHECK ,
+                        zilf:GET-DECL ,
+                        zilf:PUT-DECL ;
            skos:definition """MDL built-in function that declares the type/structure pattern for the global values of the listed ATOMs, pairing one or more (atoms ...) lists with decl patterns.
 
 A decl pattern may contain:
@@ -2669,7 +2743,8 @@ zilf:GET rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
          skos:broader zilf:ZCodeBuiltIns ;
          skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:ZGET ;
+           skos:related zilf:ZGET ,
+                        zilf:GETB ;
          skos:definition """Z-code built-in function that returns WORD-record (2 bytes) stored at offset. Note that table is an address in memory so the WORD that is returned is at table+offset*2. It is legal to use, for example, 0 as an address to retrieve information from the header. 
 
 Also see BACK, GETB, PUT, PUTB and REST."""@en ;
@@ -2689,6 +2764,8 @@ zilf:GET-DECL rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
               skos:broader zilf:CoreFunctions ;
               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GDECL ,
+                        zilf:OFFSET ;
               skos:definition "MDL built-in function that returns the pattern defined to the item. It returns FALSE if no item exists."@en ;
               skos:editorialNote "See DECL?, GDECL and PUT-DECL for more on declaration patterns."@en ;
               skos:example """<GET-DECL BOOLEAN>  ;  #FALSE
@@ -2706,6 +2783,7 @@ zilf:GETB rdf:type owl:NamedIndividual ,
           skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GET ;
           skos:definition """ZIL library function (<GETB table index>) and Z-code built-in (<GETB table offset>) that returns the 1-byte record stored at the given byte offset (usable both outside and inside ROUTINEs). Note that table is an address in memory so the BYTE that is returned is at table+offset. It is legal to use, for example, 0 as an address to retrieve information from the header. 
 
 Also see BACK, GET, PUT, PUTB and REST."""@en ;
@@ -2725,6 +2803,10 @@ zilf:GETP rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
           skos:broader zilf:ZCodeBuiltIns ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GETPT ,
+                        zilf:NEXTP ,
+                        zilf:PTSIZE ,
+                        zilf:PUTP ;
           skos:definition "Z-code built-in function that gets property from the object. Returns default value if property is not declared in the object."@en ;
           skos:editorialNote "ZILF supports GETP in all versions."@en ;
           skos:example """<OBJECT MYOBJ (MYPROP 123)>
@@ -2743,6 +2825,8 @@ zilf:GETPROP rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:NEXT ,
+                        zilf:PUTPROP ;
              skos:definition "MDL built-in returns the property-value stored under indicator on item. If no value can be found GETPROP returns the default-value or FALSE if no default-value is given."@en ;
              skos:editorialNote "See ASSOCIATIONS, AVALUE, INDICATOR, ITEM, NEXT and PUTPROP."@en ;
              skos:example """<PUTPROP FOO BAR BAZ> 
@@ -2763,6 +2847,7 @@ zilf:GETPT rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
            skos:broader zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GETP ;
            skos:definition "Z-code built-in that gets property address from object. Returns 0 (false) if property is not declared in the object."@en ;
            skos:editorialNote "ZILF supports GETPT in all versions."@en ;
            skos:example """<OBJECT MYOBJ (MYPROP 123)>
@@ -2822,6 +2907,7 @@ zilf:GUNASSIGN rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                skos:broader zilf:CoreFunctions ;
                skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/GASSIGNED?> ;
                skos:definition "MDL built-in function that unassigns global atom."@en ;
                skos:example """<SETG X 1>
 <GASSIGNED? X>  ;  True
@@ -2839,12 +2925,14 @@ zilf:GVAL rdf:type owl:NamedIndividual ,
           skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:LVAL ;
           skos:altLabel ",atom"@en ;
           skos:definition "MDL built-in function that gets the value of the global atom."@en ;
           skos:editorialNote "Typically used in its alternate form \",atom\"."@en ;
           skos:example """<SETG X 5>
 <GVAL X>  ;  5 
 ,X  ;  5"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
           skos:prefLabel "<GVAL atom>"@en .
 
 
@@ -2880,6 +2968,7 @@ zilf:IFFLAG rdf:type owl:NamedIndividual ,
             skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:COMPILATION-FLAG ;
             skos:definition """ZIL library function that returns the result as soon as any body is evaluated. If no body is evaluated, the function returns FALSE. Each condition is either:
 
 * A STRING naming a compilation flag, to evaluate the corresponding body if the flag’s value is true. 
@@ -2890,6 +2979,7 @@ zilf:IFFLAG rdf:type owl:NamedIndividual ,
             skos:example """<COMPILATION-FLAG MYFLAG <>>
 <IFFLAG (MYFLAG <SETG FOO \"NOT OFF\">) (T <SETG FOO \"OFF\">)>
 ,FOO  ;  \"OFF\""""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
             skos:prefLabel "<IFFLAG (condition body ...) ...>"@en .
 
 
@@ -2900,6 +2990,7 @@ zilf:ILIST rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:LIST ;
            skos:definition "MDL built-in function that returns a LIST with count items all set to init."@en ;
            skos:editorialNote "ILIST means \"implicit\" or \"iterated\" list."@en ;
            skos:example """<ILIST 4 2>  ;  (2 2 2 2)
@@ -2951,6 +3042,9 @@ zilf:INCLUDE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:INCLUDE-WHEN ,
+                        zilf:USE ,
+                        zilf:USE-WHEN ;
              skos:definition """MDL package system that activates one or many package-names and makes its content available in the current OBLIST-path. In practice INCLUDE copies the OBLIST package-name and adds it last to the local OBLIST (<LVAL OBLIST>). This means that all ATOMs on the DEFINITIONS OBLIST becomes available in current environment. 
 
 If the package-name is not available in the current environment, INCLUDE tries to load “package-name.zil” from the current path."""@en ;
@@ -2969,6 +3063,7 @@ zilf:INCLUDE-WHEN rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                   skos:broader zilf:CoreFunctions ;
                   skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:INCLUDE ;
                   skos:definition "MDL package system that only activates the package-name if the condition evaluates to TRUE."@en ;
                   skos:editorialNote """INCLUDE-WHEN is mostly like INCLUDE.
 
@@ -3018,6 +3113,7 @@ zilf:INDEX rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OFFSET ;
            skos:definition "MDL built-in function that returns the index-part of an OFFSET."@en ;
            skos:example """<SETG OFF3 <OFFSET 3 '<VECTOR> 'STRING>>
 <INDEX ,OFF3>  ;  3"""@en ;
@@ -3031,6 +3127,8 @@ zilf:INDICATOR rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                skos:broader zilf:CoreFunctions ;
                skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:AVALUE ,
+                        zilf:ITEM ;
                skos:definition "MDL built-in function that returns the indicator part from an asoc entry, of TYPE ASOC, in the ASSOCIATION chain."@en ;
                skos:editorialNote "See ASSOCIATIONS, AVALUE, GETPROP, ITEM, NEXT and PUTPROP."@en ;
                skos:example """<DEFINE LAST-ASOC ()
@@ -3077,6 +3175,7 @@ zilf:INSERT rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:BLOCK ;
             skos:definition """MDL built-in function that creates an ATOM with the pname and inserts it into oblist. INSERT returns the newly created ATOM (or raises an error if the ATOM already was on the oblist). First argument can also be an atom but this ATOM can not be on any OBLIST and therefore must be newly created by ATOM or recently REMOVE.
  
 INSERT requires that you specify oblist, if you want to create an ATOM on the standard OBLIST, usually <1 .OBLIST>, you can use <PARSE string> instead."""@en ;
@@ -3157,6 +3256,7 @@ zilf:ISTRING rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:STRING ;
              skos:definition "MDL built-in function that returns a STRING with count items all set to init (character)."@en ;
              skos:editorialNote "ISTRING is \"implicit\" or \"iterated\"."@en ;
              skos:example """<ISTRING 4 !\\A>  ;  \"AAAA\"
@@ -3174,6 +3274,7 @@ zilf:ITABLE rdf:type owl:NamedIndividual ,
             skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:TABLE ;
             skos:definition """Defines a table of count elements filled with default values: either zeros or, if the default list is specified, the specified list of values repeated until the table is full.
 
 The optional specifier may be the atoms NONE, BYTE, or WORD. BYTE and WORD turn on the length marker (element 0 in the table contains the length of the table) and also set its form. This can also be done with the flags (see TABLE about flags)."""@en ;
@@ -3186,6 +3287,7 @@ The optional specifier may be the atoms NONE, BYTE, or WORD. BYTE and WORD turn 
 <ITABLE BYTE 3 1>  ;  [3 0 1 0 1 0 1] (#BYTE + 3x#WORD)
 <ITABLE 3 (LEXV) 1 2 3>  ;  [0 1 2 3 0 1 2 3 0 1 2 3] (3x(#WORD #BYTE #BYTE))
 <ITABLE 3 (LENGTH LEXV) 1 2 3>  ;  [0 9 0 1 2 3 0 1 2 3 0 1 2 3] (#WORD + 3x(#WORD #BYTE #BYTE))"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
             skos:prefLabel "<ITABLE [specifier] count [(flags...)] defaults ...>"@en .
 
 
@@ -3196,6 +3298,8 @@ zilf:ITEM rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:AVALUE ,
+                        zilf:INDICATOR ;
           skos:definition "MDL built-in function that returns the item part from an asoc entry, of TYPE ASOC, in the ASSOCIATION chain."@en ;
           skos:editorialNote "See ASSOCIATIONS, AVALUE, GETPROP, INDICATOR, NEXT and PUTPROP."@en ;
           skos:example """<DEFINE LAST-ASOC ()
@@ -3216,6 +3320,7 @@ zilf:IVECTOR rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:VECTOR ;
              skos:definition "MDL built-in function that returns a VECTOR with count items all set to init."@en ;
              skos:editorialNote "IVECTOR means \"implicit\" or \"iterated\" vector."@en ;
              skos:example """<IVECTOR 4 2>  ;  [2 2 2 2]
@@ -3252,6 +3357,7 @@ zilf:LENGTH rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/STRUCTURED?> ;
             skos:definition "MDL built-in function that returns the number of elements in structure. structure must be an object that STRUCTURED? evaluates to true."@en ;
             skos:editorialNote "Note that TABLE is not a structure. Also see BACK, NTH, PUT, REST, SUBSTRUC and TOP."@en ;
             skos:example "<LENGTH <LIST 1 2 3>>  ;  3"@en ;
@@ -3265,6 +3371,8 @@ zilf:LEX rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
          skos:broader zilf:ZCodeBuiltIns ;
          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:PARSE ,
+                        zilf:READ ;
          skos:definition "Z-code built-in function that parses the text into parse. See READ for more info about parsing. The game dictionary is used if not a dictionary table (LTABLE) is supplied. If the length of the dictionary is negative, the dictionary can be unsorted. If the flag is set (true), unrecognized words are not written to parse but their slot is left unmodified. This makes it possible to run LEX against different dictionaries serially. Also see READ."@en ;
          skos:editorialNote "ZILF supports LEX in versions 4-."@en ;
          skos:example """<GLOBAL TEXTBUF <TABLE (BYTE) !\\c !\\a !\\t>>
@@ -3298,6 +3406,9 @@ zilf:LIST rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:CONS ,
+                        zilf:ILIST ,
+                        zilf:PUTREST ;
           skos:altLabel "(values ...)"@en ;
           skos:definition "MDL built-in function that returns a list of containing values."@en ;
           skos:editorialNote "A list is a collection of items where each item has a pointer to the next item in the collection. This makes it easy to add and insert items in lists but a list is always forward looking. See more about LIST structure in The MDL Programming Language, Appendix 1."@en ;
@@ -3313,6 +3424,8 @@ zilf:LOC rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
          skos:broader zilf:ZCodeBuiltIns ;
          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/FIRST?> ,
+                        <http://example.org/zilf/NEXT?> ;
          skos:definition "Z-code built-in function that returns parent to object."@en ;
          skos:editorialNote "ZILF supports LOC in all versions."@en ;
          skos:example """<OBJECT ANIMAL>
@@ -3334,6 +3447,7 @@ zilf:LOOKUP rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:BLOCK ;
             skos:definition "MDL built-in function that returns the ATOM with PNAME string from oblist. It returns FALSE if no ATOM is found."@en ;
             skos:example """<LOOKUP \"FIX\" <ROOT>>  ;  FIX
 FOO!-MYOBLIST
@@ -3349,6 +3463,10 @@ zilf:LOWCORE rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
              skos:broader zilf:ZCodeBuiltIns ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:HdrEXTAB ,
+                        zilf:HdrFLAGS ,
+                        zilf:HdrZVERSION ,
+                        zilf:LOWCORE-TABLE ;
              skos:definition "Z-code built-in function that reads and in some cases writes to the header information fields."@en ;
              skos:editorialNote "Valid field-spec symbols (Appendix B): ZVERSION, ZORKID/RELEASEID, ENDLOD, START, VOCAB, OBJECT, GLOBALS, PURBOT, FLAGS, SERIAL, SERI1, SERI2, FWORDS, PLENTH, PCHKSUM, INTWRD, INTID, INTVER, SCRWRD, SCRV, SCRH, HWRD, VWRD, FWRD, LMRG/FOFF, RMRG/SOFF, CLRWRD, TCHARS, CRCNT, TWID, CRFUNC/STDREV, CHRSET, EXTAB, and extended header fields MSLOCX, MSLOCY, MSETBL/UNITBL, MSEDIR/FLAGS3, MSEINV/TRUFGC, MSEVRB/TRUBGC, MSEWRD, BUTTON, JOYSTICK, BSTAT, JSTAT."@en ;
              skos:example """;  Monospace bit (bit 1) in flags 2 is set
@@ -3358,6 +3476,8 @@ zilf:LOWCORE rdf:type owl:NamedIndividual ,
 <PUT 0 8 <BOR <GET 0 8> 2>>
 ;  Now print the 11 lower bytes in releaseid
 <PRINTN <BAND <LOWCORE RELEASEID> *3777*>>"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:zMachineVersionRange "1-6 (extended fields 5-)"^^xsd:string ;
              skos:prefLabel "<LOWCORE field-spec [new-value]>"@en .
 
 
@@ -3368,10 +3488,13 @@ zilf:LOWCORE-TABLE rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
                    skos:broader zilf:ZCodeBuiltIns ;
                    skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:LOWCORE ;
                    skos:definition "Z-code built-in function that reads the length number of bytes from field-spec and calls routine between each byte."@en ;
                    skos:editorialNote "See LOWCORE and Appendix B of the ZILF Reference Guide for valid header field-spec symbols."@en ;
                    skos:example """;  Reads 6 bytes from SERIAL and print each byte as character 
 <LOWCORE-TABLE SERIAL 6 PRINTC>"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:zMachineVersionRange "1-6 (extended fields 5-)"^^xsd:string ;
                    skos:prefLabel "<LOWCORE-TABLE field-spec length routine>"@en .
 
 
@@ -3382,6 +3505,7 @@ zilf:LPARSE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:PARSE ;
             skos:definition "MDL built-in function that  is just like PARSE with the exception that LPARSE returns a LIST of all the expressions in the text."@en ;
             skos:editorialNote "LPARSE means \"list parse.\" ZILF requires that the second argument is 10 if a lookup-oblist is given."@en ;
             skos:example """<LPARSE \"1 FOO [3]\">  ;  (1 FOO [3])
@@ -3408,6 +3532,7 @@ zilf:LSH rdf:type owl:NamedIndividual ,
          skos:example """<LSH 4 1>  ;  8 
 <LSH 4 -2>  ;  1"""@en ;
            zilf:aliasOf zilf:SHIFT ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
          skos:prefLabel "<LSH number places>"@en .
 
 
@@ -3420,8 +3545,10 @@ zilf:LTABLE rdf:type owl:NamedIndividual ,
             skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:TABLE ;
             skos:definition "Z-code built-in function that Defines a table containing the specified values and with the LENGTH flag."@en ;
             skos:editorialNote "See TABLE for more information about LENGTH and other flags."@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
             skos:prefLabel "<LTABLE [(flags ...)] values ...>"@en .
 
 
@@ -3434,6 +3561,7 @@ zilf:LVAL rdf:type owl:NamedIndividual ,
           skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GVAL ;
           skos:altLabel ".name"@en ;
           skos:definition """MDL built-in function (<LVAL atom [environment]>) that gets the local value of atom in the optional or current environment.
 
@@ -3442,6 +3570,7 @@ Z-code built-in function (<LVAL name>) that gets the value of local variable nam
           skos:example """<SET X 5> 
 <LVAL X>  ;  5
 .X  ;  5"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
           skos:prefLabel "<LVAL name>"@en .
 
 
@@ -3479,6 +3608,8 @@ zilf:MAP-CONTENTS rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
                   skos:broader zilf:ZCodeBuiltIns ;
                   skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/FIRST?> ,
+                        <http://example.org/zilf/NEXT?> ;
                   skos:definition """Z-code built-in function that loops over all objects that have an object as parent (all children to object). For each iteration name is assigned the current child-object and next the child-object that will be name in the next iteration (0 if the current name is the last child).
 
 For each iteration the expressions are evaluated and, if supplied, the (END expressions...) is evaluated last after all iterations."""@en ;
@@ -3523,6 +3654,7 @@ For each iteration the expressions are evaluated and, if supplied, the (END expr
 ;          a chrome spoon (next item is the brass lamp)
 ;          a brass lamp
 ;  Total weight is = 27"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
                   skos:prefLabel "<MAP-CONTENTS (name [next] object) [(END expressions ...)] expressions ...>"@en .
 
 
@@ -3533,6 +3665,8 @@ zilf:MAP-DIRECTIONS rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
                     skos:broader zilf:ZCodeBuiltIns ;
                     skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:DIRECTIONS ,
+                        zilf:PROPDEF ;
                     skos:definition """Z-code built-in function that loops over all defined directions in a room. For each iteration name is assigned the current direction and pt is the property for this direction.
 
 For each iteration the expressions are evaluated and, if supplied, the (END expressions...) is evaluated last after all iterations."""@en ;
@@ -3559,6 +3693,7 @@ For each iteration the expressions are evaluated and, if supplied, the (END expr
           >
       >
  >"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
                     skos:prefLabel "<MAP-DIRECTIONS (name pt room)  [(END expressions ...)] expressions ...>"@en .
 
 
@@ -3569,6 +3704,10 @@ zilf:MAPF rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MAPLEAVE ,
+                        zilf:MAPR ,
+                        zilf:MAPRET ,
+                        zilf:MAPSTOP ;
           skos:definition """MDL built-in function that  traverses over all structs one element at a time until one of the structs is out of elements and calls the function applicable with the elements. In other words, the first iteration takes the first element from each of the structs and calls applicable, the second iteration takes the second element from each of the structs and calls applicable, and so on until one of the structs doesn't have any more elements. The intermediate results from each call to applicable is stored in a TUPLE. 
 
 The finalf can either be a FUNCTION or <> (FALSE). If it is FALSE the TUPLE with the intermediate result  is thrown away, otherwise finalf is called with the TUPLE. 
@@ -3607,6 +3746,8 @@ zilf:MAPLEAVE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
               skos:broader zilf:CoreFunctions ;
               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MAPF ,
+                        zilf:MAPR ;
               skos:definition "MDL built-in function that leaves the MAPF or the MAPR immediately and makes the MAPF or the MAPR return the value (TRUE by default). This means that an eventual finalf in the MAPF or the MAPR never will be invoked."@en ;
               skos:example """;  \"Return first non-zero value in STRUC\" 
 <DEFINE FIRST-N0 (STRUC) 
@@ -3623,6 +3764,10 @@ zilf:MAPR rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MAPF ,
+                        zilf:MAPLEAVE ,
+                        zilf:MAPRET ,
+                        zilf:MAPSTOP ;
           skos:definition """MDL built-in function that works the same as MAPF but instead of sending one element at a time to applicable it sends the REST of the structs, starting with <REST struct 0>. In other words, the first iteration takes REST 0 from each of the structs and calls applicable, the second iteration takes REST 1 from each of the structs and calls applicable, and so on until one of the structs doesn't have any more elements. The intermediate results from each call to applicable is stored in a TUPLE. 
 
 The finalf can either be a FUNCTION or <> (FALSE). If it is FALSE the TUPLE with the 
@@ -3646,6 +3791,8 @@ zilf:MAPRET rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MAPF ,
+                        zilf:MAPR ;
             skos:definition "MDL built-in function that leaves the current iteration of the MAPF or the MAPR and adds the specified values to the TUPLE of arguments used when the finalf is called. If no values are specified nothing is added to the TUPLE in this iteration."@en ;
             skos:editorialNote "Note that the MAPF or the MAPR continues to run through the iterations until one of the structs is out of elements."@en ;
             skos:example """<SET FOO (65 66 67 68)>
@@ -3662,6 +3809,8 @@ zilf:MAPSTOP rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MAPF ,
+                        zilf:MAPR ;
              skos:definition "MDL built-in function, which is similar to MAPRET, however, after it adds the values to the TUPLE of arguments, it directly calls finalf and aborts all remaining iterations."@en ;
              skos:example """<DEFINE FIRST-THREE (STRUC \"AUX\" (I 3))
     <MAPF ,LIST
@@ -3696,6 +3845,7 @@ zilf:MAX rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
          skos:broader zilf:CoreFunctions ;
          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MIN ;
          skos:definition "MDL built-in function that returns the maximum number among numbers."@en ;
          skos:example "<MAX 2 3 4 1>  ;  4"@en ;
          skos:prefLabel "<MAX numbers ...>"@en .
@@ -3708,6 +3858,7 @@ zilf:MEMBER rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MEMQ ;
             skos:definition """MDL built-in function that  iterates through structure and returns <REST structure i>, where i is the index of the first element in structure that is =? with item.
 
 MEMBER returns false if the item is not found."""@en ;
@@ -3724,6 +3875,7 @@ zilf:MEMQ rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MEMBER ;
           skos:definition """MDL built-in function that iterates through structure and returns <REST structure i>, here i is the index of the first element in structure that is ==? with item.
 
 MEMQ returns false if the item is not found."""@en ;
@@ -3764,6 +3916,7 @@ zilf:MIN rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
          skos:broader zilf:CoreFunctions ;
          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MAX ;
          skos:definition "MDL built-in function that returns the minimum number among numbers."@en ;
          skos:example "<MIN 2 3 4 1>  ;  1"@en ;
          skos:prefLabel "<MIN numbers ...>"@en .
@@ -3776,6 +3929,7 @@ zilf:MOBLIST rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:BLOCK ;
              skos:definition "MDL built-in function that creates and returns a new empty OBLIST named name. If an OBLIST with the name already exists the existing one is returned instead."@en ;
              skos:editorialNote "MOBLIST means \"make oblist.\""@en ;
              skos:example """<INSERT \"FOO\" <MOBLIST NEW-OBLIST>>  ;  FOO!-NEW-OBLIST
@@ -3814,6 +3968,7 @@ zilf:MOUSE-INFO rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
                 skos:broader zilf:ZCodeBuiltIns ;
                 skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MOUSE-LIMIT ;
                 skos:definition """Reads mouse information into table. The table is 4 WORDS (2 bytes) long.
 
 * 0 is Y coordinate
@@ -3840,6 +3995,7 @@ zilf:MOUSE-LIMIT rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
                  skos:broader zilf:ZCodeBuiltIns ;
                  skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MOUSE-INFO ;
                  skos:definition "Restricts mouse movement to window-number. If window-number is -1 all restrictions are removed. 1 is the default window-number."@en ;
                  skos:editorialNote "ZILF supports MOUSE-LIMIT in versions 6-."@en ;
                  skos:example "<MOUSE-LIMIT 1>  ;  Mouse constrained to window 1"@en ;
@@ -3857,6 +4013,8 @@ zilf:MOVE rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
           skos:broader zilf:ZCodeBuiltIns ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/IN?> ,
+                        zilf:REMOVE ;
           skos:definition "Move object1 to be the first child of object2. Children of object1 move with it."@en ;
           skos:editorialNote "ZILF supports MOVE in all versions."@en ;
           skos:example """<OBJECT ANIMAL>
@@ -3907,6 +4065,11 @@ zilf:NEWTYPE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:CHTYPE ,
+                        zilf:DEFSTRUCT ,
+                        zilf:PRIMTYPE ,
+                        zilf:TYPE ,
+                        zilf:TYPEPRIM ;
              skos:definition "MDL built-in function that creates a new TYPE with the name, name and the same PRIMTYPE as primtype-atom. It returns the new TYPE. The name must be unique (<VALID-TYPE? name> is FALSE> otherwise NEWTYPE results in an error."@en ;
              skos:editorialNote """It is possible to specify a decl (see GDECL) for the new TYPE that is enforced when CHTYPE.
 
@@ -3935,6 +4098,8 @@ zilf:NEXT rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GETPROP ,
+                        zilf:PUTPROP ;
           skos:definition "MDL built-in function that returns the next asoc entry, of TYPE ASOC, in the ASSOCIATION chain. If there are no more entries then FALSE is returned."@en ;
           skos:editorialNote "See ASSOCIATIONS, AVALUE, GETPROP, INDICATOR, ITEM and PUTPROP."@en ;
           skos:example """<DEFINE FIND-ASOC (ITEM)
@@ -3954,6 +4119,7 @@ zilf:NEXTP rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
            skos:broader zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GETP ;
            skos:definition "Returns the property that comes after property on the object. Returns 0 if there are no more properties after property. If property is 0 then NEXTP returns first property on object."@en ;
            skos:editorialNote "ZILF supports NEXTP in all versions."@en ;
            skos:example """<OBJECT MYOBJ (FOO 123) (BAR 456)>
@@ -3977,6 +4143,7 @@ zilf:NOT rdf:type owl:NamedIndividual ,
          skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:AND ;
          skos:definition """MDL built-in function (<NOT value>) that returns true if value is #FALSE (<>), otherwise false (0 is truthy in MDL).
 
 Z-code built-in function (<NOT expression>) that returns boolean NOT (1 if expression is 0, otherwise 0)."""@en ;
@@ -3984,6 +4151,7 @@ Z-code built-in function (<NOT expression>) that returns boolean NOT (1 if expre
          skos:example """<NOT <>>  ;  T
 <NOT T>  ;  #FALSE <>
 <NOT <=? 1 2>>  ;  T (Same as <N=? 1 2>"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
          skos:prefLabel "<NOT value>"@en .
 
 
@@ -3994,6 +4162,7 @@ zilf:NTH rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
          skos:broader zilf:CoreFunctions ;
          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:SUBSTRUC ;
          skos:altLabel "<index structure>"@en ;
          skos:definition "MDL built-in function that returns the element at index in structure. Valid values for index are between 1 and \\<LENGTH structure\\>. structure must be an object that STRUCTURED? evaluates to TRUE. NTH can also be abbreviated as <index structure>."@en ;
          skos:editorialNote """Note that TABLE is not a structure.
@@ -4012,6 +4181,14 @@ zilf:OBJECT rdf:type owl:NamedIndividual ,
             skos:broader zilf:CoreFunctions ,
                          zilf:ObjectSystem ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ArgMOBJDESC ,
+                        zilf:ArgMOBJDESCQ ,
+                        zilf:LocGenericObjects ,
+                        zilf:LocGlobalObjects ,
+                        zilf:LocLocalGlobals ,
+                        zilf:LocROOMS ,
+                        zilf:PRINTD ,
+                        zilf:ROOM ;
             skos:definition """ZIL library function that creates an object with the internal objectname, name. After the name follows LISTs of properties for the OBJECT and the values for each property. Which properties that define up a OBJECT is determined by the parser and it’s possible to add new properties with PROPDEF as long as the parser is modified to support the new property. Below is a list of common properties.
 
 *  IN or LOC is the OBJECTs initial location. This could, for example, be a ROOM, another OBJECT (container) or the player (in its inventory). There are a couple of special locations like GLOBAL-OBJECTS for OBJECTs that the player can refer to everywhere, LOCAL-GLOBALS for OBJECTs the player can refer to in ROOMs that define this OBJECT in its GLOBAL list and GENERIC-OBJECTS for OBJECTs that are concepts more than objects (for example the murder or the new will in Deadline).
@@ -4064,6 +4241,9 @@ zilf:OFFSET rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GET-DECL ,
+                        zilf:INDEX ,
+                        zilf:PUT-DECL ;
             skos:definition """MDL built-in function that creates an OFFSET TYPE that is used with NTH and PUT to check that an element at index in the structure follows the specified pattern, structure-decl and value-decl.
 
 The index is an integer and the structure-decl follow the normal rules for a decl (see GDECL). Because the OFFSET only specifies the decl for one element in the structure it is possible to split the decl in two parts where structure-decl specifies the structure and value-decl is the decl for this specific element."""@en ;
@@ -4091,6 +4271,9 @@ zilf:OPEN rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:CLOSE ,
+                        zilf:FILE-LENGTH ,
+                        zilf:READSTRING ;
           skos:definition "MDL built-in function that opens the file at path for input."@en ;
           skos:editorialNote "The second argument must always be \"READ\" in ZILF and the path is specified like in Linux (forward slashes etc.) and uppercase/lowercase can be significant, depending on the host system."@en ;
           skos:example """;  \"ZILF ver 0.9\"
@@ -4110,12 +4293,15 @@ zilf:OR rdf:type owl:NamedIndividual ,
         skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
         skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/OR?> ,
+                        zilf:AND ;
         skos:definition "MDL built-in function that is a boolean OR. Requires that one of the expressions evaluates to true to return true. Exits on the first expression that evaluates to true (rest of expressions are not evaluated)."@en ;
         skos:editorialNote "Outside a routine (MDL), OR returns #FALSE if all expressions are false, or the value of the first non-false expression (0 is truthy). Inside a routine (Z-code), 0 is false, so OR returns 0 if all expressions are false or the value of the first non-zero expression."@en ;
         skos:example """<OR <=? 1 2> <=? 1 1>>  ;  True 
  <OR <=? 1 1> <SET X 2>> ;  X is never set to 2 because first predicate evaluates to true 
  <SET X <OR 0 1 2 3>>  ;  X is set to 0 
  <SET X <OR <> 1 2 3>>  ;  X is set to 1"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
         skos:prefLabel "<OR expressions...>"@en .
 
 
@@ -4133,6 +4319,7 @@ zilf:ORB rdf:type owl:NamedIndividual ,
          skos:example """<ORB 33 96>  ;  97
 <ORB 33 96 64>  ;  97"""@en ;
            zilf:aliasOf zilf:BOR ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
          skos:prefLabel "<ORB numbers ...>"@en .
 
 
@@ -4185,7 +4372,9 @@ zilf:PACKAGE rdf:type owl:NamedIndividual ,
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
            skos:related zilf:ZPACKAGE ,
-                        zilf:ZZPACKAGE ;
+                        zilf:ZZPACKAGE ,
+                        zilf:ENTRY ,
+                        zilf:RENTRY ;
              skos:definition """MDL package system that defines a group of ATOMs (i.e. variables and functions) with the package-name for potential later inclusion (via USE or USE-WHEN) in the project. A PACKAGE is often used to functionally group together library functions that can have a usage over many projects.
 
 Internally an OBLIST named PACKAGE is used in conjunction with BLOCK and ENDBLOCK. When you define a PACKAGE the following is happening:
@@ -4251,6 +4440,8 @@ zilf:PARSE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:LEX ,
+                        zilf:LPARSE ;
            skos:definition "MDL built-in function that takes a string, text, and returns the first MDL object encountered in it. If lookup-oblist is supplied, PARSE looks for potential ATOMs on this OBLIST. If no lookup-oblist is supplied, .OBLIST is used."@en ;
            skos:editorialNote "ZILF requires that the second argument is 10 if a lookup-oblist is supplied."@en ;
            skos:example """<PARSE \"FOO\">  ;  FOO
@@ -4324,8 +4515,10 @@ zilf:PLTABLE rdf:type owl:NamedIndividual ,
              skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:TABLE ;
              skos:definition "ZIL library function that defines a table containing the specified values and with the PURE and LENGTH flag (see TABLE about LENGTH, PURE and other flags)."@en ;
              skos:editorialNote "TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES."@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
              skos:prefLabel "<PLTABLE [flags ...] values ...>"@en .
 
 
@@ -4336,7 +4529,9 @@ zilf:PNAME rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:SPNAME ;
+           skos:related zilf:SPNAME ,
+                        zilf:ATOM ,
+                        zilf:UNPARSE ;
            skos:definition "MDL built-in function for \"printed name\", which returns a newly created string copy of the atom's pname."@en ;
            skos:editorialNote "PNAME never prints an ATOMs trailers, unlike UNPARSE, and is therefore quicker."@en ;
            skos:example """<PNAME FOO> ; \"FOO\"
@@ -4393,6 +4588,8 @@ zilf:PRIMTYPE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
               skos:broader zilf:CoreFunctions ;
               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/TYPE?> ,
+                        zilf:NEWTYPE ;
               skos:definition "MDL built-in function that evaluates to the primitive type of value."@en ;
               skos:editorialNote "The primitive types are  ATOM, FIX, LIST, STRING, TABLE and VECTOR."@en ;
               skos:example """<PRIMTYPE !\\A>  ;  FIX
@@ -4408,6 +4605,8 @@ zilf:PRIN1 rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:PRINC ,
+                        zilf:PRINT-MANY ;
            skos:definition "MDL built-in function that prints the evaluated representation of value to channel (default for channel is <LVAL OUTCHAN> - the console). PRIN1 also returns the evaluated representation of value."@en ;
            skos:example """<PRIN1 !\\A>  ;  !\\A
 <PRIN1 42>  ; 42
@@ -4424,6 +4623,8 @@ zilf:PRINC rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:PRIN1 ,
+                        zilf:PRINT-MANY ;
            skos:definition "MDL built-in function that returns the evaluated representation of value."@en ;
            skos:editorialNote "PRINC is just like PRIN1, except for STRING and CHARACTER where surrounding double quote (\") and initial !\\ is suppressed."@en ;
            skos:example """<PRINC !\\A>  ;  A
@@ -4452,6 +4653,7 @@ Z-code built-in function (print_paddr) that prints a packed string from high mem
 <PRINT \"Hello, world!\">  ;  \"Hello, world!\"<space>
 <PRINT (1 2 3)>  ;  (1 2 3)<space>
 <PRINT <+ 1 2>>  ;  3<space>"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<PRINT value [channel]>"@en .
 
 
@@ -4462,6 +4664,8 @@ zilf:PRINT-MANY rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                 skos:broader zilf:CoreFunctions ;
                 skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:PRIN1 ,
+                        zilf:PRINC ;
                 skos:definition "ZIL library function that prints multiple items to channel with the printer. The printer is usually PRINT, PRINC or PRIN1 but could actually be any FUNCTION that takes one argument. The printer is called repeatedly with one item at a time until the list of items is exhausted."@en ;
                 skos:editorialNote "If PRMANY-CRLF is given as an item, a CRLF is printed at that position."@en ;
                 skos:example """<PRINT-MANY .OUTCHAN PRINC \"Hello\" !\\! PRMANY-CRLF>  ;  Hello!\\n
@@ -4476,6 +4680,7 @@ zilf:PRINTB rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
             skos:broader zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ZWSTR ;
             skos:definition "Prints the unpacked-string from the dynamic or static memory (referenced by an unpacked address) that is pointed to by string. String can be a direct address, a local or global variable, or come from the stack."@en ;
             skos:editorialNote "ZILF supports PRINTB in all versions."@en ;
             skos:example """<OBJECT MYOBJECT (SYNONYM HELLO)>
@@ -4512,6 +4717,8 @@ zilf:PRINTD rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
             skos:broader zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OBJECT ,
+                        zilf:ROOM ;
             skos:definition "Print description of object."@en ;
             skos:editorialNote "ZILF supports PRINTD in all versions."@en ;
             skos:example """<OBJECT MYOBJECT (DESC \"sword\")>
@@ -4620,6 +4827,8 @@ zilf:PRINTTYPE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                skos:broader zilf:CoreFunctions ;
                skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:APPLYTYPE ,
+                        zilf:EVALTYPE ;
                skos:definition "MDL built-in function that tells the TYPE atom how it should be printed (PRIN1-style). If PRINTTYPE is called without a handler then the currently active handler is returned. If there is no active handler, FALSE is returned."@en ;
                skos:editorialNote """Note that it is possible to replace the handler with a new handler, even on the predefined TYPEs.
 
@@ -4714,6 +4923,7 @@ The decl is used to specify the valid TYPE of the variables. In its simplest for
     <PRINC \" END\">
 >
     <TEST-PROG-AS-REPEAT>  ;  \"START 123 END\""""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
           skos:prefLabel "<PROG [activation] (bindings ...) [decl] expressions ...>"@en .
 
 
@@ -4724,6 +4934,8 @@ zilf:PROPDEF rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MAP-DIRECTIONS ,
+                        zilf:ROOM ;
              skos:definition """ZIL library function that defines a property, atom, with a default-value for OBJECTs (and ROOMs). The default-value is the value that GETP will return if the property is not defined for the given OBJECT.
 
 For the more complex properties it is possible to define a spec-pattern according to (atom|DIR [\"MANY\"|\"OPT\"] [phrase] var:type ... [form-len] [\"MANY\"] <fnc-size var>|(const value)| (ptr <fnc-size var>) ...) ...
@@ -4857,9 +5069,11 @@ zilf:PTABLE rdf:type owl:NamedIndividual ,
             skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:TABLE ;
             skos:definition "ZIL library function that defines a table containing the specified values and with the PURE flag (see TABLE about PURE and other flags)."@en ;
             skos:editorialNote "TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES."@en ;
             skos:example "<PTABLE 1 2 3 4>"@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
             skos:prefLabel "<PTABLE [(flags ...)] values ...>"@en .
 
 
@@ -4870,6 +5084,7 @@ zilf:PTSIZE rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
             skos:broader zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GETP ;
             skos:definition "Z-code built-in function that gets the property size in bytes at property-address."@en ;
             skos:editorialNote "ZILF supports PTSIZE in all versions."@en ;
             skos:example """<OBJECT MYOBJECT (FOO 1 2 3)>
@@ -4908,7 +5123,9 @@ zilf:PUT rdf:type owl:NamedIndividual ,
          skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
          skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:ZPUT ;
+           skos:related zilf:ZPUT ,
+                        zilf:PUTB ,
+                        zilf:SUBSTRUC ;
          skos:definition """MDL built-in function (<PUT structure index new-value>) that sets the element at 1-based index in structure to new-value.
 
 Z-code built-in function (<PUT table offset value>) that puts a 16-bit WORD value in the table at 0-based word position offset. Actual address is table-address+offset*2. Note that table can be a byte-address in dynamic memory. 
@@ -4931,6 +5148,8 @@ zilf:PUT-DECL rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
               skos:broader zilf:CoreFunctions ;
               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GDECL ,
+                        zilf:OFFSET ;
               skos:definition "MDL built-in function that  defines an alias, item, for a pattern. See DECL?, GDECL and GET-DECL for more on declaration patterns."@en ;
               skos:example """<DECL? T BOOLEAN>  ;  Error 
 <PUT-DECL BOOLEAN '<OR ATOM FALSE>>
@@ -4961,6 +5180,7 @@ zilf:PUTB rdf:type owl:NamedIndividual ,
           skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:PUT ;
           skos:definition """ZIL library function (<PUTB table index new-value>) and Z-code built-in (<PUTB table offset value>) that writes a 1-byte value into table at the given byte offset (usable both outside and inside ROUTINEs). The actual address is table-address+offset. Note that table can be a byte-address in dynamic memory.
 
 Also see BACK, GET, GETB, PUT and REST."""@en ;
@@ -4980,6 +5200,7 @@ zilf:PUTP rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
           skos:broader zilf:ZCodeBuiltIns ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GETP ;
           skos:definition "Z-code built-in function that puts value into property on the object."@en ;
           skos:editorialNote "ZILF supports PUTP in all versions."@en ;
           skos:example """<OBJECT MYOBJ (MYPROP 123)>
@@ -4998,6 +5219,8 @@ zilf:PUTPROP rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GETPROP ,
+                        zilf:NEXT ;
              skos:definition "MDL built-in function that stores value as an association on the item under the indicator and returns the item. If no value is specified PUTPROP returns the value and then clears the association."@en ;
              skos:editorialNote """In ZILF, there is a special indicator, PROPSPEC, that has a special meaning inside OBJECTs. A PROPSPEC property is defined: <PUTPROP item PROPSPEC [function]>
 
@@ -5038,6 +5261,7 @@ zilf:PUTREST rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:LIST ;
              skos:definition """MDL built-in function that replaces the REST of list with new-rest and returns list. In other words, list is assigned the first element of list and then all the elements from new-rest. 
 
 Note that this actually changes the list."""@en ;
@@ -5344,6 +5568,7 @@ zilf:QUOTE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:FORM ;
            skos:altLabel "'value"@en ;
            skos:definition "MDL built-in function that returns unevaluated value."@en ;
            skos:example """<SET F <QUOTE <+ 1 2>> ; Or <SET F '<+ 1 2>>
@@ -5377,6 +5602,8 @@ zilf:READ rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
           skos:broader zilf:ZCodeBuiltIns ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:LEX ,
+                        zilf:ZWSTR ;
           skos:altLabel "<READ text parse [time] [routine]>  ;  \"Version 4\""@en ;
           skos:definition """Read text from the keyboard and parse it. Result is stored in two byte-tables. Byte 0 in text must contain the max-size of the buffer and if parse is supplied, byte 0 of it must contain a max number of words that will be parsed.
 
@@ -5427,6 +5654,8 @@ Version 5 -,
           skos:historyNote "Zapf syntax: READ, Inform syntax: aread / sread"@en ;
            zilf:zapfSyntax "READ"^^xsd:string ;
            zilf:informSyntax "aread / sread"^^xsd:string ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:zMachineVersionRange "1-3, 4, 5-"^^xsd:string ;
           skos:prefLabel "<READ text [parse] [time] [routine]>  ;  \"Versions 5-\""@en .
 
 
@@ -5437,6 +5666,7 @@ zilf:READSTRING rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                 skos:broader zilf:CoreFunctions ;
                 skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OPEN ;
                 skos:definition "MDL built-in function that reads bytes from the channel into buffer-str and returns the number of bytes read into buffer-str. The buffer-str needs to have room for the input. For each call to READSTRING it either reads bytes to fill up the buffer-str or until max-length-or-stop-chars is reached. The max-length-or-stop-chars can be a FIX number of bytes or a STRING that halts input."@en ;
                 skos:editorialNote "READSTRING returns the actual number of bytes read and returns 0 when the EOF is reached."@en ;
                 skos:example """;\"ZILF ver 0.9\"
@@ -5461,6 +5691,8 @@ zilf:REMOVE rdf:type owl:NamedIndividual ,
             skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:BLOCK ,
+                        zilf:MOVE ;
             skos:definition """MDL built-in function (<REMOVE pname oblist> or <REMOVE atom>) that removes an ATOM from an OBLIST.
 
 Z-code built-in function (<REMOVE object>) that detaches object from its parent object. To reattach it, see MOVE."""@en ;
@@ -5482,6 +5714,7 @@ zilf:RENTRY rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:PACKAGE ;
             skos:definition "MDL built-in function that creates/moves one or more ATOMs to <ROOT> in a PACKAGE or DEFINITION. RENTRY is only valid inside a PACKAGE or DEFINITION, if it's used outside an error is raised."@en ;
             skos:editorialNote "See DEFINITIONS, ENTRY, INCLUDE, INCLUDE-WHEN, PACKAGE, USE, USE-WHEN."@en ;
             skos:example """<REMOVE ANSWER>  ;  \"Secure that ATOM not on any OBLIST\"
@@ -5520,6 +5753,7 @@ The decl is used to specify the valid TYPE of the variables. In its simplest for
     <PRINC \" END\"> 
 > 
     <TEST-REPEAT>  ;  \"START 123 END\""""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
             skos:prefLabel "<REPEAT [activation] (bindings ...) [decl] expressions ...>"@en .
 
 
@@ -5573,6 +5807,7 @@ Also see BACK, LENGTH, NTH, PUT, SUBSTRUC and TOP."""@en ;
           skos:example """<SETG STRUCT1 [1 2 3 4]>  ;  STRUCT1 = [1 2 3 4]
 <SETG STRUCT2 <REST ,STRUCT1>>  ;  STRUCT2 = [2 3 4]
 <PUT ,STRUCT2 1 5>  ;  STRUCT1 = [1 5 3 4], STRUCT2 = [5 3 4]"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
           skos:prefLabel "<REST structure [count]>"@en .
 
 
@@ -5622,6 +5857,7 @@ See The Inform Designer’s Manual (ch. §42, p. 319) and The Z-machine Standard
            zilf:zapfSyntax "RESTORE"^^xsd:string ;
            zilf:informSyntax "restore"^^xsd:string ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:zMachineVersionRange "1-4 (no args), 5- ([table] [bytes] [filename])"^^xsd:string ;
              skos:prefLabel "<RESTORE>  ;  \"Versions 1-4\""@en .
 
 
@@ -5643,6 +5879,7 @@ In practice RETURN exits the current program-block and returns value  to the out
 <PROG ACT ()
     <PROG () <RETURN 42 .ACT>>
 <RETURN 43>> ;\"Never reached\"  -->  42"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
             skos:prefLabel "<RETURN [value] [activation]>"@en .
 
 
@@ -5672,6 +5909,7 @@ zilf:RFATAL rdf:type owl:NamedIndividual ,
             skos:inScheme zilf:ZILF_Scheme ;
             skos:definition "Z-code built-in function that always exits routine and returns FATAL-VALUE (2). Note that this differs from RETURN that can both exit program blocks and routines."@en ;
             skos:example "<RFATAL>"@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
             skos:prefLabel "<RFATAL>"@en .
 
 
@@ -5683,6 +5921,13 @@ zilf:ROOM rdf:type owl:NamedIndividual ,
           skos:broader zilf:CoreFunctions ,
                        zilf:ObjectSystem ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ArgMBEG ,
+                        zilf:ArgMEND ,
+                        zilf:ArgMENTER ,
+                        zilf:ArgMLOOK ,
+                        zilf:OBJECT ,
+                        zilf:PRINTD ,
+                        zilf:PROPDEF ;
           skos:definition """ZIL library function that creates a room-object with the internal objectname, name. After the name follows LISTs of properties for the ROOM and the values for each property. Which properties that define up a ROOM is determined by the parser and it’s possible to add new properties with PROPDEF as long as the parser is modified to support the new property. Usually the below properties are understood by the parser and the properties IN (or LOC), DESC and FLAGS are required, the others are optional.
 
 *  IN or LOC is a required property. The value is always ROOMS for ROOM-objects.
@@ -5751,6 +5996,7 @@ zilf:ROOT rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:BLOCK ;
           skos:definition "MDL built-in function that returns the OBLIST containing names of primitives (the same as <2 .OBLIST>)."@en ;
           skos:editorialNote "Initially contains all predefined SUBRs or FSUBRs, as well as OBLIST, DEFAULT, T, etc."@en ;
           skos:example "<ROOT>"@en ;
@@ -5889,6 +6135,7 @@ See The Inform Designer’s Manual (ch. §42, p. 319) and The Z-machine Standard
            zilf:zapfSyntax "SAVE"^^xsd:string ;
            zilf:informSyntax "save"^^xsd:string ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:zMachineVersionRange "1-4 (no args), 5- ([table] [bytes] [filename])"^^xsd:string ;
           skos:prefLabel """<SAVE>  ;  Versions 1-4, 
 <SAVE [table] [bytes] [filename]>  ;  Versions 5-"""@en .
 
@@ -5900,6 +6147,7 @@ zilf:SCREEN rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
             skos:broader zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:SPLIT ;
             skos:definition "Z-code built-in function that selects window-number for text output. Note that in versions 3-5 only the lower screen (window-number = 0) has text-buffering and word-wrap."@en ;
             skos:editorialNote "ZILF supports SCREEN in versions 3-."@en ;
             skos:example """<SPLIT 3>
@@ -5942,6 +6190,7 @@ zilf:SET rdf:type owl:NamedIndividual ,
          skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:SETG ;
          skos:definition """MDL built-in function that asigns a value to the local atom. It is possible to supply an environment for SET. See EVAL for more about the environment.
 
 Z-code built-in function that stores value in local variable name."""@en ;
@@ -5963,6 +6212,7 @@ zilf:SET-DEFSTRUCT-FILE-DEFAULTS rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                                  skos:broader zilf:CoreFunctions ;
                                  skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:DEFSTRUCT ;
                                  skos:definition """MDL built-in function that is used to change the default behaviour of the struct-option and the field-option tokens in DEFSTRUCT.
 
 The newly defined defaults are only active in the same file as they were defined. If a file is loaded via, for example, FLOAD or INSERT-FILE the defaults are the built-in defaults inside these files.
@@ -6010,7 +6260,8 @@ Z-code built-in function that Store value in global variable name. The name vari
           skos:example "MDL/Zapf: <SETG MYVAR 42>  ;  Store 42 in global atom MYVAR"@en ;
           skos:historyNote "Zapf syntax: SETG, Inform syntax: store"@en ;
           skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:SETG20 ;
+           skos:related zilf:SETG20 ,
+                        zilf:SET ;
            zilf:zapfSyntax "SETG"^^xsd:string ;
            zilf:informSyntax "store"^^xsd:string ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
@@ -6063,6 +6314,7 @@ zilf:SORT rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:VECTOR ;
           skos:definition """MDL built-in function that can sort a VECTOR (or TUPLE). The predicate can either be <> or a FUNCTION that takes two keys and returns TRUE if the two records are correctly sorted and FALSE if they are incorrectly sorted. For example ,G? will sort keys in ascending order and ,L? will sort keys in descending order. If the predicate is <> the keys must be of the same TYPE and the vector will be sorted in ascending order.
 
 The record-size is the length of each record (default value is 1) and the key-offset is the 
@@ -6109,6 +6361,7 @@ See The Inform Designer’s Manual (ch. §42, p. 315-316 and ch. §43) and The Z
            zilf:zapfSyntax "SOUND"^^xsd:string ;
            zilf:informSyntax "sound_effect"^^xsd:string ;
            zilf:minZMachineVersion "3"^^xsd:integer ;
+           zilf:zMachineVersionRange "3-4 (volume), 5- (volrep [routine])"^^xsd:string ;
            skos:prefLabel """<SOUND number [effect] [volume]>  ;  \"Versions 3-4\",
 <SOUND number [effect] [volrep] [routine]>  ;  \"Versions 5-\""""@en .
 
@@ -6120,6 +6373,8 @@ zilf:SPLIT rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
            skos:broader zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:CLEAR ,
+                        zilf:SCREEN ;
            skos:definition """Z-code built-in function that splits the screen  in two parts with the upper part having number rows. If number is 0 the screen is unsplit.The upper screen is window-number 1 and the lower screen is window-number 0.
 
 See SCREEN for example on how to use SPLIT."""@en ;
@@ -6157,6 +6412,8 @@ zilf:STRING rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ASCII ,
+                        zilf:ISTRING ;
             skos:definition "MDL built-in function that returns a concatenated string of all values. values can be character or string."@en ;
             skos:editorialNote "A string is a block of contiguous bytes where each byte holds a character. See more about STRING  structure in The MDL Programming Language, Appendix 1."@en ;
             skos:example "<STRING !\\A <ASCII 66> \"CD\"> ; \"ABCD\""@en ;
@@ -6170,6 +6427,10 @@ zilf:SUBSTRUC rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
               skos:broader zilf:CoreFunctions ;
               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:BACK ,
+                        zilf:NTH ,
+                        zilf:PUT ,
+                        zilf:TOP ;
               skos:definition """MDL built-in function that copies an amount number of elements, starting at rest, from structure-from. The result is copied into structure-to, if supplied, otherwise a new structure is returned.
 
 Default value for rest is 0 and default value for amount is LENGTH – rest (in other words, copies from rest to end of structure-from).
@@ -6194,7 +6455,8 @@ zilf:SYNONYM rdf:type owl:NamedIndividual ,
            skos:related zilf:ADJ-SYNONYM ,
                         zilf:DIR-SYNONYM ,
                         zilf:PREP-SYNONYM ,
-                        zilf:VERB-SYNONYM ;
+                        zilf:VERB-SYNONYM ,
+                        zilf:SYNTAX ;
              skos:definition "ZIL parser library function that creates one or more synonyms to the original verb, adjective, preposition or direction. Instead of  SYNONYM it is also possible to use VERB-SYNONYM, ADJ-SYNONYM, PREP-SYNONYM and DIR-SYNONYM for verbs, adjectives, prepositions and directions respectively, ZILF handles them all like aliases to SYNONYM."@en ;
              skos:editorialNote "Note that due to the way words, especially adjectives and nouns,  are stored in the vocabulary synonyms for adjectives only work in version 3 (ZIP) games."@en ;
              skos:example """<SYNONYM NORTH FORE>
@@ -6262,6 +6524,10 @@ Each occurrence of an action-routine-name together with an optional preaction-ro
 <SYNTAX WAKE OBJECT (FIND PERSONBIT) UP OBJECT
     (FIND KLUDGEBIT) = V-WAKE>"""@en ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:BUZZ ,
+                        zilf:DIRECTIONS ,
+                        zilf:SYNONYM ,
+                        zilf:VOC ;
            skos:prefLabel "SYNTAX"@en .
 
 
@@ -6299,6 +6565,10 @@ zilf:TABLE rdf:type owl:NamedIndividual ,
            skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ITABLE ,
+                        zilf:LTABLE ,
+                        zilf:PLTABLE ,
+                        zilf:PTABLE ;
            skos:definition """ZIL library function that defines a table containing the specified values. The following flags control the table format.
 
 *   WORD causes the elements to be 2-byte words. This is the default.
@@ -6326,6 +6596,7 @@ The flag LENGTH is implied in LTABLE and PLTABLE. The flag PURE is implied in PT
 |  Element 0 BYTE | Element 1 BYTE | Element 2 BYTE | Element 3 BYTE | Element 4 BYTE |
 | --- | --- | --- | --- |
 | 4 | 1 | 2 | 3 | 4 |"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<TABLE [(flags ...)] values ...>"@en .
 
 
@@ -6350,6 +6621,7 @@ The built-in tokens are:
 | C * | `<PRINTC .X>` | Print character |
 | B * | `<PRINTB .X>` | Print unpacked-string |"""@en ;
           skos:example "<TELL \"You have \" N ,SCORE \" points.\" CR>  ;  \"You have 42 points.\\n\""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
           skos:prefLabel "<TELL token-commands ...>"@en .
 
 
@@ -6427,6 +6699,8 @@ zilf:TOP rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
          skos:broader zilf:CoreFunctions ;
          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:BACK ,
+                        zilf:SUBSTRUC ;
          skos:definition "MDL built-in function that returns array with all elements put back in  array. TOP only works on the structures VECTOR or STRING (arrays) and not on a LIST (a LIST is only pointing forward)."@en ;
          skos:editorialNote "The returned array is not a copy but pointing to the same array with another starting element. Also see BACK, NTH, PUT, REST and SUBSTRUC."@en ;
          skos:example """<SETG STRUCT1 [1 2 3 4 5]>  ;  STRUCT1 = [1 2 3 4 5]
@@ -6466,6 +6740,7 @@ zilf:TYPE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
           skos:broader zilf:CoreFunctions ;
           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:NEWTYPE ;
           skos:definition "MDL built-in function that evaluates to the type of value. See also ALLTYPES."@en ;
           skos:example """<TYPE !\\A>  ;  CHARACTER
 <TYPE <+1 2>>  ;  FIX
@@ -6480,6 +6755,7 @@ zilf:TYPEPRIM rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
               skos:broader zilf:CoreFunctions ;
               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:NEWTYPE ;
               skos:definition "MDL built-in function that evaluates to the primitive type of type. The primitive types are  ATOM, FIX, LIST, STRING, TABLE and VECTOR."@en ;
               skos:example """<TYPEPRIM CHARACTER>  ;  FIX
 <TYPEPRIM FORM>  ;  LIST
@@ -6494,6 +6770,7 @@ zilf:UNASSIGN rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
               skos:broader zilf:CoreFunctions ;
               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/ASSIGNED?> ;
               skos:definition "MDL built-in function that unassigns the local atom (removes its LVAL)."@en ;
               skos:editorialNote "It is possible to supply an environment for UNASSIGN. See EVAL for more about the environment. (Note: the ZILF Reference Guide text erroneously says 'global atom', though its example and MDL semantics apply to local LVALs; use GUNASSIGN for global atoms.)"@en ;
               skos:example """<SET X 1>
@@ -6510,6 +6787,7 @@ zilf:UNPARSE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:PNAME ;
              skos:definition "MDL built-in function that returns a STRING representation of value. Unlike PNAME, UNPASE prints an ATOMs trailers if required."@en ;
              skos:example """<UNPARSE 123>  ;  \"123\"
 <UNPARSE <+ 1 2>>  ;  \"3\"
@@ -6526,6 +6804,7 @@ zilf:USE rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
          skos:broader zilf:CoreFunctions ;
          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:INCLUDE ;
          skos:definition """MDL package system that  activates one or many package-names and makes its content available in the current OBLIST-path. In practice USE copies the OBLIST package-name and adds it last to the local OBLIST (<LVAL OBLIST>). This means that all ATOMs on the external package OBLIST becomes available in current environment. 
 
 If the package-name is not available in the current environment, USE tries to load 
@@ -6544,6 +6823,7 @@ zilf:USE-WHEN rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
               skos:broader zilf:CoreFunctions ;
               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:INCLUDE ;
               skos:definition "MDL package system that is exactly like USE but only activates the package-name if the condition evaluates to TRUE."@en ;
               skos:editorialNote "See PACKAGE and USE."@en ;
               skos:example """<PACKAGE \"FOO\">
@@ -6615,6 +6895,8 @@ zilf:VECTOR rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:IVECTOR ,
+                        zilf:SORT ;
             skos:altLabel "[values ...]"@en ;
             skos:definition """MDL built-in function that  returns a VECTOR of containing values.
 
@@ -6671,6 +6953,9 @@ zilf:VERSION rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
              skos:broader zilf:CoreFunctions ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/CHECK-VERSION?> ,
+                        <http://example.org/zilf/VERSION?> ,
+                        zilf:ZIP-OPTIONS ;
              skos:definition """ZIL library function that tells the compiler which Z-machine version that this program is targeting.
 
 Version 3 or ZIP
@@ -6708,6 +6993,10 @@ zilf:VOC rdf:type owl:NamedIndividual ,
                     zilf:ParserDirective ;
          skos:broader zilf:ParserSystem ;
          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ADD-WORD ,
+                        zilf:PosP1Object ,
+                        zilf:PosPSObject ,
+                        zilf:SYNTAX ;
          skos:definition """ZIL parser library function that  inserts the string in the game vocabulary (dictionary). Normally there is no need to define the vocabulary with VOC, the vocabulary is automatically updated with words when you define ROOMs, OBJECTs, SYNTAX, etc.
 
 What follows below is a description of the vocabulary when you use the standard parser library. The vocabulary description for the new parser (<SETG NEW-PARSER? T>) is in ADD-WORD.
@@ -6811,6 +7100,7 @@ zilf:WINATTR rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
              skos:broader zilf:ZCodeBuiltIns ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:WINPOS ;
              skos:definition """Change flags for `window-number`.
 
 The `flags` are:
@@ -6845,6 +7135,7 @@ zilf:WINGET rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
             skos:broader zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:WINPUT ;
             skos:definition "Z-code built-in function that reads property on window-number."@en ;
             skos:editorialNote "ZILF supports WINGET in versions 6-."@en ;
             skos:example """;  From Shogun
@@ -6867,6 +7158,8 @@ zilf:WINPOS rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
             skos:broader zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:WINATTR ,
+                        zilf:WINSIZE ;
             skos:definition "Z-code built-in function that moves window-number to position row column (pixels). (1, 1) is in the top left corner."@en ;
             skos:editorialNote "ZILF supports WINPOS in versions 6-."@en ;
             skos:example """;  From Shogun
@@ -6887,6 +7180,7 @@ zilf:WINPUT rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
             skos:broader zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:WINGET ;
             skos:definition "Z-code built-in function that writes value to property window-number."@en ;
             skos:editorialNote "ZILF supports WINPUT in versions 6-."@en ;
             skos:example """;  From Shogun
@@ -6910,6 +7204,7 @@ zilf:WINSIZE rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
              skos:broader zilf:ZCodeBuiltIns ;
              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:WINPOS ;
              skos:definition "Z-code built-in function that changes window-number size."@en ;
              skos:editorialNote "ZILF supports WINSIZE in versions 6-."@en ;
              skos:example """;  From Arthur
@@ -7159,6 +7454,7 @@ zilf:ZIP-OPTIONS rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                  skos:broader zilf:CoreFunctions ;
                  skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:VERSION ;
                  skos:definition """ZIL library function that sets the corresponding bits in the header. This tells the Z-machine that runs the game, the interpreter, that the game intends to use these functions.
 
 `Option` (Version): Description
@@ -7291,6 +7587,8 @@ zilf:ZWSTR rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
            skos:broader zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:PRINTB ,
+                        zilf:READ ;
            skos:definition "Z-code built-in function that encodes length characters starting at offset from ZSCII word zscii-text and stores result in 6-byte Z-encoded dest-table."@en ;
            skos:editorialNote "ZILF supports ZWSTR in versions 5-."@en ;
            skos:example """<GLOBAL SRCBUF <TABLE (STRING) \"hello\">>
@@ -7346,6 +7644,7 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
            skos:historyNote "Zapf syntax: MUL, Inform syntax: mul"@en ;
            zilf:zapfSyntax "MUL"^^xsd:string ;
            zilf:informSyntax "mul"^^xsd:string ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<* numbers ...>"@en .
 
 
@@ -7364,6 +7663,7 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
            skos:historyNote "Zapf syntax: ADD, Inform syntax: add"@en ;
            zilf:zapfSyntax "ADD"^^xsd:string ;
            zilf:informSyntax "add"^^xsd:string ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<+ numbers ...>"@en .
 
 
@@ -7384,6 +7684,7 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
            skos:historyNote "Zapf syntax: SUB, Inform syntax: sub"@en ;
            zilf:zapfSyntax "SUB"^^xsd:string ;
            zilf:informSyntax "sub"^^xsd:string ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<- numbers ...>"@en .
 
 
@@ -7396,12 +7697,16 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
            skos:broader zilf:CoreFunctions ,
                         zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/1?> ,
+                        <http://example.org/zilf/F?> ,
+                        <http://example.org/zilf/T?> ;
            skos:altLabel "<ZERO? value>"@en ;
            skos:definition "MDL and Z-code built-in predicate that returns true if value is 0, otherwise false."@en ;
            skos:example """<0? <- 1 1>>  ;  TRUE"""@en ;
            skos:historyNote "Zapf syntax: ZERO?, Inform syntax: jz"@en ;
            zilf:zapfSyntax "ZERO?"^^xsd:string ;
            zilf:informSyntax "jz"^^xsd:string ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<0? value>"@en .
 
 
@@ -7414,8 +7719,10 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
            skos:broader zilf:CoreFunctions ,
                         zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/0?> ;
            skos:definition "MDL and Z-code built-in predicate that returns true if value is 1, otherwise false."@en ;
            skos:example """<1? <- 2 1>>  ;  TRUE"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<1? value>"@en .
 
 
@@ -7439,6 +7746,7 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
            skos:historyNote "Zapf syntax: EQUAL?, Inform syntax: je"@en ;
            zilf:zapfSyntax "EQUAL?"^^xsd:string ;
            zilf:informSyntax "je"^^xsd:string ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<==? value1 value2>"@en .
 
 
@@ -7451,7 +7759,9 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
            skos:broader zilf:CoreFunctions ,
                         zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:related <http://example.org/zilf/N=?> ;
+           skos:related <http://example.org/zilf/N=?> ,
+                        <http://example.org/zilf/G=?> ,
+                        <http://example.org/zilf/L=?> ;
            skos:altLabel "<EQUAL? value1 value2 ...>"@en ;
            skos:definition "MDL and Z-code predicate that returns TRUE if value1 and value2 are of the same TYPE and structurally equal (or equal to any subsequent argument in Z-code), otherwise FALSE."@en ;
            skos:example """<=? 1 1>  ;  TRUE
@@ -7459,6 +7769,7 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
            skos:historyNote "Zapf syntax: EQUAL?, Inform syntax: je"@en ;
            zilf:zapfSyntax "EQUAL?"^^xsd:string ;
            zilf:informSyntax "je"^^xsd:string ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<=? value1 value2>"@en .
 
 
@@ -7469,6 +7780,7 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                                skos:broader zilf:CoreFunctions ;
                                skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:AND ;
                                skos:definition "MDL built-in function that returns the same result as AND with the difference that all expressions are evaluated."@en ;
                                skos:example """<AND? <=? 1 1> <N=? 1 2>>  ;  True
 <AND? <=? 1 2> <SET X 2>>  ;  X is set to 2 because all expressions are evaluated"""@en ;
@@ -7511,6 +7823,8 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
                                     skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
                                     skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/BOUND?> ,
+                        zilf:UNASSIGN ;
                                     skos:altLabel "<ASSIGNED? atom [environment]>"@en ;
                                     skos:definition """MDL built-in predicate (<ASSIGNED? atom [environment]>) that returns true if atom has a local value (LVAL) in the given or current environment.
 
@@ -7541,6 +7855,7 @@ Z-code built-in predicate (<ASSIGNED? name>) that tests if an optional argument 
                     zilf:CoreFunction ;
                                  skos:broader zilf:CoreFunctions ;
                                  skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/ASSIGNED?> ;
                                  skos:definition """MDL built-in predicate that returns true if the atom ever had a local value in the environment.
 
 If no environment is supplied, the environment defaults to current scope. See EVAL for more about the environment."""@en ;
@@ -7560,6 +7875,7 @@ If no environment is supplied, the environment defaults to current scope. See EV
                     zilf:CoreFunction ;
                                          skos:broader zilf:CoreFunctions ;
                                          skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:VERSION ;
                                          skos:definition "ZIL library predicate that  returns TRUE if current setting of VERSION is version-spec. Valid values for version-spec are ZIP, EZIP, XZIP, YZIP and the values 3-8."@en ;
                                          skos:example """<VERSION XZIP>
 <CHECK-VERSION? ZIP>  ;  #FALSE
@@ -7587,6 +7903,7 @@ If no environment is supplied, the environment defaults to current scope. See EV
                     zilf:CoreFunction ;
                                 skos:broader zilf:CoreFunctions ;
                                 skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:GDECL ;
                                 skos:definition "MDL built-in predicate that returns TRUE if value checks against pattern, otherwise FALSE. For the format of the pattern, see GDECL."@en ;
                                 skos:example """;  Simple DECL
 <DECL? 1 FIX>  ;  T
@@ -7687,6 +8004,7 @@ If no environment is supplied, the environment defaults to current scope. See EV
                     zilf:CoreFunction ;
                                  skos:broader zilf:CoreFunctions ;
                                  skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/STRUCTURED?> ;
                                  skos:definition "MDL built-in predicate that returns true if structure contains no elements, otherwise false."@en ;
                                  skos:editorialNote "structure must be an object that STRUCTURED? evaluates to true."@en ;
                                  skos:example """<EMPTY? [1 2 3]>  ;  False
@@ -7701,6 +8019,7 @@ If no environment is supplied, the environment defaults to current scope. See EV
                     zilf:ZCodeBuiltIn ;
                              skos:broader zilf:ZCodeBuiltIns ;
                              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/0?> ;
                              skos:definition "Z-code built-in predicate that tests is expression evaluates to false."@en ;
                              skos:editorialNote "ZILF supports F? in all versions."@en ;
                              skos:example """<F? <=? 1 1>>  ;  False
@@ -7716,6 +8035,9 @@ If no environment is supplied, the environment defaults to current scope. See EV
                     zilf:ZCodeBuiltIn ;
                                  skos:broader zilf:ZCodeBuiltIns ;
                                  skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/NEXT?> ,
+                        zilf:LOC ,
+                        zilf:MAP-CONTENTS ;
                                  skos:definition "Z-code built-in function that returns the first object inside (contained) in the object. Returns 0 (false) if no object exists."@en ;
                                  skos:editorialNote "ZILF supports FIRST? in all versions."@en ;
                                  skos:example "<SET RM <FIRST? ,ROOMS>>  ;  Sets RM to first object in ROOMS. Also evaluates to true (all values not 0 is true)"@en ;
@@ -7782,9 +8104,12 @@ If needed, ZILF will move the extra variables into a table (GLOBAL-VARS-TABLE) a
            skos:broader zilf:CoreFunctions ,
                         zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/=?> ,
+                        <http://example.org/zilf/G?> ;
            skos:definition "MDL and Z-code predicate that returns true if value1 is greater than or equal to value2, otherwise false."@en ;
            skos:example """<G=? 5 4>  ;  T
 <G=? 5 5>  ;  T"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<G=? value1 value2>"@en .
 
 
@@ -7797,9 +8122,11 @@ If needed, ZILF will move the extra variables into a table (GLOBAL-VARS-TABLE) a
                              skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
                              skos:inScheme zilf:ZILF_Scheme ;
-           skos:related <http://example.org/zilf/GRTR?> ;
+           skos:related <http://example.org/zilf/GRTR?> ,
+                        <http://example.org/zilf/G=?> ;
                              skos:definition "MDL built-in predicate that returns true if value1 is greater than value2, otherwise the predicate returns false."@en ;
                              skos:editorialNote "'G' means \"is greater than.\""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
                              skos:prefLabel "<G? value1 value2>"@en .
 
 
@@ -7810,6 +8137,8 @@ If needed, ZILF will move the extra variables into a table (GLOBAL-VARS-TABLE) a
                     zilf:CoreFunction ;
                                      skos:broader zilf:CoreFunctions ;
                                      skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/GBOUND?> ,
+                        zilf:GUNASSIGN ;
                                      skos:definition "MDL built-in predicate that returns true if atom has a GVAL (global value)."@en ;
                                      skos:example """<GASSIGNED? X>  ;  False 
 <SETG X 1> 
@@ -7824,6 +8153,7 @@ If needed, ZILF will move the extra variables into a table (GLOBAL-VARS-TABLE) a
                     zilf:CoreFunction ;
                                   skos:broader zilf:CoreFunctions ;
                                   skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/GASSIGNED?> ;
                                   skos:definition "MDL built-in predicate that returns true if the atom ever had a global value."@en ;
                                   skos:example """<SETG X 42> 
 <GASSIGNED? X>  ;  True 
@@ -7886,6 +8216,7 @@ If needed, ZILF will move the extra variables into a table (GLOBAL-VARS-TABLE) a
                     zilf:ZCodeBuiltIn ;
                               skos:broader zilf:ZCodeBuiltIns ;
                               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:MOVE ;
                               skos:definition "Z-code built-in predicate that returns true if object1 is in object2 (object1 has object2 as parent),otherwise false."@en ;
                               skos:editorialNote "ZILF supports IN? in all versions."@en ;
                               skos:example """<OBJECT ANIMAL>
@@ -7937,9 +8268,12 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
            skos:broader zilf:CoreFunctions ,
                         zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/=?> ,
+                        <http://example.org/zilf/L?> ;
            skos:definition "MDL and Z-code predicate that returns true if value1 is less than or equal to value2, otherwise false."@en ;
            skos:example """<L=? 5 4>  ;  <>
 <L=? 5 5>  ;  T"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<L=? value1 value2>"@en .
 
 
@@ -7952,9 +8286,11 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
                              skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
                              skos:inScheme zilf:ZILF_Scheme ;
-           skos:related <http://example.org/zilf/LESS?> ;
+           skos:related <http://example.org/zilf/LESS?> ,
+                        <http://example.org/zilf/L=?> ;
                              skos:definition "MDL built-in predicate that returns true if value1 is lower than value2 otherwise false."@en ;
                              skos:editorialNote "L means less than."@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
                              skos:prefLabel "<L? value1 value2>"@en .
 
 
@@ -7965,6 +8301,9 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
                     zilf:CoreFunction ;
                                  skos:broader zilf:CoreFunctions ;
                                  skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:TypeACTIVATION ,
+                        zilf:TypeENVIRONMENT ,
+                        zilf:TypeTUPLE ;
                                  skos:definition "MDL built-in predicate  that returns TRUE if portion of the stack value occupies is still active, otherwise FALSE. Although LEGAL? works for all TYPEs, it’s only useful for those TYPEs that live on the stack, like TUPLE, activation and environment, all other types always return TRUE."@en ;
                                  skos:example """;  \"Activation\"
 <DEFINE FOO ACT () <SETG ACT .ACT> <LEGAL? .ACT>>
@@ -7988,6 +8327,7 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
                     zilf:CoreFunction ;
                                   skos:broader zilf:CoreFunctions ;
                                   skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/STRUCTURED?> ;
                                   skos:definition "MDL built-in predicate that returns false if LENGTH of structure is greater than limit, otherwise true (it actually returns LENGTH of structure)."@en ;
                                   skos:editorialNote "LENGTH? answers the question: \"is LENGTH of structure less or equal to limit?\""@en ;
                                   skos:example """<LENGTH? (1 2 3) 1>  ;  False
@@ -8067,6 +8407,7 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
 <N==? .X 1>  ;  False
 <SET X (1 2 3)>
 <N==? .X (1 2 3)>  ;  True"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<N==? value1 value2>"@en .
 
 
@@ -8083,6 +8424,7 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
            skos:definition "MDL and Z-code predicate that returns false if value1 and value2 are structurally equal (or equal to any subsequent argument in Z-code), otherwise true. Opposite of =?."@en ;
            skos:example """<N=? 1 1>  ;  FALSE
 <N=? 1 2>  ;  TRUE"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
            skos:prefLabel "<N=? value1 value2>"@en .
 
 
@@ -8106,6 +8448,9 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
                     zilf:ZCodeBuiltIn ;
                                 skos:broader zilf:ZCodeBuiltIns ;
                                 skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/FIRST?> ,
+                        zilf:LOC ,
+                        zilf:MAP-CONTENTS ;
                                 skos:definition "Returns object after object in object-list (sibling). Returns 0 (false) if no object exists."@en ;
                                 skos:editorialNote "ZILF supports NEXT? in all versions."@en ;
                                 skos:example """<OBJECT ANIMAL>
@@ -8128,6 +8473,7 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
                     zilf:CoreFunction ;
                                   skos:broader zilf:CoreFunctions ;
                                   skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:BLOCK ;
                                   skos:definition "MDL built-in predicate that returns the OBLIST that contains the atom. If the atom is not in any OBLIST it returns FALSE."@en ;
                                   skos:example """<==? <OBLIST? STRING> <ROOT>>  ;  T   
 <OBLIST? <ATOM \"SPANK-NEW-ATOM\">>  ;  #FALSE
@@ -8142,6 +8488,7 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
                     zilf:CoreFunction ;
                               skos:broader zilf:CoreFunctions ;
                               skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OR ;
                               skos:definition "MDL built-in function that returns the same result as OR with the difference that all expressions are evaluated."@en ;
                               skos:example """<OR? <=? 1 2> <=? 1 1>>  ;  True
 <OR? <=? 1 1> <SET X 2>>  ;  X is set to 2 because all expressions are evaluated"""@en ;
@@ -8227,6 +8574,9 @@ By default, if ORDER-TREE? is not used, the order is the same as REVERSE-DEFINED
                     zilf:CoreFunction ;
                                       skos:broader zilf:CoreFunctions ;
                                       skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/EMPTY?> ,
+                        <http://example.org/zilf/LENGTH?> ,
+                        zilf:LENGTH ;
                                       skos:definition """MDL bulit-in predicate that returns true if value is of a structured TYPE. The structured TYPEs are:
 
 *  CHANNEL
@@ -8297,9 +8647,11 @@ By default, if ORDER-TREE? is not used, the order is the same as REVERSE-DEFINED
                     zilf:ZCodeBuiltIn ;
                              skos:broader zilf:ZCodeBuiltIns ;
                              skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/0?> ;
                              skos:definition "Predicate. Test if expression evaluates to true ( not 0)."@en ;
                              skos:example """<T? <=? 1 1>>  ;  True  
 <T? <=? 1 2>>  ;  False"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
                              skos:prefLabel "<T? expression>"@en .
 
 
@@ -8310,6 +8662,9 @@ By default, if ORDER-TREE? is not used, the order is the same as REVERSE-DEFINED
                     zilf:CoreFunction ;
                                 skos:broader zilf:CoreFunctions ;
                                 skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/VALID-TYPE?> ,
+                        zilf:ALLTYPES ,
+                        zilf:PRIMTYPE ;
                                 skos:definition "MDL built-in predicate that evaluates to type-i only if <==? type-i > is true. It is faster and gives more information than OR-ing tests for each TYPE. If the test fails for all type-i’s, TYPE? returns #FALSE ()."@en ;
                                 skos:example """<TYPE? !\\A CHARACTER FIX>  ;  CHARACTER
 <TYPE? <+1 2> CHARACTER FIX>  ;  FIX
@@ -8324,6 +8679,7 @@ By default, if ORDER-TREE? is not used, the order is the same as REVERSE-DEFINED
                     zilf:CoreFunction ;
                                       skos:broader zilf:CoreFunctions ;
                                       skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/TYPE?> ;
                                       skos:definition "MDL build-in function that returns the TYPE if the atom is a valid name of a TYPE (the atom name is in ALLTYPES), otherwise FALSE."@en ;
                                       skos:example """<VALID-TYPE? VECTOR>  ;  VECTOR
 <VALID-TYPE? FOO>  ;  #FALSE
@@ -8341,6 +8697,7 @@ By default, if ORDER-TREE? is not used, the order is the same as REVERSE-DEFINED
                                    skos:broader zilf:CoreFunctions ,
                       zilf:ZCodeBuiltIns ;
                                    skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:VERSION ;
                                    skos:definition """ZIL library predicate (outside ROUTINE) and Z-code conditional (inside ROUTINE) that selects different code blocks depending on the Z-machine VERSION (at runtime inside a routine, checked against header ZVERSION bytes 0-1).
 
 Valid version-spec values:
@@ -8362,6 +8719,7 @@ Valid version-spec values:
   (ZIP <SET X 1> <SET Y 1>)
   (XZIP <SET X 2> <SET Y 2>)
   (ELSE <SET X 3> <SET Y 2>)>"""@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
                                    skos:prefLabel "<VERSION? (version-spec body ...) ...>"@en .
 
 
@@ -8965,6 +9323,8 @@ zilf:OpCALL1 rdf:type owl:NamedIndividual,
            skos:historyNote "Zapf syntax: CALL1, Inform syntax: call_1s"@en ;
            zilf:zapfSyntax "CALL1"^^xsd:string ;
            zilf:informSyntax "call_1s"^^xsd:string ;
+           zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4+ (call_1s)"^^xsd:string ;
            skos:prefLabel "CALL1"@en .
 
 
@@ -8980,6 +9340,8 @@ zilf:OpCALL2 rdf:type owl:NamedIndividual,
            skos:historyNote "Zapf syntax: CALL2, Inform syntax: call_2s"@en ;
            zilf:zapfSyntax "CALL2"^^xsd:string ;
            zilf:informSyntax "call_2s"^^xsd:string ;
+           zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4+ (call_2s)"^^xsd:string ;
            skos:prefLabel "CALL2"@en .
 
 
@@ -8995,6 +9357,8 @@ zilf:OpCALL rdf:type owl:NamedIndividual,
            skos:historyNote "Zapf syntax: CALL, Inform syntax: call_vs"@en ;
            zilf:zapfSyntax "CALL"^^xsd:string ;
            zilf:informSyntax "call_vs"^^xsd:string ;
+           zilf:minZMachineVersion "3"^^xsd:integer ;
+           zilf:zMachineVersionRange "3+ (call_vs)"^^xsd:string ;
            skos:prefLabel "CALL"@en .
 
 
@@ -9010,6 +9374,8 @@ zilf:OpICALL1 rdf:type owl:NamedIndividual,
            skos:historyNote "Zapf syntax: ICALL1, Inform syntax: call_1n"@en ;
            zilf:zapfSyntax "ICALL1"^^xsd:string ;
            zilf:informSyntax "call_1n"^^xsd:string ;
+           zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+ (call_1n)"^^xsd:string ;
            skos:prefLabel "ICALL1"@en .
 
 
@@ -9025,6 +9391,8 @@ zilf:OpICALL2 rdf:type owl:NamedIndividual,
            skos:historyNote "Zapf syntax: ICALL2, Inform syntax: call_2n"@en ;
            zilf:zapfSyntax "ICALL2"^^xsd:string ;
            zilf:informSyntax "call_2n"^^xsd:string ;
+           zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+ (call_2n)"^^xsd:string ;
            skos:prefLabel "ICALL2"@en .
 
 
@@ -9040,6 +9408,8 @@ zilf:OpICALL rdf:type owl:NamedIndividual,
            skos:historyNote "Zapf syntax: ICALL, Inform syntax: call_vn"@en ;
            zilf:zapfSyntax "ICALL"^^xsd:string ;
            zilf:informSyntax "call_vn"^^xsd:string ;
+           zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+ (call_vn)"^^xsd:string ;
            skos:prefLabel "ICALL"@en .
 
 
@@ -9055,6 +9425,8 @@ zilf:OpIXCALL rdf:type owl:NamedIndividual,
            skos:historyNote "Zapf syntax: IXCALL, Inform syntax: call_vn2"@en ;
            zilf:zapfSyntax "IXCALL"^^xsd:string ;
            zilf:informSyntax "call_vn2"^^xsd:string ;
+           zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+ (call_vn2)"^^xsd:string ;
            skos:prefLabel "IXCALL"@en .
 
 
@@ -9070,6 +9442,8 @@ zilf:OpJUMP rdf:type owl:NamedIndividual,
            skos:historyNote "Zapf syntax: JUMP, Inform syntax: jump"@en ;
            zilf:zapfSyntax "JUMP"^^xsd:string ;
            zilf:informSyntax "jump"^^xsd:string ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:zMachineVersionRange "1+ (jump)"^^xsd:string ;
            skos:prefLabel "JUMP"@en .
 
 
@@ -9085,6 +9459,8 @@ zilf:OpNOOP rdf:type owl:NamedIndividual,
            skos:historyNote "Zapf syntax: NOOP, Inform syntax: nop"@en ;
            zilf:zapfSyntax "NOOP"^^xsd:string ;
            zilf:informSyntax "nop"^^xsd:string ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:zMachineVersionRange "1+ (nop)"^^xsd:string ;
            skos:prefLabel "NOOP"@en .
 
 
@@ -9100,6 +9476,8 @@ zilf:OpXCALL rdf:type owl:NamedIndividual,
            skos:historyNote "Zapf syntax: XCALL, Inform syntax: call_vs2"@en ;
            zilf:zapfSyntax "XCALL"^^xsd:string ;
            zilf:informSyntax "call_vs2"^^xsd:string ;
+           zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4+ (call_vs2)"^^xsd:string ;
            skos:prefLabel "XCALL"@en .
 
 
@@ -9183,6 +9561,7 @@ zilf:HdrZVERSION rdf:type owl:NamedIndividual,
                     zilf:OrdinaryHeaderField ;
            skos:broader zilf:OrdinaryHeaderFields ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:LOWCORE ;
            skos:definition "Bytes 0-1 (Ver 1-, R): Byte 0 is the Z-machine version number; Byte 1 is Flags 1 (V1-3: status line type, split disc, Tandy bit, status line unavailable, screen-splitting, proportional font; V4+: colors, pictures, bold, italic, monospace, sound, timed input)."@en ;
            zilf:headerOffset "0-1"^^xsd:string ;
            zilf:accessMode "R"^^xsd:string ;
@@ -9230,6 +9609,7 @@ zilf:HdrSTART rdf:type owl:NamedIndividual,
            zilf:headerOffset "6-7"^^xsd:string ;
            zilf:accessMode "R"^^xsd:string ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:zMachineVersionRange "1-5 (PC byte addr), 6 (main routine packed addr)"^^xsd:string ;
            skos:prefLabel "START"@en .
 
 
@@ -9296,6 +9676,7 @@ zilf:HdrFLAGS rdf:type owl:NamedIndividual,
                     zilf:OrdinaryHeaderField ;
            skos:broader zilf:OrdinaryHeaderFields ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:LOWCORE ;
            skos:definition "Bytes 16-17 (Flags 2, R/W): Bit 0 transcripting (V1-, R/W), Bit 1 force monospace (V3-, R/W), Bit 2 redraw request (V6-, R/W), Bit 3 pictures (V5-, R), Bit 4 UNDO (V5-, R; V3 Lurking Horror sound), Bit 5 mouse (V5-, R), Bit 6 colors (V5-, R), Bit 7 sound (V5-, R), Bit 8 menu (V6, R)."@en ;
            zilf:headerOffset "16-17"^^xsd:string ;
            zilf:accessMode "R/W"^^xsd:string ;
@@ -9635,10 +10016,12 @@ zilf:HdrEXTAB rdf:type owl:NamedIndividual,
                     zilf:OrdinaryHeaderField ;
            skos:broader zilf:OrdinaryHeaderFields ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:LOWCORE ;
            skos:definition "Bytes 54-55 (Ver 5-, R): Header extension table byte address."@en ;
            zilf:headerOffset "54-55"^^xsd:string ;
            zilf:accessMode "R"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
            skos:prefLabel "EXTAB"@en .
 
 
@@ -10225,6 +10608,7 @@ zilf:TypeTUPLE rdf:type owl:NamedIndividual ,
                     zilf:DataType ;
            skos:broader zilf:DataTypes ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/LEGAL?> ;
            skos:definition "Stack-allocated vector type in MDL used for variable-length argument lists (\"TUPLE\" in FUNCTION/DEFINE) and intermediate results in MAPF/MAPR. ZILF treats TUPLE as an alias for VECTOR."@en ;
            skos:editorialNote "In MDL, a TUPLE is only valid while its creating function frame is active on the stack (checked with LEGAL?)."@en ;
            skos:prefLabel "TUPLE (Type)"@en .
@@ -10237,6 +10621,7 @@ zilf:TypeACTIVATION rdf:type owl:NamedIndividual ,
                     zilf:DataType ;
            skos:broader zilf:DataTypes ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/LEGAL?> ;
            skos:definition "Stack-lived control-flow frame created automatically by PROG and REPEAT, or explicitly via a leading activation atom or \"NAME\"/\"ACT\" parameter in FUNCTION, DEFINE, DEFMAC, BIND, PROG, REPEAT, or ROUTINE."@en ;
            skos:editorialNote "Passed to AGAIN and RETURN to target a specific enclosing block; remains valid (LEGAL? returns T) only while its block is active on the stack."@en ;
            skos:prefLabel "ACTIVATION (Type)"@en .
@@ -10249,6 +10634,7 @@ zilf:TypeENVIRONMENT rdf:type owl:NamedIndividual ,
                     zilf:DataType ;
            skos:broader zilf:DataTypes ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related <http://example.org/zilf/LEGAL?> ;
            skos:definition "Stack-lived variable-binding frame captured via the \"BIND\" parameter token in a FUNCTION, allowing dynamic lookup and mutation of LVALs in a caller's scope."@en ;
            skos:editorialNote "Accepted as an optional argument by EVAL, LVAL, SET, ASSIGNED?, BOUND?, UNASSIGN, and VALUE; validity is tested with LEGAL?."@en ;
            skos:prefLabel "ENVIRONMENT (Type)"@en .
@@ -10274,6 +10660,7 @@ zilf:LocROOMS rdf:type owl:NamedIndividual ,
                     zilf:SpecialLocation ;
            skos:broader zilf:SpecialLocations ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OBJECT ;
            skos:definition "Special parent container object holding all ROOM objects via (IN ROOMS) or (LOC ROOMS). Also recognized by ORDER-OBJECTS? to identify rooms."@en ;
            skos:prefLabel "ROOMS"@en .
 
@@ -10285,6 +10672,7 @@ zilf:LocGlobalObjects rdf:type owl:NamedIndividual ,
                     zilf:SpecialLocation ;
            skos:broader zilf:SpecialLocations ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OBJECT ;
            skos:definition "Special parent location for objects that the player can refer to from anywhere in the game."@en ;
            skos:prefLabel "GLOBAL-OBJECTS"@en .
 
@@ -10296,6 +10684,7 @@ zilf:LocLocalGlobals rdf:type owl:NamedIndividual ,
                     zilf:SpecialLocation ;
            skos:broader zilf:SpecialLocations ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OBJECT ;
            skos:definition "Special parent location for objects (such as doors or scenery shared across rooms) that are in scope only in ROOMs listing them in their (GLOBAL ...) property. Recognized by ORDER-OBJECTS? for ROOMS-AND-LGS-FIRST."@en ;
            skos:prefLabel "LOCAL-GLOBALS"@en .
 
@@ -10307,6 +10696,7 @@ zilf:LocGenericObjects rdf:type owl:NamedIndividual ,
                     zilf:SpecialLocation ;
            skos:broader zilf:SpecialLocations ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OBJECT ;
            skos:definition "Special parent location for abstract or conceptual objects rather than physical items (for example, the murder or the new will in Infocom's Deadline)."@en ;
            skos:prefLabel "GENERIC-OBJECTS"@en .
 
@@ -10333,6 +10723,7 @@ zilf:ArgMBEG rdf:type owl:NamedIndividual ,
                     zilf:ActionArgument ;
            skos:broader zilf:ActionArguments ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ROOM ;
            skos:definition "Room ACTION argument (RARG) passed before any object or verb action routines execute during a turn."@en ;
            skos:prefLabel "M-BEG"@en .
 
@@ -10344,6 +10735,7 @@ zilf:ArgMEND rdf:type owl:NamedIndividual ,
                     zilf:ActionArgument ;
            skos:broader zilf:ActionArguments ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ROOM ;
            skos:definition "Room ACTION argument (RARG) passed after object and verb action routines complete during a turn."@en ;
            skos:prefLabel "M-END"@en .
 
@@ -10355,6 +10747,7 @@ zilf:ArgMLOOK rdf:type owl:NamedIndividual ,
                     zilf:ActionArgument ;
            skos:broader zilf:ActionArguments ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ROOM ;
            skos:definition "Room ACTION argument (RARG) passed when the player executes LOOK to print a custom room description."@en ;
            skos:prefLabel "M-LOOK"@en .
 
@@ -10366,6 +10759,7 @@ zilf:ArgMENTER rdf:type owl:NamedIndividual ,
                     zilf:ActionArgument ;
            skos:broader zilf:ActionArguments ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ROOM ;
            skos:definition "Room ACTION argument (RARG) passed when the player enters a ROOM, before its room description is printed."@en ;
            skos:prefLabel "M-ENTER"@en .
 
@@ -10377,6 +10771,7 @@ zilf:ArgMOBJDESCQ rdf:type owl:NamedIndividual ,
                     zilf:ActionArgument ;
            skos:broader zilf:ActionArguments ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OBJECT ;
            skos:definition "DESCFCN routine argument querying whether the object uses a custom description; returning FALSE falls back to standard FDESC/LDESC output."@en ;
            skos:prefLabel "M-OBJDESC?"@en .
 
@@ -10388,6 +10783,7 @@ zilf:ArgMOBJDESC rdf:type owl:NamedIndividual ,
                     zilf:ActionArgument ;
            skos:broader zilf:ActionArguments ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:OBJECT ;
            skos:definition "DESCFCN routine argument instructing the routine to print the object's custom description."@en ;
            skos:prefLabel "M-OBJDESC"@en .
 
@@ -10602,6 +10998,7 @@ zilf:PosP1Object rdf:type owl:NamedIndividual ,
                     zilf:PartOfSpeechConstant ;
            skos:broader zilf:PartOfSpeechConstants ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:VOC ;
            skos:definition "Standard parser PoS constant (value 0; bits 0-1 = 0) indicating none, preposition, buzzword, or noun number is stored in vocabulary byte V1."@en ;
            skos:prefLabel "P1?OBJECT"@en .
 
@@ -10702,6 +11099,7 @@ zilf:PosPSObject rdf:type owl:NamedIndividual ,
                     zilf:PartOfSpeechConstant ;
            skos:broader zilf:PartOfSpeechConstants ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:VOC ;
            skos:definition "Standard parser PoS flag constant (value 128; bit 7) marking a vocabulary word as a noun (object)."@en ;
            skos:prefLabel "PS?OBJECT"@en .
 
