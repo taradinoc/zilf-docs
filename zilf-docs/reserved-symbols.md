@@ -37,9 +37,11 @@ FILE-FLAGS and ROUTINE-FLAGS flag instructing ZILF to emit extra instructions to
 ### ResDoFunnyReturns
 **Usage:** `DO-FUNNY-RETURNS?`
 
-**Alternative Usage:** `DO-FUNNY-RETURN?`
+**Alternative Usage:** `DO-FUNNY-RETURN?` | `FUNNY-RETURN?`
 
 Reserved GVAL (default: <> in V3-4, T in V5-) controlling whether <RETURN value> inside PROG/REPEAT exits the enclosing ROUTINE.
+
+> **Note:** The ZILF Reference Guide uses DO-FUNNY-RETURNS? in Appendix C, DO-FUNNY-RETURN? in the PROG/REPEAT descriptions, and FUNNY-RETURN? in PROG/REPEAT code examples.
 
 ---
 

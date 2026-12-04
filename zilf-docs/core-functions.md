@@ -340,7 +340,7 @@ Initially the A0 is the current alphabet. The characters 2, 3, 4 and 5 change al
 
 Characters 2 and 3 change the alphabet for the next character (“shift”) and characters 4 and 5 change the alphabet permanently (“shift lock”).
 
-> **Note:** CHARSET changes one character in one alphabet or changes an alphabet altogether.
+> **Note:** CHRSET changes one character in one alphabet or changes an alphabet altogether.
 
 ---
 
@@ -552,7 +552,7 @@ MDL built-in function that creates abstract record structures and creates an use
 
 type-name is the name of the new structure-type. There will also be a new TYPE with type-name and the MACRO, MAKE-[type-name] is created that can be used to create new instances of this new TYPE.
 
-The base-type is the container TYPE for this new structure-type. It is usually a VECTOR, LIST or TABLE. The struct-options are used to change the default behaviour of the base-type. It is possible to change the default behaviour with SET-DEFSTRUCT-DEFAULT-FILE. The struct-options are:
+The base-type is the container TYPE for this new structure-type. It is usually a VECTOR, LIST or TABLE. The struct-options are used to change the default behaviour of the base-type. It is possible to change the default behaviour with SET-DEFSTRUCT-FILE-DEFAULTS. The struct-options are:
 * 'CONSTRUCTOR: Defines a new constructor for the MAKE- MACRO. See examples below on how to define a new constructor. If there is no definition specified after 'CONSTRUCTOR no MACRO will be created for this type-name.
 * 'INIT-ARGS: Defines if there are arguments when the base-type is created. For example (PURE) when using TABLE as a container. Default is that there are no arguments.
 * 'NODECL: Specifies that no TYPE-checking should occur when storing values in container base-type. Default is that there is TYPE-checking.
@@ -1549,7 +1549,7 @@ Internally an OBLIST named PACKAGE is used in conjunction with BLOCK and ENDBLOC
 
 This means that every ATOM that is created inside the PACKAGE ends up on the internal OBLIST first. If ENTRY is used the ATOM is created/moved to the external OBLIST and finally RENTRY creates/moves the ATOM to the ROOT OBLIST.
 
-The PACKAGE definition is ended by END-PACKAGE (in fact an ENDBLOCK) which restores the OBLISTs to the state they had before the PACKAGE definition began.
+The PACKAGE definition is ended by ENDPACKAGE (in fact an ENDBLOCK) which restores the OBLISTs to the state they had before the PACKAGE definition began.
 
 When you decide to use a package by USE or USE-WHEN the OBLIST package-name is copied and added last to the local OBLIST (<LVAL OBLIST>). This means that all ATOMs on the external package OBLIST becomes available in current environment.
 
@@ -2141,7 +2141,7 @@ The flag LENGTH is implied in LTABLE and PLTABLE. The flag PURE is implied in PT
 ### TELL-TOKENS
 **Usage:** `<TELL-TOKENS {pattern form} ...>`
 
-ZIL library function that replaces current TELL-TOKENS with the specified list of pattern and form. These can then be used in TELL. See ADD-TELL-TOKEN for a description of pattern and form.
+ZIL library function that replaces current TELL-TOKENS with the specified list of pattern and form. These can then be used in TELL. See ADD-TELL-TOKENS for a description of pattern and form.
 
 ---
 
@@ -2207,7 +2207,7 @@ MDL built-in function that unassigns the local atom (removes its LVAL).
 ### UNPARSE
 **Usage:** `<UNPARSE value>`
 
-MDL built-in function that returns a STRING representation of value. Unlike PNAME, UNPASE prints an ATOMs trailers if required.
+MDL built-in function that returns a STRING representation of value. Unlike PNAME, UNPARSE prints an ATOM's trailers if required.
 
 ---
 
