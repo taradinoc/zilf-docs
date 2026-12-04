@@ -99,10 +99,10 @@ The search-flags HAVE, MANY and TAKE define the following rules for the OBJECT:
 
 *  MANY indicates that is possible to use multiple OBJECTs with this verb.
 
-*  TAKE indicates that if the OBJECT is not in  the player’s inventory but takeble the parser attempts to take the OBJECT, an so called implicit take is performed, before  
+*  TAKE indicates that if the OBJECT is not in  the player’s inventory but takeble the parser attempts to take the OBJECT, an so called implicit take is performed, before
 continuing (the OBJECT is moved to the player’s inventory and the parser prints something like “[Taken.]”).
 
-The search-flags CARRIED, HELD, IN-ROOM and ON-GROUND can be seen as hints to the parser where to first look for the OBJECT. These flags define the scope for the search. Note that these flags are only hints to the parser and if the OBJECT is not in the defined scope the parser continues the search in the other scopes before it fails. The default value for scope is that all flags are set. 
+The search-flags CARRIED, HELD, IN-ROOM and ON-GROUND can be seen as hints to the parser where to first look for the OBJECT. These flags define the scope for the search. Note that these flags are only hints to the parser and if the OBJECT is not in the defined scope the parser continues the search in the other scopes before it fails. The default value for scope is that all flags are set.
 
 *  CARRIED means to search  for the OBJECT inside open containers in the player’s inventory.
 
@@ -114,8 +114,8 @@ The search-flags CARRIED, HELD, IN-ROOM and ON-GROUND can be seen as hints to th
 
 Finally after the token = (equal-sign) there is one or two ROUTINE-names specified, action-routine-name and preaction-routine-name (optional). By convention these handlers are usually named V-verb and PRE-verb, respectively.
 
-The preaction-routine-name is fired before the OBJECTs action-routine and the 
-action-routine-name is fired after the OBJECTs action-routine. The preaction is usually 
+The preaction-routine-name is fired before the OBJECTs action-routine and the
+action-routine-name is fired after the OBJECTs action-routine. The preaction is usually
 used to check the prerequisites for the verb, for example that you have a weapon before attacking something so you don’t have to check that in every attackable OBJECTs action-routine. The action-routine-name is usually used to handle response when the OBJECTs action-routine fails.
 
 Each occurrence of an action-routine-name together with an optional preaction-routine-name must always have the same pattern (same action-routine-name can’t exist with different preaction-routine-names).
@@ -178,15 +178,15 @@ For V2, Byte 8 is used for NOUNs (V1 & V2 gives 2 bytes, 1-65535 OBJECTs).
 
 The different part-of-speech and first definitions have all global values defined as:
 
-- P1?OBJECT    0 
-- P1?VERB    1 
-- P1?ADJECTIVE   2 
-- P1?DIRECTION   3 
-- PS?BUZZ-WORD   4 
-- PS?PREPOSITION   8 
-- PS?DIRECTION  16 
-- PS?ADJECTIVE  32 
-- PS?VERB   64 
+- P1?OBJECT    0
+- P1?VERB    1
+- P1?ADJECTIVE   2
+- P1?DIRECTION   3
+- PS?BUZZ-WORD   4
+- PS?PREPOSITION   8
+- PS?DIRECTION  16
+- PS?ADJECTIVE  32
+- PS?VERB   64
 - PS?OBJECT  128
 
 ---

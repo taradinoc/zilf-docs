@@ -149,7 +149,7 @@ Z-code built-in predicate (<ASSIGNED? name>) that tests if an optional argument 
 
 MDL built-in function (<BACK array [count]>) that moves count elements back in a VECTOR or STRING array.
 
-Z-code built-in function (<BACK table [bytes]>) that returns table with address moved bytes back (or aliases SUB for numbers). If the count moves past the start of the table no error is raised. Default value for bytes is 1. 
+Z-code built-in function (<BACK table [bytes]>) that returns table with address moved bytes back (or aliases SUB for numbers). If the count moves past the start of the table no error is raised. Default value for bytes is 1.
 
 Note that this is not a copy of the table, it is pointing to the same table with another starting address. Also see GET, GETB, PUT, PUTB and REST.
 
@@ -182,7 +182,7 @@ Z-code built-in function that is a bitwise NOT, reversing all bits in the WORD v
 
 MDL built-in function that defines a program block with its own set of bindings. BIND is similar to PROG and REPEAT but BIND doesn't create a default activation (like PROG and REPEAT) at the start of the block and doesn't have an automatic AGAIN at the end of the block (like REPEAT). If an activation is needed it must be specified. AGAIN and RETURN without specified activation inside a BIND-block will start over or return from the closest surrounding activation within the current function.
 
-The decl is used to specify the valid TYPE of the variables. In its simplest form decl is formatted like: #DECL ((X) FIX), meaning that X must be of the TYPE FIX. For more information on how to format the decl see GDECL. 
+The decl is used to specify the valid TYPE of the variables. In its simplest form decl is formatted like: #DECL ((X) FIX), meaning that X must be of the TYPE FIX. For more information on how to format the decl see GDECL.
 
 Also see AGAIN, PROG, REPEAT and RETURN for more details how to control program flow.
 
@@ -375,7 +375,7 @@ Decrease variable (signed) name with 1.
 
 Select input stream. Only stream-number 0 and 1 are valid.
 
-* 0 = Keyboard 
+* 0 = Keyboard
 * 1 = File on host
 
 > **Note:** ZILF supports DIRIN in all versions.
@@ -395,9 +395,9 @@ If stream 3 is active a table must be supplied. WORD 0 in table holds number of 
 
 Later versions can format output text to width (number of characters if width is positive or number of pixels if width is negative).
 
-* 1 = Screen 
-* 2 = File on host (transcript) 
-* 3 = Table 
+* 1 = Screen
+* 2 = File on host (transcript)
+* 3 = Table
 * 4 = File of commands on host
 
 **History:** Zapf syntax: DIROUT, Inform syntax: output_stream
@@ -458,7 +458,7 @@ The behavior of DO depends on the syntax used for each part. If the third value 
 
 Z-code built-in function that erases from the current cursor position. This functions behavior is dependent on the supported version.
 
-Versions 4 and 5: if the value is 1, erase from the current cursor position to the end of its line in the current window. If the value is anything other than 1, do nothing.  
+Versions 4 and 5: if the value is 1, erase from the current cursor position to the end of its line in the current window. If the value is anything other than 1, do nothing.
 
 Version 6: if the value is 1, erase from the current cursor position to the end of its line in the current window. If not, erase the given number of pixels minus one across from the cursor (clipped to stay inside the right margin). The cursor does not move.
 
@@ -567,7 +567,7 @@ MDL built-in predicate that returns true if value1 is greater than value2, other
 ### GET
 **Usage:** `<GET table offset>`
 
-Z-code built-in function that returns WORD-record (2 bytes) stored at offset. Note that table is an address in memory so the WORD that is returned is at table+offset*2. It is legal to use, for example, 0 as an address to retrieve information from the header. 
+Z-code built-in function that returns WORD-record (2 bytes) stored at offset. Note that table is an address in memory so the WORD that is returned is at table+offset*2. It is legal to use, for example, 0 as an address to retrieve information from the header.
 
 Also see BACK, GETB, PUT, PUTB and REST.
 
@@ -580,7 +580,7 @@ Also see BACK, GETB, PUT, PUTB and REST.
 ### GETB
 **Usage:** `<GETB table offset>`
 
-ZIL library function (<GETB table index>) and Z-code built-in (<GETB table offset>) that returns the 1-byte record stored at the given byte offset (usable both outside and inside ROUTINEs). Note that table is an address in memory so the BYTE that is returned is at table+offset. It is legal to use, for example, 0 as an address to retrieve information from the header. 
+ZIL library function (<GETB table index>) and Z-code built-in (<GETB table offset>) that returns the 1-byte record stored at the given byte offset (usable both outside and inside ROUTINEs). Note that table is an address in memory so the BYTE that is returned is at table+offset. It is legal to use, for example, 0 as an address to retrieve information from the header.
 
 Also see BACK, GET, PUT, PUTB and REST.
 
@@ -641,10 +641,10 @@ MDL built-in function that gets the value of the global atom.
 
 Set text to style. It is possible to combine styles.
 
-* 0 = Normal 
-* 1 = Inverse 
-* 2 = Bold 
-* 4 = Italic 
+* 0 = Normal
+* 1 = Inverse
+* 2 = Bold
+* 4 = Italic
 * 8 = Monospace
 
 > **Note:** ZILF supports HLIGHT in versions 4-.
@@ -658,7 +658,7 @@ Set text to style. It is possible to combine styles.
 
 ZIL library function that returns the result as soon as any body is evaluated. If no body is evaluated, the function returns FALSE. Each condition is either:
 
-* A STRING naming a compilation flag, to evaluate the corresponding body if the flag’s value is true. 
+* A STRING naming a compilation flag, to evaluate the corresponding body if the flag’s value is true.
 * An ATOM whose PNAME names a compilation flag, to evaluate the corresponding body if the flag’s value is true.
 * A FORM, to evaluate the FORM after replacing any element ATOMs whose PNAMEs name compilation flags with the flag values, and then evaluate the corresponding body if the result is true.
 * Any other value, to evaluate the corresponding body immediately.
@@ -714,7 +714,7 @@ Z-code built-in function that  reads a single character from the keyboard. Calls
 ### INTBL?
 **Usage:** `<INTBL? value table length [rec-spec]>  ;  "Version 5, 7-"` | `<INTBL? value table length>   ;  "Version 4, 6"`
 
-Z-code built-in predicate that returns the address of value if value is in the table table of the length length, otherwise 0. 
+Z-code built-in predicate that returns the address of value if value is in the table table of the length length, otherwise 0.
 
 In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for words and clear for bytes, rest defines the length of the field.
 
@@ -1223,7 +1223,7 @@ Z-code built-in function that pushes value on the game stack.
 
 MDL built-in function (<PUT structure index new-value>) that sets the element at 1-based index in structure to new-value.
 
-Z-code built-in function (<PUT table offset value>) that puts a 16-bit WORD value in the table at 0-based word position offset. Actual address is table-address+offset*2. Note that table can be a byte-address in dynamic memory. 
+Z-code built-in function (<PUT table offset value>) that puts a 16-bit WORD value in the table at 0-based word position offset. Actual address is table-address+offset*2. Note that table can be a byte-address in dynamic memory.
 
 Also see BACK, GET, GETB, PUTB and REST.
 
@@ -1297,15 +1297,15 @@ After READ, text contains:
 Version 1 - 4,
 
 * Byte 0, Max number of chars read into the buffer
-* Byte 1-, The typed chars all converted to lowercase 
+* Byte 1-, The typed chars all converted to lowercase
 
 Version 5 -,
 
 * Byte 0, Max number of chars read into the buffer
-* Byte 1, Actual number of chars read into the buffer 
+* Byte 1, Actual number of chars read into the buffer
 * Byte 2-, The typed chars all converted to lowercase
 
-`parse` contains: 
+`parse` contains:
 
 * Byte 0, Max number of words parsed
 * Byte 1, Actual number of words parsed
@@ -1336,7 +1336,7 @@ Z-code built-in function (<REMOVE object>) that detaches object from its parent 
 ### REPEAT
 **Usage:** `<REPEAT [activation] (bindings ...) [decl] expressions ...>`
 
-MDL built-in function that  defines a program block with its own set of bindings. REPEAT is similar to BIND and PROG but unlike BIND it creates a default activation (like PROG) at the start of the block but unlike PROG it also has an automatic AGAIN at the end of the block. It is possible to name an atom to the activation but it is not necessary. A REPEAT-block repeatedly executes expressions until it encounters a RETURN statement that will exit the block. 
+MDL built-in function that  defines a program block with its own set of bindings. REPEAT is similar to BIND and PROG but unlike BIND it creates a default activation (like PROG) at the start of the block but unlike PROG it also has an automatic AGAIN at the end of the block. It is possible to name an atom to the activation but it is not necessary. A REPEAT-block repeatedly executes expressions until it encounters a RETURN statement that will exit the block.
 
 The decl is used to specify the valid TYPE of the variables. In its simplest form decl is formatted like: #DECL ((X) FIX), meaning that X must be of the TYPE FIX. For more information on how to format the decl see GDECL.
 
@@ -1349,7 +1349,7 @@ The decl is used to specify the valid TYPE of the variables. In its simplest for
 
 MDL built-in function (<REST structure [count]>) that returns structure without its first count elements (default 1).
 
-Z-code built-in function (<REST table [bytes]>) that returns a table address advanced by bytes (default 1). Note that this is not a copy of the structure, it is pointing to the same structure with another starting element. 
+Z-code built-in function (<REST table [bytes]>) that returns a table address advanced by bytes (default 1). Note that this is not a copy of the structure, it is pointing to the same structure with another starting element.
 
 structure must be an object that STRUCTURED? evaluates to true.
 
@@ -1442,9 +1442,9 @@ Z-code built-in function that always exits routine and returns true (1). Note th
 ### SAVE
 **Usage:** `<SAVE>  ;  Versions 1-4,` | `<SAVE [table] [bytes] [filename]>  ;  Versions 5-`
 
-Z-code built-in function that saves a game state that later can be restored. All questions about filename and path are asked by the interpreter. 
+Z-code built-in function that saves a game state that later can be restored. All questions about filename and path are asked by the interpreter.
 
-SAVE returns 0 if SAVE fails and 1 if it is successful. 
+SAVE returns 0 if SAVE fails and 1 if it is successful.
 
 SAVE also can return 2. That means this is a continuation from a successful RESTORE.
 
@@ -1526,13 +1526,13 @@ Also see ASH.
 ### SOUND
 **Usage:** `<SOUND number [effect] [volume]>  ;  "Versions 3-4",` | `<SOUND number [effect] [volrep] [routine]>  ;  "Versions 5-"`
 
-Z-code built-in  that plays sound number (1 = high-pitch beep, 2 = low-pitch beep and 3- is user defined). 
+Z-code built-in  that plays sound number (1 = high-pitch beep, 2 = low-pitch beep and 3- is user defined).
 
-Valid entries for effect are 1 = prepare, 2 = start, 3 = stop and 4 = finished with. 
+Valid entries for effect are 1 = prepare, 2 = start, 3 = stop and 4 = finished with.
 
-The volrep is calculated as 256 * repetitions + volume. Repetitions can be 0-255 (255 = infinite) and volume 1-8, 255 (1 =  quiet, 8 = loud, 255 = loudest possible. Note that repetitions only are valid from version 5 onward. For version 5 and later a repetition equal to 0 is considered illegal but it’s suggested that interpreters should treat this as a request to play the sound once. 
+The volrep is calculated as 256 * repetitions + volume. Repetitions can be 0-255 (255 = infinite) and volume 1-8, 255 (1 =  quiet, 8 = loud, 255 = loudest possible. Note that repetitions only are valid from version 5 onward. For version 5 and later a repetition equal to 0 is considered illegal but it’s suggested that interpreters should treat this as a request to play the sound once.
 
-If routine is supplied it is called after sound is finished. 
+If routine is supplied it is called after sound is finished.
 
 See The Inform Designer’s Manual (ch. §42, p. 315-316 and ch. §43) and The Z-machine Standards Document for a description about how to include sound in games.
 

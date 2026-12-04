@@ -59,7 +59,7 @@ ZIL library function that creates a room-object with the internal objectname, na
 
 *  LDESC is an optional property. The long description of the ROOM. This is the text that is printed, for example, the first time the player visits the ROOM.
 
-*  (dir ...) is an optional property.  List a direction, dir and where it leads. There is 5  
+*  (dir ...) is an optional property.  List a direction, dir and where it leads. There is 5
    different types of EXITS:
 
     *  UEXIT (“unconditional exit”). The syntax is (dir TO room-name). If  the player moves in this direction he is moved unconditionally to room-name.
@@ -76,9 +76,9 @@ ZIL library function that creates a room-object with the internal objectname, na
 
 *  THINGS is an optional property. This creates one or more simple “pseudo-objects”. Each object has three parts: a LIST of adjectives (FALSE if none), a LIST of nouns and the name of the action-routine to call when this object is accessed. In early Infocom games this property was called PSEUDO and had a slightly different syntax.
 
-*  ACTION is an optional property. The syntax is (ACTION routine-name). This ROUTINE takes one argument, by convention call RARG (“room-argument”), and is called more than once during a turn with different values to RARG. 
+*  ACTION is an optional property. The syntax is (ACTION routine-name). This ROUTINE takes one argument, by convention call RARG (“room-argument”), and is called more than once during a turn with different values to RARG.
 
-    *  M-BEG, the routine-name is called with this value to RARG before any OBJECTs or verb action-routines.  
+    *  M-BEG, the routine-name is called with this value to RARG before any OBJECTs or verb action-routines.
 
     *  M-END, the routine-name is called with this value to RARG after any OBJECTs or verb action-routines.
 

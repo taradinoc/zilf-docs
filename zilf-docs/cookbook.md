@@ -250,14 +250,14 @@
 
 ### BIND
 ```zil
-<BIND ((X 1)) #DECL ((X) FIX)  
+<BIND ((X 1)) #DECL ((X) FIX)
 <BIND ((X 2)) <PRIN1 .X>> <PRIN1 .X>>  ;  "21"
 
-<DEFINE TEST-BIND-AS-REPEAT () 
-    <PRINC "START "> 
-    <BIND ACT ((X 0)) 
-        <SET X <+ .X 1>> 
-        <PRIN1 .X> 
+<DEFINE TEST-BIND-AS-REPEAT ()
+    <PRINC "START ">
+    <BIND ACT ((X 0))
+        <SET X <+ .X 1>>
+        <PRIN1 .X>
         <COND (<=? .X 3> <RETURN T .ACT>)>  ;  "--> exit block"
         <AGAIN .ACT>  ;  "--> repeat"
     >
@@ -277,7 +277,7 @@
 <SET BAR 444>
 <DEFINE TEST-BLOCK () <PRINT "INSIDE BLOCK">>
 <GVAL FOO>  ;  333
-<LVAL BAR>  ;  444 
+<LVAL BAR>  ;  444
 <TEST-BLOCK>  ;  "INSIDE BLOCK"
 <ENDBLOCK>
 <GVAL FOO>  ;  111
@@ -365,9 +365,9 @@ zyxwvutsrqponmlkjihgfedcba
 ### COMPILATION-FLAG-DEFAULT
 ```zil
 <COMPILATION-FLAG-DEFAULT MYFLAG T>
-<COMPILATION-FLAG-VALUE MYFLAG>  ;  T 
+<COMPILATION-FLAG-VALUE MYFLAG>  ;  T
 <COMPILATION-FLAG “MYFLAG” 123>
-<COMPILATION-FLAG-VALUE MYFLAG>  ;  123 
+<COMPILATION-FLAG-VALUE MYFLAG>  ;  123
 <COMPILATION-FLAG-DEFAULT MYFLAG T>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  123
 ```
@@ -513,7 +513,7 @@ zyxwvutsrqponmlkjihgfedcba
 <DECL? '(1 2 FOO BAR) '<LIST [OPT FIX] [REST ATOM]>>  ;  #FALSE
 <DECL? '(1 2 FOO BAR) '<LIST [OPT FIX FIX] [REST ATOM]>>  ;  T
 <DECL? '(1 2) '<LIST [OPT FIX FIX] [REST ATOM]>>  ;  T
- 
+
 ;  QUOTE DECL
 <DECL? FOO ''FOO>  ;  T
 <DECL? FOO ''BAR>  ;  #FALSE
@@ -540,14 +540,14 @@ zyxwvutsrqponmlkjihgfedcba
 
 ### DEFAULT-DEFINITION
 ```zil
-<ROUTINE MY-ROUTINE ()  
-    <TELL "Original version of MY-ROUTINE" CR> 
-> 
-<SET REDEFINE T> 
-    <ROUTINE MY-ROUTINE ()  
-        <TELL "Replaced version of MY-ROUTINE" CR> 
-    > 
-<SET REDEFINE <>> 
+<ROUTINE MY-ROUTINE ()
+    <TELL "Original version of MY-ROUTINE" CR>
+>
+<SET REDEFINE T>
+    <ROUTINE MY-ROUTINE ()
+        <TELL "Replaced version of MY-ROUTINE" CR>
+    >
+<SET REDEFINE <>>
 <MY-ROUTINE>  ;  "Replaced version of MY-ROUTINE"
 ```
 
@@ -558,14 +558,14 @@ zyxwvutsrqponmlkjihgfedcba
 <MYADD 4 5>  ;  9
 <DEFINE SQUARE (X) <* .X .X>>
 <SQUARE 5>  ;  25
-<DEFINE POWER-TO ACT (X "OPT" (Y 2)) 
-    <COND (<=? .Y 0> <RETURN 1 .ACT>)> 
-    <REPEAT ((Z 1)(I 0)) 
-        <SET Z <* .Z .X>> 
-        <SET I <+ .I 1>> 
-        <COND (<=? .I .Y> <RETURN .Z>)> 
-    > 
-> 
+<DEFINE POWER-TO ACT (X "OPT" (Y 2))
+    <COND (<=? .Y 0> <RETURN 1 .ACT>)>
+    <REPEAT ((Z 1)(I 0))
+        <SET Z <* .Z .X>>
+        <SET I <+ .I 1>>
+        <COND (<=? .I .Y> <RETURN .Z>)>
+    >
+>
 <POWER-TO 2 3>  ;  8
 <POWER-TO 3 4>  ;  81
 <POWER-TO 3 0>  ;  1
@@ -598,11 +598,11 @@ zyxwvutsrqponmlkjihgfedcba
 
 ### DEFINITIONS
 ```zil
-;"Define PACKAGE" 
-<REMOVE ANSWER> ;"Secure that ATOM not on any OBLIST"  
-<DEFINITIONS "FOO"> 
-<SETG ANSWER 42> 
-<END-DEFINITIONS> 
+;"Define PACKAGE"
+<REMOVE ANSWER> ;"Secure that ATOM not on any OBLIST"
+<DEFINITIONS "FOO">
+<SETG ANSWER 42>
+<END-DEFINITIONS>
 
 <TYPE? <GETPROP FOO!-PACKAGE OBLIST> OBLIST>  ;  OBLIST
 <GASSIGNED? ANSWER>  ;  #FALSE
@@ -618,7 +618,7 @@ zyxwvutsrqponmlkjihgfedcba
 ### DEFMAC
 ```zil
 <DEFMAC INC (ATM "OPTIONAL" (N 1))
-    <FORM SET .ATM 
+    <FORM SET .ATM
         <FORM + <FORM LVAL .ATM> .N>>>
 <SET X 1>
 <INC X 2>  ;  3
@@ -628,106 +628,106 @@ zyxwvutsrqponmlkjihgfedcba
 
 ### DEFSTRUCT
 ```zil
-<DEFSTRUCT BOOK LIST (TITLE STRING) (AUTHOR STRING)   
-                 (SUBJECT STRING) (BOOK-ID FIX)>  
-<SET BOOK1 <MAKE-BOOK 'TITLE "C Programming"   
-                  'AUTHOR "Nuha Ali"   
-                  'SUBJECT "C-Programming Tutorial"  
-                  'BOOK-ID 478>>  
-<SET BOOK2 <MAKE-BOOK 'TITLE "Telecom Billing"   
-                  'AUTHOR "Zara Ali"   
-                  'SUBJECT "C-Programming Tutorial"  
-                  'BOOK-ID 501>>  
-<TITLE .BOOK1>  ;  "C Programming"  
-<TYPE .BOOK1>  ;  BOOK  
-<1 .BOOK2>  ;  "Telecom Billing"  
-<AUTHOR .BOOK2 "Paul Auster">  
-<AUTHOR .BOOK2>  ;  "Paul Auster"  
+<DEFSTRUCT BOOK LIST (TITLE STRING) (AUTHOR STRING)
+                 (SUBJECT STRING) (BOOK-ID FIX)>
+<SET BOOK1 <MAKE-BOOK 'TITLE "C Programming"
+                  'AUTHOR "Nuha Ali"
+                  'SUBJECT "C-Programming Tutorial"
+                  'BOOK-ID 478>>
+<SET BOOK2 <MAKE-BOOK 'TITLE "Telecom Billing"
+                  'AUTHOR "Zara Ali"
+                  'SUBJECT "C-Programming Tutorial"
+                  'BOOK-ID 501>>
+<TITLE .BOOK1>  ;  "C Programming"
+<TYPE .BOOK1>  ;  BOOK
+<1 .BOOK2>  ;  "Telecom Billing"
+<AUTHOR .BOOK2 "Paul Auster">
+<AUTHOR .BOOK2>  ;  "Paul Auster"
 <MAKE-BOOK>  ;  ("" "" "" 0)
 
-;  "Put values into existing object"  
-<DEFSTRUCT POINT VECTOR (POINT-X FIX) (POINT-Y FIX)>  
-<SET MY-VECTOR [123 456 789 1011]>  
+;  "Put values into existing object"
+<DEFSTRUCT POINT VECTOR (POINT-X FIX) (POINT-Y FIX)>
+<SET MY-VECTOR [123 456 789 1011]>
 <MAKE-POINT 'POINT .MY-VECTOR 'POINT-Y 999 'POINT-X 888>  ;  [888 999 789 1011]
 
-;  "Use field value-default and offset"  
-<DEFSTRUCT RPOINT VECTOR (RPOINT-X FIX 'OFFSET 2)   
-                    (RPOINT-Y FIX 456 'OFFSET 1)>  
-<MAKE-RPOINT 'RPOINT-X 123>  ;  #RPOINT [456 123]  
+;  "Use field value-default and offset"
+<DEFSTRUCT RPOINT VECTOR (RPOINT-X FIX 'OFFSET 2)
+                    (RPOINT-Y FIX 456 'OFFSET 1)>
+<MAKE-RPOINT 'RPOINT-X 123>  ;  #RPOINT [456 123]
 <RPOINT-Y #RPOINT [234 567]>  ;  234
 
-;  "Create struct without creating TYPE"  
-<DEFSTRUCT PTNT (VECTOR 'NOTYPE) (PTNT-X FIX) (PTNT-Y FIX)>  
-<VALID-TYPE? PTNT>  ;  #FALSE  
+;  "Create struct without creating TYPE"
+<DEFSTRUCT PTNT (VECTOR 'NOTYPE) (PTNT-X FIX) (PTNT-Y FIX)>
+<VALID-TYPE? PTNT>  ;  #FALSE
 <PTNT-X [123 456]>  ;  123
 
-;  "Create struct without declaration checks"  
-<DEFSTRUCT PTND (VECTOR 'NODECL) (PTND-X FIX) (PTND-Y FIX)>  
-<CHTYPE [FOO BAR] PTND>  ;  [FOO BAR]  
+;  "Create struct without declaration checks"
+<DEFSTRUCT PTND (VECTOR 'NODECL) (PTND-X FIX) (PTND-Y FIX)>
+<CHTYPE [FOO BAR] PTND>  ;  [FOO BAR]
 <CHTYPE [FOO BAR] POINT>  ;  ERROR
 
-;  "Create struct with suppressed constructor"  
-<DEFSTRUCT P-C (VECTOR 'CONSTRUCTOR) (P-C FIX) (P-C-Y FIX)>  
-<GASSIGNED? MAKE-P-C>  ;  #FALSE  
+;  "Create struct with suppressed constructor"
+<DEFSTRUCT P-C (VECTOR 'CONSTRUCTOR) (P-C FIX) (P-C-Y FIX)>
+<GASSIGNED? MAKE-P-C>  ;  #FALSE
 <VALID-TYPE? P-C>  ;  P-C
 
-;  "Create struct with INIT-ARGS"  
-<DEFSTRUCT PT-TBL (TABLE ('INIT-ARGS (PURE)))   
-    (PT-TBL-X FIX) (PT-TBL-Y FIX)>  
+;  "Create struct with INIT-ARGS"
+<DEFSTRUCT PT-TBL (TABLE ('INIT-ARGS (PURE)))
+    (PT-TBL-X FIX) (PT-TBL-Y FIX)>
 <MAKE-PT-TBL 123 456>  ; #PT-TBL %<TABLE (PURE) 123 456>
 
-;  "Positional constructor arguments"  
-<DEFSTRUCT FOO VECTOR (FOO-A ATOM) (FOO-B <OR FIX FALSE>)>  
+;  "Positional constructor arguments"
+<DEFSTRUCT FOO VECTOR (FOO-A ATOM) (FOO-B <OR FIX FALSE>)>
 <MAKE-FOO BAR>  ;  #FOO [BAR #FALSE ()]
 
-;  "Custom constructor"  
-<SETG NEXT-ID 0>  
-<DEFSTRUCT RGBA (VECTOR 'CONSTRUCTOR  
-    ('CONSTRUCTOR MAKE-RGBA   
-    ('RED 'GREEN 'BLUE "OPT" ('ALPHA 255)   
-    "AUX" (RGBA-ID '<SETG NEXT-ID <+ ,NEXT-ID 1>>))))  
-    (RED FIX) (GREEN FIX) (BLUE FIX) (ALPHA FIX)   
-    (RGBA-ID FIX)>  
-<RED <MAKE-RGBA 10 20 30>>  ;  10  
-<RGBA-ID <MAKE-RGBA 11 22 33>>  ;  1  
-<ALPHA <MAKE-RGBA 11 22 33>>  ;  255  
-<ALPHA <MAKE-RGBA 11 22 33 44>>  ;  44  
-  
-;  "Eval or not to eval arguments"  
-<DEFSTRUCT E-PT VECTOR (E-PT-X FIX) (E-PT-Y <OR FIX FORM>)>  
+;  "Custom constructor"
+<SETG NEXT-ID 0>
+<DEFSTRUCT RGBA (VECTOR 'CONSTRUCTOR
+    ('CONSTRUCTOR MAKE-RGBA
+    ('RED 'GREEN 'BLUE "OPT" ('ALPHA 255)
+    "AUX" (RGBA-ID '<SETG NEXT-ID <+ ,NEXT-ID 1>>))))
+    (RED FIX) (GREEN FIX) (BLUE FIX) (ALPHA FIX)
+    (RGBA-ID FIX)>
+<RED <MAKE-RGBA 10 20 30>>  ;  10
+<RGBA-ID <MAKE-RGBA 11 22 33>>  ;  1
+<ALPHA <MAKE-RGBA 11 22 33>>  ;  255
+<ALPHA <MAKE-RGBA 11 22 33 44>>  ;  44
+
+;  "Eval or not to eval arguments"
+<DEFSTRUCT E-PT VECTOR (E-PT-X FIX) (E-PT-Y <OR FIX FORM>)>
 <MAKE-E-PT <+ 1 2> '<+ 3 4>>  ;  #E-PT [3 <+ 3 4>]
 
-; "Explicit default values"  
-<DEFSTRUCT PT2 VECTOR (PT2-X FIX 123) (PT2-Y FIX 456)   
-                  (PT2-ID FIX <ALLOCATE-ID>)>  
-<SETG NEXT-ID 1>  
-<DEFINE ALLOCATE-ID ("AUX" (R ,NEXT-ID))  
-    <SETG NEXT-ID <+ ,NEXT-ID 1>> .R>  
-<PT2-ID <MAKE-PT2>>  ;  1  
-<PT2-ID <MAKE-PT2>>  ;  2  
-<PT2-ID <MAKE-PT2 'PT2-ID 1001>>  ;  1001  
-<PT2-ID <MAKE-PT2>>  ;  3  
-<PT2-X <MAKE-PT2 'PT2-Y 0>>  ;  123  
-<PT2-Y <MAKE-PT2 'PT2-Y 0>>  ;  0  
+; "Explicit default values"
+<DEFSTRUCT PT2 VECTOR (PT2-X FIX 123) (PT2-Y FIX 456)
+                  (PT2-ID FIX <ALLOCATE-ID>)>
+<SETG NEXT-ID 1>
+<DEFINE ALLOCATE-ID ("AUX" (R ,NEXT-ID))
+    <SETG NEXT-ID <+ ,NEXT-ID 1>> .R>
+<PT2-ID <MAKE-PT2>>  ;  1
+<PT2-ID <MAKE-PT2>>  ;  2
+<PT2-ID <MAKE-PT2 'PT2-ID 1001>>  ;  1001
+<PT2-ID <MAKE-PT2>>  ;  3
+<PT2-X <MAKE-PT2 'PT2-Y 0>>  ;  123
+<PT2-Y <MAKE-PT2 'PT2-Y 0>>  ;  0
 <PT2-ID <MAKE-PT2>>  ;  6
 ```
 
 
 ### DELAY-DEFINITION
 ```zil
-;"REPLACE can be defined after DEFAULT" 
-<DELAY-DEFINITION FOO-ROUTINE> 
-<DEFAULT-DEFINITION FOO-ROUTINE <DEFINE FOO () 123>> 
+;"REPLACE can be defined after DEFAULT"
+<DELAY-DEFINITION FOO-ROUTINE>
+<DEFAULT-DEFINITION FOO-ROUTINE <DEFINE FOO () 123>>
 <REPLACE-DEFINITION FOO-ROUTINE <DEFINE FOO () 456>>
 <FOO>  ;  456
 
-;"DELAY means that REPLACE is evaluated at right place" 
-<DELAY-DEFINITION BAR-ROUTINE> 
-<SETG BAR-RESULT 789> 
-<REPLACE-DEFINITION BAR-ROUTINE 
-<EVAL <FORM DEFINE BAR '() ,BAR-RESULT>>> 
-<SETG BAR-RESULT 123> 
-<DEFAULT-DEFINITION BAR-ROUTINE 
+;"DELAY means that REPLACE is evaluated at right place"
+<DELAY-DEFINITION BAR-ROUTINE>
+<SETG BAR-RESULT 789>
+<REPLACE-DEFINITION BAR-ROUTINE
+<EVAL <FORM DEFINE BAR '() ,BAR-RESULT>>>
+<SETG BAR-RESULT 123>
+<DEFAULT-DEFINITION BAR-ROUTINE
 <EVAL <FORM DEFINE BAR '() ,BAR-RESULT>>>
 <BAR>  ;  789 ("123 without DELAY")
 ```
@@ -762,11 +762,11 @@ zyxwvutsrqponmlkjihgfedcba
 
 ### ENDBLOCK
 ```zil
-XYZZY!-MY-OBLIST 
-<SETG FIRST!- FOO> 
-<BLOCK (<GETPROP MY-OBLIST OBLIST> <ROOT>)> 
-<SETG SECOND!- FOO> 
-<ENDBLOCK> 
+XYZZY!-MY-OBLIST
+<SETG FIRST!- FOO>
+<BLOCK (<GETPROP MY-OBLIST OBLIST> <ROOT>)>
+<SETG SECOND!- FOO>
+<ENDBLOCK>
 <=? ,FIRST!- ,SECOND!->  ;  #FALSE
 ```
 
@@ -776,7 +776,7 @@ XYZZY!-MY-OBLIST
 <REMOVE ANSWER>  ;  "Secure that ATOM not on any OBLIST"
 <PACKAGE "FOO">
 <SETG ANSWER 42>
-<1 .OBLIST>  ;  #OBLIST (("ANSWER" ANSWER)) 
+<1 .OBLIST>  ;  #OBLIST (("ANSWER" ANSWER))
 <2 .OBLIST>  ;  #OBLIST (("IFOO" IFOO))
 <ENTRY ANSWER>
 <1 .OBLIST>  ;  #OBLIST ()
@@ -788,7 +788,7 @@ XYZZY!-MY-OBLIST
 
 ### EQVB
 ```zil
-<EQVB 250 245>  
+<EQVB 250 245>
 ;  00000000 00000000 00000000 11111010
 ;  00000000 00000000 00000000 11110101
 ;  -----------------------------------
@@ -799,19 +799,19 @@ XYZZY!-MY-OBLIST
 ### ERROR
 ```zil
 <SET A 616>
-<ERROR "MY TYPE OF ERROR." .A> 
+<ERROR "MY TYPE OF ERROR." .A>
 ; [error MDL0001] <stdin>:1: ERROR: "MY TYPE OF ERROR." 616
 ```
 
 
 ### EVAL
 ```zil
-<SET F '<+ 1 2>> 
+<SET F '<+ 1 2>>
 .F ; Sets up the stack operator and operands, + 1 2.
 <EVAL .F> ; Evaluates the operands with the given operator from the stack to 3.
 <SET A 0>
-<DEFINE WRONG ('B "AUX" (A 1)) <EVAL .B>> 
-<DEFINE RIGHT ("BIND" E 'B "AUX" (A 1)) <EVAL .B .E>> 
+<DEFINE WRONG ('B "AUX" (A 1)) <EVAL .B>>
+<DEFINE RIGHT ("BIND" E 'B "AUX" (A 1)) <EVAL .B .E>>
 <WRONG .A> ; 1
 <RIGHT .A> ; 0
 ```
@@ -819,7 +819,7 @@ XYZZY!-MY-OBLIST
 
 ### EVAL-IN-SEGMENT
 ```zil
-<SET F '<+ 1 2>> 
+<SET F '<+ 1 2>>
 .F  ;  <+ 1 2>
 <EVAL-IN-SEGMENT "HINTS" .F (1 2 3)>  ;  3
 ```
@@ -870,9 +870,9 @@ A  ;  5
 
 ### FORM
 ```zil
-<FORM + 1 2>  ;  <+ 1 2> 
-<DEFINE INC-FORM (A) 
-    <FORM SET .A <FORM + 1 <FORM LVAL .A>>>> 
+<FORM + 1 2>  ;  <+ 1 2>
+<DEFINE INC-FORM (A)
+    <FORM SET .A <FORM + 1 <FORM LVAL .A>>>>
 <INC-FORM X>  ;  <SET X <+ 1 .X>>
 ```
 
@@ -904,19 +904,19 @@ A  ;  5
 
 ### GASSIGNED?
 ```zil
-<GASSIGNED? X>  ;  False 
-<SETG X 1> 
+<GASSIGNED? X>  ;  False
+<SETG X 1>
 <GASSIGNED? X>  ;  True
 ```
 
 
 ### GBOUND?
 ```zil
-<SETG X 42> 
-<GASSIGNED? X>  ;  True 
-<GBOUND? X>  ;  True 
+<SETG X 42>
+<GASSIGNED? X>  ;  True
+<GBOUND? X>  ;  True
 <GUNASSIGN X>
-<GASSIGNED? X>  ;  False 
+<GASSIGNED? X>  ;  False
 <GBOUND? X>  ;  True
 ```
 
@@ -955,10 +955,10 @@ A  ;  5
 
 ### GETPROP
 ```zil
-<PUTPROP FOO BAR BAZ> 
-<GETPROP FOO BAR>  ;  BAZ  
-<GETPROP FOO BAZ>  ;  #FALSE 
-<GETPROP FOO BAZ "Value not found.">  ;  "Value not found." 
+<PUTPROP FOO BAR BAZ>
+<GETPROP FOO BAR>  ;  BAZ
+<GETPROP FOO BAZ>  ;  #FALSE
+<GETPROP FOO BAZ "Value not found.">  ;  "Value not found."
 <SET L (1 2 3)>
 <PUTPROP .L FOO 456>
 .L  ;  (1 2 3)
@@ -997,7 +997,7 @@ A  ;  5
 ### GVAL
 ```zil
 <SETG X 5>
-<GVAL X>  ;  5 
+<GVAL X>  ;  5
 ,X  ;  5
 ```
 
@@ -1020,10 +1020,10 @@ A  ;  5
 
 ### IMAGE
 ```zil
-<DEFINE FOO () 
-    <IMAGE 70> 
-    <IMAGE 79> 
-    <IMAGE 79> 
+<DEFINE FOO ()
+    <IMAGE 70>
+    <IMAGE 79>
+    <IMAGE 79>
     <CRLF>>
 <FOO>  ;  "FOO"
 ```
@@ -1053,19 +1053,19 @@ A  ;  5
 
 ### INDENT-TO
 ```zil
-<DEFINE PRINT-2-COL (LST) 
-    <REPEAT ((I 0)) 
-        <SET I <+ .I 1>> 
-        <COND (<G? .I <LENGTH .LST>> <RETURN>)> 
-        <COND (<1? <MOD .I 2>> 
-                            <INDENT-TO 3>  
-                            <PRINC <.I .LST>>) 
-                       (T  <INDENT-TO 15>  
-                           <PRINC <.I .LST>>  
-                           <CRLF>)>> 
-    <CRLF>> 
-<PRINT-2-COL ("Apple" "Banana" "Orange" "Lime")> 
-;  Apple       Banana 
+<DEFINE PRINT-2-COL (LST)
+    <REPEAT ((I 0))
+        <SET I <+ .I 1>>
+        <COND (<G? .I <LENGTH .LST>> <RETURN>)>
+        <COND (<1? <MOD .I 2>>
+                            <INDENT-TO 3>
+                            <PRINC <.I .LST>>)
+                       (T  <INDENT-TO 15>
+                           <PRINC <.I .LST>>
+                           <CRLF>)>>
+    <CRLF>>
+<PRINT-2-COL ("Apple" "Banana" "Orange" "Lime")>
+;  Apple       Banana
 ;  Orange  Lime
 ```
 
@@ -1107,7 +1107,7 @@ BAR!-OB  ;  BAR!-OB
 
 ### INSERT-FILE
 ```zil
-<INSERT-FILE "rooms">  ;  Include "rooms.zil" from current directory 
+<INSERT-FILE "rooms">  ;  Include "rooms.zil" from current directory
 <INSERT-FILE "zillib/parser">  ;  Include "parser.zil" from subdir "zilllib"
 ```
 
@@ -1173,7 +1173,7 @@ BAR!-OB  ;  BAR!-OB
 <DEFINE BAZ ("BIND" ENV) <SETG ENV .ENV> <LEGAL? .ENV>>
 <BAR>  ;  T, "Sets ENV to BARs environment"
 <LEGAL? ,ENV>  ;  #FALSE, "BARs environment illegal"
-<BAZ>  ;  T, "Sets ENV to ROOT environment" 
+<BAZ>  ;  T, "Sets ENV to ROOT environment"
 <LEGAL? ,ENV>  ;  T, "ROOTs environment always legal"
 ```
 
@@ -1252,14 +1252,14 @@ FOO!-MYOBLIST
 
 ### LSH
 ```zil
-<LSH 4 1>  ;  8 
+<LSH 4 1>  ;  8
 <LSH 4 -2>  ;  1
 ```
 
 
 ### LVAL
 ```zil
-<SET X 5> 
+<SET X 5>
 <LVAL X>  ;  5
 .X  ;  5
 ```
@@ -1307,19 +1307,19 @@ FOO!-MYOBLIST
 
 ### MAPLEAVE
 ```zil
-;  "Return first non-zero value in STRUC" 
-<DEFINE FIRST-N0 (STRUC) 
-  <MAPF <> <FUNCTION (X) 
-    <COND (<N==? .X 0> <MAPLEAVE .X>)>> .STRUC>> 
+;  "Return first non-zero value in STRUC"
+<DEFINE FIRST-N0 (STRUC)
+  <MAPF <> <FUNCTION (X)
+    <COND (<N==? .X 0> <MAPLEAVE .X>)>> .STRUC>>
 <FIRST-N0 [0 0 0 "ZIL" 6 0]>  ;  "ZIL"
 ```
 
 
 ### MAPR
 ```zil
-<SET FOO [1 2 3]> 
-;  "Triple value of struct" 
-<MAPR <> <FUNCTION (L) <1 .L <* <1 .L> 3>>> .FOO> 
+<SET FOO [1 2 3]>
+;  "Triple value of struct"
+<MAPR <> <FUNCTION (L) <1 .L <* <1 .L> 3>>> .FOO>
 .FOO  ;  [3 6 9]
 ```
 
@@ -1475,7 +1475,7 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
 
 ### OBLIST?
 ```zil
-<==? <OBLIST? STRING> <ROOT>>  ;  T   
+<==? <OBLIST? STRING> <ROOT>>  ;  T
 <OBLIST? <ATOM "SPANK-NEW-ATOM">>  ;  #FALSE
 <==? <OBLIST? FOO!-MY-OBLST> <MOBLIST MY-OBLST>>  ;  T
 ```
@@ -1509,9 +1509,9 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
 
 ### OR
 ```zil
-<OR <=? 1 2> <=? 1 1>>  ;  True 
- <OR <=? 1 1> <SET X 2>> ;  X is never set to 2 because first predicate evaluates to true 
- <SET X <OR 0 1 2 3>>  ;  X is set to 0 
+<OR <=? 1 2> <=? 1 1>>  ;  True
+ <OR <=? 1 1> <SET X 2>> ;  X is never set to 2 because first predicate evaluates to true
+ <SET X <OR 0 1 2 3>>  ;  X is set to 0
  <SET X <OR <> 1 2 3>>  ;  X is set to 1
 ```
 
@@ -1575,7 +1575,7 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
 ### PARSE
 ```zil
 <PARSE "FOO">  ;  FOO
-<PARSE "+">  ;  + 
+<PARSE "+">  ;  +
 <PARSE "+" 10 <GETPROP PACKAGE OBLIST>>  ;  +!-PACKAGE
 <PARSE "23">  ;  23
 <PARSE "(1 2 3)">  ;  (1 2 3)
@@ -1663,8 +1663,8 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
         (<==? 7 .MODN> <PRINC <2 .V>> <PRINC <1 .V>>
                                                                       <PRINC <1 .V>>)
         (<==? 8 .MODN> <PRINC <2 .V>> <PRINC <1 .V>>
-                                       <PRINC <1 .V>> <PRINC <1 .V>>) 
-        (<==? 9 .MODN> <PRINC <1 .V>> <PRINC <3 .V>>)>> 
+                                       <PRINC <1 .V>> <PRINC <1 .V>>)
+        (<==? 9 .MODN> <PRINC <1 .V>> <PRINC <3 .V>>)>>
 <NEWTYPE ROMAN FIX>
 <PRINTTYPE ROMAN ,ROMAN-PRINT>
 <==? <PRINTTYPE ROMAN> ,ROMAN-PRINT>
@@ -1689,8 +1689,8 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
 
 ### PROG
 ```zil
-<PROG ((X 1)) #DECL ((X) FIX)  
-    <PROG ((X 2)) <PRIN1 .X>> <PRIN1 .X>>  ;  "21" 
+<PROG ((X 1)) #DECL ((X) FIX)
+    <PROG ((X 2)) <PRIN1 .X>> <PRIN1 .X>>  ;  "21"
 <DEFINE TEST-PROG-AS-REPEAT ()
     <PRINC "START ">
     <PROG ((X 0))
@@ -1823,7 +1823,7 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
 
 ### PUT-DECL
 ```zil
-<DECL? T BOOLEAN>  ;  Error 
+<DECL? T BOOLEAN>  ;  Error
 <PUT-DECL BOOLEAN '<OR ATOM FALSE>>
 <DECL? T BOOLEAN>  ;  T
 <DECL? "Hi" BOOLEAN>  ;  #FALSE
@@ -1902,7 +1902,7 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
 ### READSTRING
 ```zil
 ;"ZILF ver 0.9"
-<SET CH <OPEN "READ" "../zillib/parser.zil">> 
+<SET CH <OPEN "READ" "../zillib/parser.zil">>
 <SET BUFFER <ISTRING 10>>
 <READSTRING .BUFFER .CH>  ;  10
 <LVAL BUFFER>  ;  "\"Library h"
@@ -1925,44 +1925,44 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
 ### RENTRY
 ```zil
 <REMOVE ANSWER>  ;  "Secure that ATOM not on any OBLIST"
-<PACKAGE "FOO"> 
-<SETG ANSWER 42> 
-<RENTRY ANSWER> 
-<ENDPACKAGE> 
+<PACKAGE "FOO">
+<SETG ANSWER 42>
+<RENTRY ANSWER>
+<ENDPACKAGE>
 ,ANSWER  ;  42 ;”Accessible without previous USE”
 ```
 
 
 ### REPEAT
 ```zil
-<REPEAT ((X 1)) #DECL ((X) FIX)  
-    <REPEAT ((X 2)) <PRIN1 .X> <RETURN>>  
+<REPEAT ((X 1)) #DECL ((X) FIX)
+    <REPEAT ((X 2)) <PRIN1 .X> <RETURN>>
     <PRIN1 .X> <RETURN>>  ;  "21"
-<DEFINE TEST-REPEAT () 
-    <PRINC "START "> 
-    <REPEAT ((X 0)) 
-        <SET X <+ .X 1>> 
-        <PRIN1 .X> 
-        <COND (<=? .X 3> <RETURN>)>  ;  "--> exit block" 
-    > 
-    <PRINC " END"> 
-> 
+<DEFINE TEST-REPEAT ()
+    <PRINC "START ">
+    <REPEAT ((X 0))
+        <SET X <+ .X 1>>
+        <PRIN1 .X>
+        <COND (<=? .X 3> <RETURN>)>  ;  "--> exit block"
+    >
+    <PRINC " END">
+>
     <TEST-REPEAT>  ;  "START 123 END"
 ```
 
 
 ### REPLACE-DEFINITION
 ```zil
-<REPLACE-DEFINITION MY-ROUTINE 
-     <ROUTINE MY-ROUTINE ()  
-        <TELL "Replaced version of MY-ROUTINE" CR> 
-    > 
-> 
-<DEFAULT-DEFINITION MY-ROUTINE 
-    <ROUTINE MY-ROUTINE ()  
-        <TELL "Original version of MY-ROUTINE" CR> 
-    > 
-> 
+<REPLACE-DEFINITION MY-ROUTINE
+     <ROUTINE MY-ROUTINE ()
+        <TELL "Replaced version of MY-ROUTINE" CR>
+    >
+>
+<DEFAULT-DEFINITION MY-ROUTINE
+    <ROUTINE MY-ROUTINE ()
+        <TELL "Original version of MY-ROUTINE" CR>
+    >
+>
 <MY-ROUTINE>  ;  "Replaced version of MY-ROUTINE"
 ```
 
@@ -2016,14 +2016,14 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
 
 ### ROUTINE
 ```zil
-;"Move all child objects from object src to object dst" 
-    <ROUTINE MOVE-INVENTORY (SRC DST "AUX" X N) 
-        <SET X <FIRST? .SRC>> 
-        <REPEAT () 
-            <COND (.X 
-                <SET N <NEXT? .X>> 
-                <MOVE .X .DST> 
-                <SET X .N>) 
+;"Move all child objects from object src to object dst"
+    <ROUTINE MOVE-INVENTORY (SRC DST "AUX" X N)
+        <SET X <FIRST? .SRC>>
+        <REPEAT ()
+            <COND (.X
+                <SET N <NEXT? .X>>
+                <MOVE .X .DST>
+                <SET X .N>)
             (T <RETURN>)>>>
 ```
 
@@ -2176,7 +2176,7 @@ THEI   <THEI-PRINT>>
 <COND (<EMPTY? .T> <RETURN .M>)>
 <SET M <+ .M <1 .T>>>
 <SET T <REST .T>>
-> 
+>
 >
 <MY+ 1 2 3>  ;  6
 <MY+ 4 5>  ;  9
@@ -2253,7 +2253,7 @@ THEI   <THEI-PRINT>>
 ```zil
 <VALID-TYPE? VECTOR>  ;  VECTOR
 <VALID-TYPE? FOO>  ;  #FALSE
-<NEWTYPE FOO FIX> 
+<NEWTYPE FOO FIX>
 <VALID-TYPE? FOO>  ;  FOO
 ```
 
@@ -2339,7 +2339,7 @@ THEI   <THEI-PRINT>>
 
 ### ZIP-OPTIONS
 ```zil
-;  Example (From zillib/parser.zil in ZILF 0.9): 
+;  Example (From zillib/parser.zil in ZILF 0.9):
 ;  Use UNDO and COLOR if version is 5+
 <VERSION?
   (ZIP)
@@ -2522,14 +2522,14 @@ THEI   <THEI-PRINT>>
 
 ### BIND
 ```zil
-<BIND ((X 1)) #DECL ((X) FIX)  
+<BIND ((X 1)) #DECL ((X) FIX)
 <BIND ((X 2)) <PRIN1 .X>> <PRIN1 .X>>  ;  "21"
 
-<DEFINE TEST-BIND-AS-REPEAT () 
-    <PRINC "START "> 
-    <BIND ACT ((X 0)) 
-        <SET X <+ .X 1>> 
-        <PRIN1 .X> 
+<DEFINE TEST-BIND-AS-REPEAT ()
+    <PRINC "START ">
+    <BIND ACT ((X 0))
+        <SET X <+ .X 1>>
+        <PRIN1 .X>
         <COND (<=? .X 3> <RETURN T .ACT>)>  ;  "--> exit block"
         <AGAIN .ACT>  ;  "--> repeat"
     >
@@ -2639,12 +2639,12 @@ THEI   <THEI-PRINT>>
 
 ### COPYT
 ```zil
-<GLOBAL TABLE1 <TABLE 1 2 3>> 
-<GLOBAL TABLE2 <TABLE 0 0 0>> 
-<ROUTINE TEST-COPYT() 
-  <COPYT ,TABLE1 ,TABLE2 6> 
-  <GET ,TABLE2 2> 
-> 
+<GLOBAL TABLE1 <TABLE 1 2 3>>
+<GLOBAL TABLE2 <TABLE 0 0 0>>
+<ROUTINE TEST-COPYT()
+  <COPYT ,TABLE1 ,TABLE2 6>
+  <GET ,TABLE2 2>
+>
 <TEST-COPYT>  ;  3
 ```
 
@@ -2715,11 +2715,11 @@ THEI   <THEI-PRINT>>
 
 ### DLESS?
 ```zil
-<ROUTINE TEST-DLESS? (X)  
-  <PRINTN <DLESS? X 100>> 
-  <CRLF>  
-  <PRINTN .X> 
-> 
+<ROUTINE TEST-DLESS? (X)
+  <PRINTN <DLESS? X 100>>
+  <CRLF>
+  <PRINTN .X>
+>
 
 <TEST-DLESS? 101>  ;  "0\n100"
 ```
@@ -2744,13 +2744,13 @@ THEI   <THEI-PRINT>>
     <DO (I 1 10)
         (END <CRLF>)
         <TELL " " N .I>>
-    
+
     <TELL "Counting from 1 to 10 with step 2...">
     ;"1 3 5 7 9"
     <DO (I 1 10 2)
         (END <CRLF>)
         <TELL " " N .I>>
-      
+
     <TELL "Counting from 10 to 1...">
     ;"10 9 8 7 6 5 4 3 2 1"
     <DO (I 10 1)
@@ -2768,14 +2768,14 @@ THEI   <THEI-PRINT>>
     <DO (I .ONE .TEN)
         (END <CRLF>)
         <TELL " " N .I>>
-      
+
     <TELL "Counting from .TEN to .ONE...">
     ;"10"
-    ;"Since the loop bounds aren't FIXes (numeric   
-    literals), ZILF doesn't know the loop is meant   
-    to count down, and it compiles a loop that counts   
-    up and exits after the first iteration. A DO loop   
-    whose condition is a constant or simple FORM always   
+    ;"Since the loop bounds aren't FIXes (numeric
+    literals), ZILF doesn't know the loop is meant
+    to count down, and it compiles a loop that counts
+    up and exits after the first iteration. A DO loop
+    whose condition is a constant or simple FORM always
     runs at least once."
     <DO (I .TEN .ONE)
         (END <CRLF>)
@@ -2803,7 +2803,7 @@ THEI   <THEI-PRINT>>
 
     <TELL "Counting from ,C-TEN to ,C-ONE...">
     ;"10"
-    ;"Even defining the loop bounds as CONSTANTs won't   
+    ;"Even defining the loop bounds as CONSTANTs won't
     tell ZILF that the loop needs to run backwards."
     <DO (I ,C-TEN ,C-ONE)
         (END <CRLF>)
@@ -2811,8 +2811,8 @@ THEI   <THEI-PRINT>>
 
     <TELL "Counting from %,C-TEN to %,C-ONE...">
     ;"10 9 8 7 5 4 3 2 1"
-    ;"The % forces ,C-TEN to be evaluated at read time,   
-    so the loop bounds are specified as FIXes, allowing   
+    ;"The % forces ,C-TEN to be evaluated at read time,
+    so the loop bounds are specified as FIXes, allowing
     ZILF to determine that the loop runs backwards."
     <DO (I %,C-TEN %,C-ONE)
         (END <CRLF>)
@@ -2843,33 +2843,33 @@ THEI   <THEI-PRINT>>
     <DO (I 10 <L? .I 1> <- .I 1>)
         (END <CRLF>)
         <TELL " " N .I>>
-      
+
     <TELL "Counting from 10 up (!) to 1...">
     ;""
-    ;"Nothing is printed, because the exit condition   
-    is initially true. A DO loop whose condition is   
+    ;"Nothing is printed, because the exit condition
+    is initially true. A DO loop whose condition is
     a complex FORM can exit before the first iteration."
     <DO (I 10 <G? .I 1> <+ .I 1>)
         (END <CRLF>)
         <TELL " " N .I>>
-      
+
     <TELL "On the desk:">
     ;"monitor mouse keyboard"
     <DO (I <FIRST? ,DESK> <NOT .I> <NEXT? .I>)
         (END <CRLF>)
         <TELL " " D .I>>
-      
+
     <CRLF>>
 
 <ROUTINE TEST-MIXED-STYLE ()
     <TELL "== Mixed ==" CR>
-      
+
     <TELL "Powers of 2 up to 1000:">
     ;"1 2 4 8 16 32 64 128 256 512"
     <DO (I 1 1000 <* .I 2>)
         (END <CRLF>)
         <TELL " " N .I>>
-      
+
     <CRLF>>
 ```
 
@@ -2967,7 +2967,7 @@ THEI   <THEI-PRINT>>
 ### GVAL
 ```zil
 <SETG X 5>
-<GVAL X>  ;  5 
+<GVAL X>  ;  5
 ,X  ;  5
 ```
 
@@ -3021,10 +3021,10 @@ THEI   <THEI-PRINT>>
 
 <ROUTINE WAIT-TWO-SECONDS ()
     <INPUT 1 20 ABORT-WAIT>
-> 
- 
+>
+
 <ROUTINE ABORT-WAIT () <RETURN T>>
- 
+
 ;  Pause two seconds (if not interrupted by a keypress from the keyboard
 <WAIT-TWO-SECONDS>
 ```
@@ -3118,21 +3118,21 @@ THEI   <THEI-PRINT>>
 
 ### LOWCORE-TABLE
 ```zil
-;  Reads 6 bytes from SERIAL and print each byte as character 
+;  Reads 6 bytes from SERIAL and print each byte as character
 <LOWCORE-TABLE SERIAL 6 PRINTC>
 ```
 
 
 ### LSH
 ```zil
-<LSH 4 1>  ;  8 
+<LSH 4 1>  ;  8
 <LSH 4 -2>  ;  1
 ```
 
 
 ### LVAL
 ```zil
-<SET X 5> 
+<SET X 5>
 <LVAL X>  ;  5
 .X  ;  5
 ```
@@ -3172,7 +3172,7 @@ THEI   <THEI-PRINT>>
 >
 
 <TEST-MAP-CONTENTS>
-;  Your adventure survival kit contains: 
+;  Your adventure survival kit contains:
 ;      a sword
 ;      a chrome spoon
 ;      a brass lamp
@@ -3221,11 +3221,11 @@ THEI   <THEI-PRINT>>
 ### MENU
 ```zil
 ;  Example from Journey
-<GLOBAL MAC-SPECIAL-MENU 
-    <LTABLE <TABLE (STRING LENGTH) "Journey"> 
-        <TABLE (STRING LENGTH) "Essences"> 
-        <TABLE (STRING LENGTH) "No Defaults">>> 
-... 
+<GLOBAL MAC-SPECIAL-MENU
+    <LTABLE <TABLE (STRING LENGTH) "Journey">
+        <TABLE (STRING LENGTH) "Essences">
+        <TABLE (STRING LENGTH) "No Defaults">>>
+...
 <MENU 3 ,MAC-SPECIAL-MENU>
 ```
 
@@ -3311,9 +3311,9 @@ THEI   <THEI-PRINT>>
 
 ### OR
 ```zil
-<OR <=? 1 2> <=? 1 1>>  ;  True 
- <OR <=? 1 1> <SET X 2>> ;  X is never set to 2 because first predicate evaluates to true 
- <SET X <OR 0 1 2 3>>  ;  X is set to 0 
+<OR <=? 1 2> <=? 1 1>>  ;  True
+ <OR <=? 1 1> <SET X 2>> ;  X is never set to 2 because first predicate evaluates to true
+ <SET X <OR 0 1 2 3>>  ;  X is set to 0
  <SET X <OR <> 1 2 3>>  ;  X is set to 1
 ```
 
@@ -3418,8 +3418,8 @@ THEI   <THEI-PRINT>>
 
 ### PROG
 ```zil
-<PROG ((X 1)) #DECL ((X) FIX)  
-    <PROG ((X 2)) <PRIN1 .X>> <PRIN1 .X>>  ;  "21" 
+<PROG ((X 1)) #DECL ((X) FIX)
+    <PROG ((X 2)) <PRIN1 .X>> <PRIN1 .X>>  ;  "21"
 <DEFINE TEST-PROG-AS-REPEAT ()
     <PRINC "START ">
     <PROG ((X 0))
@@ -3488,24 +3488,24 @@ THEI   <THEI-PRINT>>
 ### READ
 ```zil
 ; See The Inform Designer’s Manual (ch. §2.5, p. 44-46) for more details about READ.
-<GLOBAL READBUF <ITABLE BYTE 63>> 
-<GLOBAL PARSEBUF <ITABLE BYTE 28>> 
-<ROUTINE READ-TEST ("AUX" WORDS WLEN WSTART WEND) 
-<PUTB ,READBUF 0 60> 
-<PUTB ,PARSEBUF 0 6> 
-<READ ,READBUF ,PARSEBUF> 
-<SET WORDS <GETB ,PARSEBUF 1>>  ;"# of parsed words" 
-<DO (I 1 .WORDS) 
-  <SET WLEN <GETB .PARSEBUF <* .I 4>>> 
-  <SET WSTART <GETB .PARSEBUF <+ <* .I 4> 1>>> 
-  <SET WEND <+ .WSTART <- .WLEN 1>>> 
-  <TELL "word " N .I " is " N .WLEN " char long. "> 
-  <TELL "The word is '"> 
-  <DO (J .WSTART .WEND) 
-    <PRINTC <GETB .READBUF .J>> ;"To lcase!" 
-  > 
-  <TELL "'." CR> 
-> 
+<GLOBAL READBUF <ITABLE BYTE 63>>
+<GLOBAL PARSEBUF <ITABLE BYTE 28>>
+<ROUTINE READ-TEST ("AUX" WORDS WLEN WSTART WEND)
+<PUTB ,READBUF 0 60>
+<PUTB ,PARSEBUF 0 6>
+<READ ,READBUF ,PARSEBUF>
+<SET WORDS <GETB ,PARSEBUF 1>>  ;"# of parsed words"
+<DO (I 1 .WORDS)
+  <SET WLEN <GETB .PARSEBUF <* .I 4>>>
+  <SET WSTART <GETB .PARSEBUF <+ <* .I 4> 1>>>
+  <SET WEND <+ .WSTART <- .WLEN 1>>>
+  <TELL "word " N .I " is " N .WLEN " char long. ">
+  <TELL "The word is '">
+  <DO (J .WSTART .WEND)
+    <PRINTC <GETB .READBUF .J>> ;"To lcase!"
+  >
+  <TELL "'." CR>
+>
 >
 ```
 
@@ -3520,18 +3520,18 @@ THEI   <THEI-PRINT>>
 
 ### REPEAT
 ```zil
-<REPEAT ((X 1)) #DECL ((X) FIX)  
-    <REPEAT ((X 2)) <PRIN1 .X> <RETURN>>  
+<REPEAT ((X 1)) #DECL ((X) FIX)
+    <REPEAT ((X 2)) <PRIN1 .X> <RETURN>>
     <PRIN1 .X> <RETURN>>  ;  "21"
-<DEFINE TEST-REPEAT () 
-    <PRINC "START "> 
-    <REPEAT ((X 0)) 
-        <SET X <+ .X 1>> 
-        <PRIN1 .X> 
-        <COND (<=? .X 3> <RETURN>)>  ;  "--> exit block" 
-    > 
-    <PRINC " END"> 
-> 
+<DEFINE TEST-REPEAT ()
+    <PRINC "START ">
+    <REPEAT ((X 0))
+        <SET X <+ .X 1>>
+        <PRIN1 .X>
+        <COND (<=? .X 3> <RETURN>)>  ;  "--> exit block"
+    >
+    <PRINC " END">
+>
     <TEST-REPEAT>  ;  "START 123 END"
 ```
 
@@ -3626,7 +3626,7 @@ THEI   <THEI-PRINT>>
 ```zil
 <SPLIT 3>
 <SCREEN 1>
-<TELL "West of House">  ;  Split screen in 2 (upper screen is 3 rows) 
+<TELL "West of House">  ;  Split screen in 2 (upper screen is 3 rows)
                                                ;  and write "West of House" in upper screen
 ```
 
@@ -3676,14 +3676,14 @@ MDL/Zapf: <SETG MYVAR 42>  ;  Store 42 in global atom MYVAR
 ```zil
 <SPLIT 3>
 <SCREEN 1>
-<TELL "West of House">  ;  Split screen in 2 (upper screen is 3 rows) 
+<TELL "West of House">  ;  Split screen in 2 (upper screen is 3 rows)
                                                ;  and write "West of House" in upper screen
 ```
 
 
 ### T?
 ```zil
-<T? <=? 1 1>>  ;  True  
+<T? <=? 1 1>>  ;  True
 <T? <=? 1 2>>  ;  False
 ```
 
@@ -3818,7 +3818,7 @@ MDL/Zapf: <SETG MYVAR 42>  ;  Store 42 in global atom MYVAR
 <GLOBAL SRCBUF <TABLE (STRING) "hello">>
 <GLOBAL DSTBUF <TABLE 0 0 0>>
 
-<ZWSTR ,SRCBUF 5 1 ,DSTBUF> 
+<ZWSTR ,SRCBUF 5 1 ,DSTBUF>
 <PRINTB ,DSTBUF>  ;  "hello"
 ```
 

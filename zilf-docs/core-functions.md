@@ -219,7 +219,7 @@ MDL built-in function that returns the value part from an asoc entry, of TYPE AS
 
 MDL built-in function (<BACK array [count]>) that moves count elements back in a VECTOR or STRING array.
 
-Z-code built-in function (<BACK table [bytes]>) that returns table with address moved bytes back (or aliases SUB for numbers). If the count moves past the start of the table no error is raised. Default value for bytes is 1. 
+Z-code built-in function (<BACK table [bytes]>) that returns table with address moved bytes back (or aliases SUB for numbers). If the count moves past the start of the table no error is raised. Default value for bytes is 1.
 
 Note that this is not a copy of the table, it is pointing to the same table with another starting address. Also see GET, GETB, PUT, PUTB and REST.
 
@@ -241,7 +241,7 @@ ZIL library function that groups code and data into segments of memory outside t
 
 MDL built-in function that defines a program block with its own set of bindings. BIND is similar to PROG and REPEAT but BIND doesn't create a default activation (like PROG and REPEAT) at the start of the block and doesn't have an automatic AGAIN at the end of the block (like REPEAT). If an activation is needed it must be specified. AGAIN and RETURN without specified activation inside a BIND-block will start over or return from the closest surrounding activation within the current function.
 
-The decl is used to specify the valid TYPE of the variables. In its simplest form decl is formatted like: #DECL ((X) FIX), meaning that X must be of the TYPE FIX. For more information on how to format the decl see GDECL. 
+The decl is used to specify the valid TYPE of the variables. In its simplest form decl is formatted like: #DECL ((X) FIX), meaning that X must be of the TYPE FIX. For more information on how to format the decl see GDECL.
 
 Also see AGAIN, PROG, REPEAT and RETURN for more details how to control program flow.
 
@@ -365,9 +365,9 @@ MDL built-in function that closes the channel opened by OPEN and returns the cha
 ### COMPILATION-FLAG
 **Usage:** `<COMPILATION-FLAG atom-or-string [value]>`
 
-ZIL library function that defines a COMPILATION-FLAG named atom-or-string initialized to value. If no value is supplied it defaults to TRUE. The name of the flag can either be an ATOM or a STRING whose text becomes the ATOM. 
+ZIL library function that defines a COMPILATION-FLAG named atom-or-string initialized to value. If no value is supplied it defaults to TRUE. The name of the flag can either be an ATOM or a STRING whose text becomes the ATOM.
 
-The flag can then be read by COMPILATION-FLAG-VALUE or used as a condition in 
+The flag can then be read by COMPILATION-FLAG-VALUE or used as a condition in
 IFFLAG.
 
 > **Note:** A call to COMPILATION-FLAG with an already defined ATOM changes the value of the ATOM.
@@ -377,7 +377,7 @@ IFFLAG.
 ### COMPILATION-FLAG-DEFAULT
 **Usage:** `<COMPILATION-FLAG-DEFAULT atom-or-string value>`
 
-ZIL library function that defines a COMPILATION-FLAG named atom-or-string initialized to value. If no value is supplied it defaults to TRUE. The name of the flag can either be an ATOM or a STRING whose text becomes the ATOM. 
+ZIL library function that defines a COMPILATION-FLAG named atom-or-string initialized to value. If no value is supplied it defaults to TRUE. The name of the flag can either be an ATOM or a STRING whose text becomes the ATOM.
 
 The flag can then be read by COMPILATION-FLAG-VALUE or used as a condition in IFFLAG.
 
@@ -462,15 +462,15 @@ MDL built-in predicate that returns TRUE if value checks against pattern, otherw
 ### DEFAULT-DEFINITION
 **Usage:** `<DEFAULT-DEFINITION name body ...>`
 
-ZIL library function that defines a “replaceable” block with the given name.  
+ZIL library function that defines a “replaceable” block with the given name.
 
-If neither DELAY-DEFINITION nor REPLACE-DEFINITION was previously called for the given name, then the body is evaluated, and this function returns the result of evaluating the last element of the body. 
+If neither DELAY-DEFINITION nor REPLACE-DEFINITION was previously called for the given name, then the body is evaluated, and this function returns the result of evaluating the last element of the body.
 
-If the block was replaced (via REPLACE-DEFINITION), the replacement body supplied earlier is used instead. 
+If the block was replaced (via REPLACE-DEFINITION), the replacement body supplied earlier is used instead.
 
 If the block was delayed (via DELAY-DEFINITION), the body is ignored, and this function returns FALSE.
 
-> **Note:** It is possible to do the same by setting REDEFINE to true. This actually makes it possible to change ALL definitions (it is the last one that becomes the one actually compiled). 
+> **Note:** It is possible to do the same by setting REDEFINE to true. This actually makes it possible to change ALL definitions (it is the last one that becomes the one actually compiled).
 >
 > See DELAY-DEFINITION and REPLACE-DEFINITION.
 
@@ -497,11 +497,11 @@ MDL built-in function that  assigns the global variable name with a FUNCTION. Se
 ### DEFINE-GLOBALS
 **Usage:** `<DEFINE-GLOBALS group-name (atom-or-adecl [{BYTE | WORD}] [initializer]) ...>`
 
-ZIL library function that defines a set of macros that can be used for global storage in Z-code, similar to global variables. 
+ZIL library function that defines a set of macros that can be used for global storage in Z-code, similar to global variables.
 
 Each atom-or-adecl becomes the name of a new macro which can be called with no arguments (to read the global value) or one argument (to write it). The optional initializer sets the initial value, as in GLOBAL. BYTE or WORD can be specified to set the global’s size; WORD is the default.
 
-> **Note:** ZILF ignores the group-name.  
+> **Note:** ZILF ignores the group-name.
 >
 > See FUNNY-GLOBALS? for a more convenient way to bypass the Z-machine’s global variable limit. (In fact, ZILF implements DEFINE-GLOBALS by turning on FUNNY-GLOBALS? and defining a global variable for each macro.)
 
@@ -528,7 +528,7 @@ ZIL library function that  is an alias for DEFINE except that it isn’t affecte
 ### DEFINITIONS
 **Usage:** `<DEFINITIONS package-name>`
 
-MDL package system that is exactly the same as PACKAGE except that there is no internal OBLIST with DEFINITIONS, 
+MDL package system that is exactly the same as PACKAGE except that there is no internal OBLIST with DEFINITIONS,
 
 See END-DEFINITIONS, INCLUDE, INCLUDE-WHEN, PACKAGE and RENTRY.
 
@@ -552,7 +552,7 @@ MDL built-in function that creates abstract record structures and creates an use
 
 type-name is the name of the new structure-type. There will also be a new TYPE with type-name and the MACRO, MAKE-[type-name] is created that can be used to create new instances of this new TYPE.
 
-The base-type is the container TYPE for this new structure-type. It is usually a VECTOR, LIST or TABLE. The struct-options are used to change the default behaviour of the base-type. It is possible to change the default behaviour with SET-DEFSTRUCT-DEFAULT-FILE. The struct-options are: 
+The base-type is the container TYPE for this new structure-type. It is usually a VECTOR, LIST or TABLE. The struct-options are used to change the default behaviour of the base-type. It is possible to change the default behaviour with SET-DEFSTRUCT-DEFAULT-FILE. The struct-options are:
 * 'CONSTRUCTOR: Defines a new constructor for the MAKE- MACRO. See examples below on how to define a new constructor. If there is no definition specified after 'CONSTRUCTOR no MACRO will be created for this type-name.
 * 'INIT-ARGS: Defines if there are arguments when the base-type is created. For example (PURE) when using TABLE as a container. Default is that there are no arguments.
 * 'NODECL: Specifies that no TYPE-checking should occur when storing values in container base-type. Default is that there is TYPE-checking.
@@ -573,7 +573,7 @@ For every field in the record there is a MACRO created with the field-name that 
 
 ZIL library function that tells ZILF that a REPLACE-DEFINITION for name should be expected thus the DEFAULT-DEFINITION never is evaluated for the name. This means that REPLACE-DEFINITION can appear after the DEFAULT-DEFINITION.
 
-DELAY-DEFINITION also means that the body of REPLACE-DEFINITION will be evaluated at the place of REPLACE-DEFINITION. 
+DELAY-DEFINITION also means that the body of REPLACE-DEFINITION will be evaluated at the place of REPLACE-DEFINITION.
 
 See DEFAULT-DEFINITION and REPLACE-DEFINITION.
 
@@ -860,7 +860,7 @@ MDL built-in function that returns the pattern defined to the item. It returns F
 ### GETB
 **Usage:** `<GETB table offset>`
 
-ZIL library function (<GETB table index>) and Z-code built-in (<GETB table offset>) that returns the 1-byte record stored at the given byte offset (usable both outside and inside ROUTINEs). Note that table is an address in memory so the BYTE that is returned is at table+offset. It is legal to use, for example, 0 as an address to retrieve information from the header. 
+ZIL library function (<GETB table index>) and Z-code built-in (<GETB table offset>) that returns the 1-byte record stored at the given byte offset (usable both outside and inside ROUTINEs). Note that table is an address in memory so the BYTE that is returned is at table+offset. It is legal to use, for example, 0 as an address to retrieve information from the header.
 
 Also see BACK, GET, PUT, PUTB and REST.
 
@@ -890,7 +890,7 @@ ZIL library function that declares a global variable atom, which can laater be u
 > <GDECL (BAR) FIX> T
 > <SETG BAR "fsdf">
 >
-> Outputs this error: 
+> Outputs this error:
 > [error MDL0206] <stdin>:1: expected GVAL of BAR to match DECL FIX, but got "fdsf"
 
 ---
@@ -927,7 +927,7 @@ MDL built-in function that gets the value of the global atom.
 
 ZIL library function that returns the result as soon as any body is evaluated. If no body is evaluated, the function returns FALSE. Each condition is either:
 
-* A STRING naming a compilation flag, to evaluate the corresponding body if the flag’s value is true. 
+* A STRING naming a compilation flag, to evaluate the corresponding body if the flag’s value is true.
 * An ATOM whose PNAME names a compilation flag, to evaluate the corresponding body if the flag’s value is true.
 * A FORM, to evaluate the FORM after replacing any element ATOMs whose PNAMEs name compilation flags with the flag values, and then evaluate the corresponding body if the result is true.
 * Any other value, to evaluate the corresponding body immediately.
@@ -957,11 +957,11 @@ MDL built-in function that prints the actual raw character with number ch to cha
 ### INCLUDE
 **Usage:** `<INCLUDE package-name ...>`
 
-MDL package system that activates one or many package-names and makes its content available in the current OBLIST-path. In practice INCLUDE copies the OBLIST package-name and adds it last to the local OBLIST (<LVAL OBLIST>). This means that all ATOMs on the DEFINITIONS OBLIST becomes available in current environment. 
+MDL package system that activates one or many package-names and makes its content available in the current OBLIST-path. In practice INCLUDE copies the OBLIST package-name and adds it last to the local OBLIST (<LVAL OBLIST>). This means that all ATOMs on the DEFINITIONS OBLIST becomes available in current environment.
 
 If the package-name is not available in the current environment, INCLUDE tries to load “package-name.zil” from the current path.
 
-> **Note:** INCLUDE only works together with DEFINITIONS and if the definition of the package-name is missing from the environment or no file is found containing that definition is found, an error is raised. 
+> **Note:** INCLUDE only works together with DEFINITIONS and if the definition of the package-name is missing from the environment or no file is found containing that definition is found, an error is raised.
 >
 > See DEFINITIONS and INCLUDE-WHEN.
 
@@ -1005,7 +1005,7 @@ MDL built-in function that returns the indicator part from an asoc entry, of TYP
 **Usage:** `<INSERT atom | pname oblist>`
 
 MDL built-in function that creates an ATOM with the pname and inserts it into oblist. INSERT returns the newly created ATOM (or raises an error if the ATOM already was on the oblist). First argument can also be an atom but this ATOM can not be on any OBLIST and therefore must be newly created by ATOM or recently REMOVE.
- 
+
 INSERT requires that you specify oblist, if you want to create an ATOM on the standard OBLIST, usually <1 .OBLIST>, you can use <PARSE string> instead.
 
 > **Note:** Note that you also can use trailers to both create the ATOM and the OBLIST (or one of them). atom!-oblist inserts the atom on the oblist and if one of them or both don’t exist, they are created.
@@ -1082,7 +1082,7 @@ MDL built-in predicate that returns true if value1 is lower than value2 otherwis
 ### LANGUAGE
 **Usage:** `<LANGUAGE name [escape-char] [change-chrset]>`
 
-ZIL library setting that changes how text is encoded in two ways: it lets you write language-specific characters in ZIL source code by adding a prefix to ASCII characters, and it changes the Z-machine alphabet to encode them more efficiently. 
+ZIL library setting that changes how text is encoded in two ways: it lets you write language-specific characters in ZIL source code by adding a prefix to ASCII characters, and it changes the Z-machine alphabet to encode them more efficiently.
 
 If change-chrset is false, the Z-machine character set won’t be changed, so the language setting will only affect how source code is read.
 
@@ -1090,9 +1090,9 @@ If change-chrset is false, the Z-machine character set won’t be changed, so th
 >
 > The name may be GERMAN, or DEFAULT to stick with classic ZSCII. GERMAN is defined as follows:
 >
-> *  Alphabet 0: abcdefghiklmnoprstuwzäöü., 
-> *  Alphabet 1: ABCDEFGHIKLMNOPRSTUWZjqvxy 
-> *  Alphabet 2: 0123456789!?'-:()JÄÖÜß«» 
+> *  Alphabet 0: abcdefghiklmnoprstuwzäöü.,
+> *  Alphabet 1: ABCDEFGHIKLMNOPRSTUWZjqvxy
+> *  Alphabet 2: 0123456789!?'-:()JÄÖÜß«»
 > *  Special characters:  ä(%a), ö(%o), ü(%u), ß(%s), Ä(%A), Ö(%O), Ü(%U), «(%<), »(%>)
 
 ---
@@ -1213,9 +1213,9 @@ ZIL library function that returns the atom as GVAL (,atom).
 ### MAPF
 **Usage:** `<MAPF finalf applicable structs ...>`
 
-MDL built-in function that  traverses over all structs one element at a time until one of the structs is out of elements and calls the function applicable with the elements. In other words, the first iteration takes the first element from each of the structs and calls applicable, the second iteration takes the second element from each of the structs and calls applicable, and so on until one of the structs doesn't have any more elements. The intermediate results from each call to applicable is stored in a TUPLE. 
+MDL built-in function that  traverses over all structs one element at a time until one of the structs is out of elements and calls the function applicable with the elements. In other words, the first iteration takes the first element from each of the structs and calls applicable, the second iteration takes the second element from each of the structs and calls applicable, and so on until one of the structs doesn't have any more elements. The intermediate results from each call to applicable is stored in a TUPLE.
 
-The finalf can either be a FUNCTION or <> (FALSE). If it is FALSE the TUPLE with the intermediate result  is thrown away, otherwise finalf is called with the TUPLE. 
+The finalf can either be a FUNCTION or <> (FALSE). If it is FALSE the TUPLE with the intermediate result  is thrown away, otherwise finalf is called with the TUPLE.
 
 MAPF returns the result from finalf. If finalf is FALSE, MAPF returns the result from the last call to applicable. If applicable never was called (one of the structs was empty) MAPF returns FALSE.
 
@@ -1235,12 +1235,12 @@ MDL built-in function that leaves the MAPF or the MAPR immediately and makes the
 ### MAPR
 **Usage:** `<MAPR finalf applicable structs ...>`
 
-MDL built-in function that works the same as MAPF but instead of sending one element at a time to applicable it sends the REST of the structs, starting with <REST struct 0>. In other words, the first iteration takes REST 0 from each of the structs and calls applicable, the second iteration takes REST 1 from each of the structs and calls applicable, and so on until one of the structs doesn't have any more elements. The intermediate results from each call to applicable is stored in a TUPLE. 
+MDL built-in function that works the same as MAPF but instead of sending one element at a time to applicable it sends the REST of the structs, starting with <REST struct 0>. In other words, the first iteration takes REST 0 from each of the structs and calls applicable, the second iteration takes REST 1 from each of the structs and calls applicable, and so on until one of the structs doesn't have any more elements. The intermediate results from each call to applicable is stored in a TUPLE.
 
-The finalf can either be a FUNCTION or <> (FALSE). If it is FALSE the TUPLE with the 
-intermediate result  is thrown away, otherwise finalf is called with the TUPLE.  
+The finalf can either be a FUNCTION or <> (FALSE). If it is FALSE the TUPLE with the
+intermediate result  is thrown away, otherwise finalf is called with the TUPLE.
 
-MAPR returns the result from finalf. If finalf is FALSE, MAPR returns the result from the last call to applicable. If applicable never was called (one of the structs was empty) MAPR returns FALSE. 
+MAPR returns the result from finalf. If finalf is FALSE, MAPR returns the result from the last call to applicable. If applicable never was called (one of the structs was empty) MAPR returns FALSE.
 
 One special case is if only finalf and applicable are given. In this case applicable is called indefinitely with no arguments until a MAPLEAVE or MAPSTOP is invoked. finalf is called if MAPSTOP is used to leave the iteration.
 
@@ -1451,7 +1451,7 @@ MDL built-in function that creates an OFFSET TYPE that is used with NTH and PUT 
 
 The index is an integer and the structure-decl follow the normal rules for a decl (see GDECL). Because the OFFSET only specifies the decl for one element in the structure it is possible to split the decl in two parts where structure-decl specifies the structure and value-decl is the decl for this specific element.
 
-> **Note:** Note that in ZILF can OFFSET only be used with NTH and PUT in the form <index-or-offset structure> and <index-or-offset structure value> respectively. 
+> **Note:** Note that in ZILF can OFFSET only be used with NTH and PUT in the form <index-or-offset structure> and <index-or-offset structure value> respectively.
 >
 > GET-DECL and PUT-DECL can be used to examine and change the decl of the OFFSET and INDEX returns the index of an OFFSET.
 
@@ -1705,7 +1705,7 @@ ZIL library function that defines a table containing the specified values and wi
 
 MDL built-in function (<PUT structure index new-value>) that sets the element at 1-based index in structure to new-value.
 
-Z-code built-in function (<PUT table offset value>) that puts a 16-bit WORD value in the table at 0-based word position offset. Actual address is table-address+offset*2. Note that table can be a byte-address in dynamic memory. 
+Z-code built-in function (<PUT table offset value>) that puts a 16-bit WORD value in the table at 0-based word position offset. Actual address is table-address+offset*2. Note that table can be a byte-address in dynamic memory.
 
 Also see BACK, GET, GETB, PUTB and REST.
 
@@ -1751,7 +1751,7 @@ MDL built-in function that stores value as an association on the item under the 
 
 > **Note:** In ZILF, there is a special indicator, PROPSPEC, that has a special meaning inside OBJECTs. A PROPSPEC property is defined: <PUTPROP item PROPSPEC [function]>
 >
-> When an item defined in this way is used in an OBJECT, the function is invoked during the compilation with the LIST (containing the item) as an argument. The return value from the function must be a LIST and it is stored as value under PROPSPEC on the item. If no function is specified the PROPSPEC for the item is cleared. See examples below. 
+> When an item defined in this way is used in an OBJECT, the function is invoked during the compilation with the LIST (containing the item) as an argument. The return value from the function must be a LIST and it is stored as value under PROPSPEC on the item. If no function is specified the PROPSPEC for the item is cleared. See examples below.
 >
 > See ASSOCIATIONS, AVALUE, GETPROP, INDICATOR, ITEM and NEXT.
 
@@ -1760,7 +1760,7 @@ MDL built-in function that stores value as an association on the item under the 
 ### PUTREST
 **Usage:** `<PUTREST list new-rest>`
 
-MDL built-in function that replaces the REST of list with new-rest and returns list. In other words, list is assigned the first element of list and then all the elements from new-rest. 
+MDL built-in function that replaces the REST of list with new-rest and returns list. In other words, list is assigned the first element of list and then all the elements from new-rest.
 
 Note that this actually changes the list.
 
@@ -1824,7 +1824,7 @@ MDL built-in function that creates/moves one or more ATOMs to <ROOT> in a PACKAG
 ### REPEAT
 **Usage:** `<REPEAT [activation] (bindings ...) [decl] expressions ...>`
 
-MDL built-in function that  defines a program block with its own set of bindings. REPEAT is similar to BIND and PROG but unlike BIND it creates a default activation (like PROG) at the start of the block but unlike PROG it also has an automatic AGAIN at the end of the block. It is possible to name an atom to the activation but it is not necessary. A REPEAT-block repeatedly executes expressions until it encounters a RETURN statement that will exit the block. 
+MDL built-in function that  defines a program block with its own set of bindings. REPEAT is similar to BIND and PROG but unlike BIND it creates a default activation (like PROG) at the start of the block but unlike PROG it also has an automatic AGAIN at the end of the block. It is possible to name an atom to the activation but it is not necessary. A REPEAT-block repeatedly executes expressions until it encounters a RETURN statement that will exit the block.
 
 The decl is used to specify the valid TYPE of the variables. In its simplest form decl is formatted like: #DECL ((X) FIX), meaning that X must be of the TYPE FIX. For more information on how to format the decl see GDECL.
 
@@ -1835,7 +1835,7 @@ The decl is used to specify the valid TYPE of the variables. In its simplest for
 ### REPLACE-DEFINITION
 **Usage:** `<REPLACE-DEFINITION name body ...>`
 
-ZIL library function that  tells the compiler this block of code defined by name should replace a later  DEFAULT-DEFINITION block of code with the same name. 
+ZIL library function that  tells the compiler this block of code defined by name should replace a later  DEFAULT-DEFINITION block of code with the same name.
 
 This is usually used when there is a library that is inserted (like "parser.zil") where some definitions are possible to override.
 
@@ -1850,7 +1850,7 @@ This is usually used when there is a library that is inserted (like "parser.zil"
 
 MDL built-in function (<REST structure [count]>) that returns structure without its first count elements (default 1).
 
-Z-code built-in function (<REST table [bytes]>) that returns a table address advanced by bytes (default 1). Note that this is not a copy of the structure, it is pointing to the same structure with another starting element. 
+Z-code built-in function (<REST table [bytes]>) that returns a table address advanced by bytes (default 1). Note that this is not a copy of the structure, it is pointing to the same structure with another starting element.
 
 structure must be an object that STRUCTURED? evaluates to true.
 
@@ -1884,7 +1884,7 @@ ZIL library function that creates a room-object with the internal objectname, na
 
 *  LDESC is an optional property. The long description of the ROOM. This is the text that is printed, for example, the first time the player visits the ROOM.
 
-*  (dir ...) is an optional property.  List a direction, dir and where it leads. There is 5  
+*  (dir ...) is an optional property.  List a direction, dir and where it leads. There is 5
    different types of EXITS:
 
     *  UEXIT (“unconditional exit”). The syntax is (dir TO room-name). If  the player moves in this direction he is moved unconditionally to room-name.
@@ -1901,9 +1901,9 @@ ZIL library function that creates a room-object with the internal objectname, na
 
 *  THINGS is an optional property. This creates one or more simple “pseudo-objects”. Each object has three parts: a LIST of adjectives (FALSE if none), a LIST of nouns and the name of the action-routine to call when this object is accessed. In early Infocom games this property was called PSEUDO and had a slightly different syntax.
 
-*  ACTION is an optional property. The syntax is (ACTION routine-name). This ROUTINE takes one argument, by convention call RARG (“room-argument”), and is called more than once during a turn with different values to RARG. 
+*  ACTION is an optional property. The syntax is (ACTION routine-name). This ROUTINE takes one argument, by convention call RARG (“room-argument”), and is called more than once during a turn with different values to RARG.
 
-    *  M-BEG, the routine-name is called with this value to RARG before any OBJECTs or verb action-routines.  
+    *  M-BEG, the routine-name is called with this value to RARG before any OBJECTs or verb action-routines.
 
     *  M-END, the routine-name is called with this value to RARG after any OBJECTs or verb action-routines.
 
@@ -1931,17 +1931,17 @@ MDL built-in function that returns the OBLIST containing names of primitives (th
 
 ZIL library function that is the central building block of a ZIL-program. Inside the ROUTINE it is only possible to use the reduced instruction set that can be executed on the Z-machine. It is the instructions inside the ROUTINEs that are compiled to the actual ZIP-program.
 
-> **Note:** ROUTINE defines a program block with its own set of bindings. It is possible to specify an activation-atom to use as an argument to control the RETURN statement inside the ROUTINE. 
+> **Note:** ROUTINE defines a program block with its own set of bindings. It is possible to specify an activation-atom to use as an argument to control the RETURN statement inside the ROUTINE.
 >
 > The arg-list is formatted the same way as FUNCTION, but the legal tokens is reduced to these:
 >
-> Arguments: The required arguments for this ROUTINE. The arguments are bound to local variables inside this ROUTINE. 
+> Arguments: The required arguments for this ROUTINE. The arguments are bound to local variables inside this ROUTINE.
 >
 > "OPT": The optional arguments for this ROUTINE. The arguments are bound to local variables inside this ROUTINE and can be defined with a default value. "OPTIONAL" is an alias for "OPT".
 >
-> "AUX": Followed by any number of ATOMs that becomes local variables inside this ROUTINE and can be defined with a default value. "EXTRA" is a alias for "AUX". 
+> "AUX": Followed by any number of ATOMs that becomes local variables inside this ROUTINE and can be defined with a default value. "EXTRA" is a alias for "AUX".
 >
-> "NAME": Followed by an ATOM that becomes the activation-atom for this ROUTINE. This is equivalent to naming the activation-atom  before the arg-list. "ACT" is an alias for "NAME". 
+> "NAME": Followed by an ATOM that becomes the activation-atom for this ROUTINE. This is equivalent to naming the activation-atom  before the arg-list. "ACT" is an alias for "NAME".
 >
 > Default values for "OPT" and "AUX" are defined by a two-element LIST whose first element is the ATOM and the second element it is assigned to.
 >
@@ -2029,7 +2029,7 @@ ZIL library function that assigs a value to the global atom. If an atom is alrea
 
 MDL built-in function that can sort a VECTOR (or TUPLE). The predicate can either be <> or a FUNCTION that takes two keys and returns TRUE if the two records are correctly sorted and FALSE if they are incorrectly sorted. For example ,G? will sort keys in ascending order and ,L? will sort keys in descending order. If the predicate is <> the keys must be of the same TYPE and the vector will be sorted in ascending order.
 
-The record-size is the length of each record (default value is 1) and the key-offset is the 
+The record-size is the length of each record (default value is 1) and the key-offset is the
 offset in the record to the value to use as the sort key (default value is 0).
 
 If additional vectors are supplied all vectors can have their own record length but each vector must have the same number of records. Records in the additional vectors are interchanged based on how the main vector is sorted.
@@ -2168,7 +2168,7 @@ MDL built-in function that returns array with all elements put back in  array. T
 
 MDL built-in function that is just like a VECTOR with the only difference that a TUPLE should live on the control stack. The advantage of a TUPLE over a VECTOR is that a TUPLE doesn't need to be garbage collected, the disadvantage is that a TUPLE only lives during the execution of the function where it was declared. It is only valid to declare a TUPLE in the "AUX" or "OPTIONAL" part of a functions definition or as a "TUPLE" in a functions definition.
 
-> **Note:** In ZILF, TUPLE is treated as an alias to VECTOR. 
+> **Note:** In ZILF, TUPLE is treated as an alias to VECTOR.
 >
 > A TUPLE defined in the "AUX" or "OPT" is just like a VECTOR. A "TUPLE" definition makes it possible to have a variable number of arguments to a FUNCTION.
 
@@ -2214,9 +2214,9 @@ MDL built-in function that returns a STRING representation of value. Unlike PNAM
 ### USE
 **Usage:** `<USE package-name ...>`
 
-MDL package system that  activates one or many package-names and makes its content available in the current OBLIST-path. In practice USE copies the OBLIST package-name and adds it last to the local OBLIST (<LVAL OBLIST>). This means that all ATOMs on the external package OBLIST becomes available in current environment. 
+MDL package system that  activates one or many package-names and makes its content available in the current OBLIST-path. In practice USE copies the OBLIST package-name and adds it last to the local OBLIST (<LVAL OBLIST>). This means that all ATOMs on the external package OBLIST becomes available in current environment.
 
-If the package-name is not available in the current environment, USE tries to load 
+If the package-name is not available in the current environment, USE tries to load
 “package-name.zil” from the current path.
 
 > **Note:** USE only works together with PACKAGE and if the definition of the package-name is missing from the environment or no file is found containing that definition is found, an error is raised.
