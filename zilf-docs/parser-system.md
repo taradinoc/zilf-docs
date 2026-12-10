@@ -64,6 +64,20 @@ ZIL parser library function that is an alias to ADD-WORD.
 
 ---
 
+### NewParserPartsOfSpeech
+**Usage:** `Version 6 New Parser Parts of Speech`
+
+Part-of-speech classification atoms used with ADD-WORD, CLASSIFIED/CLASSIFICATIONS, and TERMINALS in the Version 6 new parser (NEW-PARSER? T).
+
+---
+
+### NewParserWordFlags
+**Usage:** `Version 6 New Parser Word Flags`
+
+Grammatical and parser behavior word flags passed to ADD-WORD and stored in WORD-FLAG-TABLE in the Version 6 new parser (NEW-PARSER? T).
+
+---
+
 ### PREP-SYNONYM
 **Usage:** `<PREP-SYNONYM original synonyms ...>`
 

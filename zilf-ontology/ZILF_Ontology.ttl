@@ -211,6 +211,12 @@ zilf:SyntaxFlag rdf:type owl:Class ;
                 rdfs:label "Syntax Flag"@en .
 
 
+###  http://example.org/zilf/WordFlag
+zilf:WordFlag rdf:type owl:Class ;
+              rdfs:subClassOf zilf:LanguageConstruct ;
+              rdfs:label "Word Flag"@en .
+
+
 ###  http://example.org/zilf/ZCodeBuiltIn
 zilf:ZCodeBuiltIn rdf:type owl:Class ;
                   rdfs:subClassOf zilf:LanguageConstruct ;
@@ -266,6 +272,9 @@ zilf:ADD-WORD rdf:type owl:NamedIndividual ,
            skos:broader zilf:ParserSystem ;
            skos:inScheme zilf:ZILF_Scheme ;
            skos:related zilf:NEW-ADD-WORD ,
+                        zilf:NewParserArchitecture ,
+                        zilf:NewParserPartsOfSpeech ,
+                        zilf:NewParserWordFlags ,
                         zilf:VOC ;
            skos:definition """ZIL parser library function that adds a word to the vocabulary with optional part-of-speech, value, and flags. Requires the Version 6 new parser (<SETG NEW-PARSER? T>).
 
@@ -2657,6 +2666,14 @@ zilf:FlagNEWSFLAGS rdf:type owl:NamedIndividual ,
            skos:broader zilf:ReservedSymbols ,
                          zilf:SyntaxFlags ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:FlagADJACENT ,
+                        zilf:FlagALL ,
+                        zilf:FlagEVERYWHERE ,
+                        zilf:FlagMOBY ,
+                        zilf:FlagOFFGROUND ,
+                        zilf:FlagPOCKETS ,
+                        zilf:FlagROOM ,
+                        zilf:NewParserArchitecture ;
            skos:definition "GVAL table used to define custom search flags in Version 6 new parser games."@en ;
            skos:prefLabel "NEW-SFLAGS"@en .
 
@@ -5304,6 +5321,8 @@ zilf:ParserSystem rdf:type owl:NamedIndividual ,
                    zilf:DIR-SYNONYM ,
                    zilf:DIRECTIONS ,
                    zilf:NEW-ADD-WORD ,
+                   zilf:NewParserPartsOfSpeech ,
+                   zilf:NewParserWordFlags ,
                    zilf:PREP-SYNONYM ,
                    zilf:ParserTables ,
                    zilf:PartOfSpeechConstants ,
@@ -8886,6 +8905,7 @@ zilf:FlagALL rdf:type owl:NamedIndividual,
                     zilf:SyntaxFlag ;
            skos:broader zilf:SyntaxFlags ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:FlagNEWSFLAGS ;
            skos:definition "Version 6 new-parser SYNTAX search flag (value 15 = ROOM + CARRIED) searching both the room and inventory."@en ;
            skos:prefLabel "ALL"@en .
 
@@ -8897,6 +8917,7 @@ zilf:FlagROOM rdf:type owl:NamedIndividual,
                     zilf:SyntaxFlag ;
            skos:broader zilf:SyntaxFlags ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:FlagNEWSFLAGS ;
            skos:definition "Version 6 new-parser SYNTAX search flag (value 3 = ON-GROUND + OFF-GROUND) searching the current room."@en ;
            skos:prefLabel "ROOM"@en .
 
@@ -8908,6 +8929,7 @@ zilf:FlagEVERYWHERE rdf:type owl:NamedIndividual,
                     zilf:SyntaxFlag ;
            skos:broader zilf:SyntaxFlags ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:FlagNEWSFLAGS ;
            skos:definition "Version 6 new-parser SYNTAX search flag (value 128) allowing an object to be matched anywhere in the game."@en ;
            skos:prefLabel "EVERYWHERE"@en .
 
@@ -8919,6 +8941,7 @@ zilf:FlagMOBY rdf:type owl:NamedIndividual,
                     zilf:SyntaxFlag ;
            skos:broader zilf:SyntaxFlags ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:FlagNEWSFLAGS ;
            skos:definition "Version 6 new-parser SYNTAX search flag (value 128, synonym for EVERYWHERE) matching objects regardless of location."@en ;
            skos:prefLabel "MOBY"@en .
 
@@ -8930,6 +8953,7 @@ zilf:FlagADJACENT rdf:type owl:NamedIndividual,
                     zilf:SyntaxFlag ;
            skos:broader zilf:SyntaxFlags ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:FlagNEWSFLAGS ;
            skos:definition "Version 6 new-parser SYNTAX search flag (value 192) searching adjacent rooms/locations."@en ;
            skos:prefLabel "ADJACENT"@en .
 
@@ -8941,6 +8965,7 @@ zilf:FlagOFFGROUND rdf:type owl:NamedIndividual,
                     zilf:SyntaxFlag ;
            skos:broader zilf:SyntaxFlags ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:FlagNEWSFLAGS ;
            skos:definition "Version 6 new-parser SYNTAX search bit (value 2, implicit component of ROOM/IN-ROOM; not explicitly defined in NEW-SFLAGS)."@en ;
            skos:prefLabel "OFF-GROUND"@en .
 
@@ -8952,6 +8977,7 @@ zilf:FlagPOCKETS rdf:type owl:NamedIndividual,
                     zilf:SyntaxFlag ;
            skos:broader zilf:SyntaxFlags ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:FlagNEWSFLAGS ;
            skos:definition "Version 6 new-parser SYNTAX search bit (value 8, implicit component of CARRIED; not explicitly defined in NEW-SFLAGS)."@en ;
            skos:prefLabel "POCKETS"@en .
 
@@ -10522,7 +10548,20 @@ zilf:NewParserArchitecture rdf:type owl:NamedIndividual,
                     zilf:ParserTableConstruct ;
            skos:broader zilf:ParserTables ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:ResNewParser ;
+           skos:related zilf:ADD-WORD ,
+                        zilf:FlagNEWSFLAGS ,
+                        zilf:FlagOneBytePartsOfSpeech ,
+                        zilf:FlagWordFlagsInTable ,
+                        zilf:FnGetClassification ,
+                        zilf:FnMakeVword ,
+                        zilf:FnTERMINALS ,
+                        zilf:NewParserPartsOfSpeech ,
+                        zilf:NewParserWordFlags ,
+                        zilf:ResNewParser ,
+                        zilf:StructVWORD ,
+                        zilf:StructVerbData ,
+                        zilf:TableWordFlagTable ,
+                        zilf:VarClassified ;
            skos:definition "Infocom Version 6 parser format (used in Arthur, Shogun, Zork Zero, Abyss, Milliways) replacing standard vocabulary/syntax tables with VWORD, VERB-DATA, WORD-FLAG-TABLE, and NEW-SFLAGS."@en ;
            skos:prefLabel "Version 6 New Parser (NEW-PARSER?)"@en .
 
@@ -10570,7 +10609,8 @@ zilf:FlagWordFlagsInTable rdf:type owl:NamedIndividual,
                     zilf:ParserTableConstruct ;
            skos:broader zilf:ParserTables ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:TableWordFlagTable ;
+           skos:related zilf:NewParserArchitecture ,
+                        zilf:TableWordFlagTable ;
            skos:definition "Compilation flag (default true in new parser) storing word flags in WORD-FLAG-TABLE instead of inline in each VWORD entry."@en ;
            skos:prefLabel "WORD-FLAGS-IN-TABLE"@en .
 
@@ -10582,6 +10622,7 @@ zilf:FlagOneBytePartsOfSpeech rdf:type owl:NamedIndividual,
                     zilf:ParserTableConstruct ;
            skos:broader zilf:ParserTables ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:NewParserArchitecture ;
            skos:definition "Compilation flag in the new parser controlling whether CLASSIFICATION-NUMBER occupies 1 byte (9-byte entry, e.g. Zork Zero) or 2 bytes (10-byte entry, e.g. Shogun/Arthur)."@en ;
            skos:prefLabel "ONE-BYTE-PARTS-OF-SPEECH"@en .
 
@@ -10593,7 +10634,9 @@ zilf:TableWordFlagTable rdf:type owl:NamedIndividual,
                     zilf:ParserTableConstruct ;
            skos:broader zilf:ParserTables ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:FlagWordFlagsInTable ;
+           skos:related zilf:FlagWordFlagsInTable ,
+                        zilf:NewParserArchitecture ,
+                        zilf:NewParserWordFlags ;
            skos:definition "GVAL table created when WORD-FLAGS-IN-TABLE is true, storing pairs of vocabulary word pointers and word flags (FIRST-PERSON, PLURAL-FLAG, SECOND-PERSON, THIRD-PERSON, PRESENT-TENSE, PAST-TENSE, FUTURE-TENSE, POSSESSIVE, THING-PNF, DONT-ORPHAN, DEFAULT-OBJECT)."@en ;
            skos:prefLabel "WORD-FLAG-TABLE"@en .
 
@@ -10605,7 +10648,8 @@ zilf:StructVWORD rdf:type owl:NamedIndividual,
                     zilf:ParserTableConstruct ;
            skos:broader zilf:ParserTables ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:FnMakeVword ;
+           skos:related zilf:FnMakeVword ,
+                        zilf:NewParserArchitecture ;
            skos:definition "DEFSTRUCT required by the new parser describing vocabulary entries (LEXICAL-WORD, SEMANTIC-STUFF, optional FLAGS, CLASSIFICATION-NUMBER)."@en ;
            skos:prefLabel "VWORD"@en .
 
@@ -10617,6 +10661,7 @@ zilf:StructVerbData rdf:type owl:NamedIndividual,
                     zilf:ParserTableConstruct ;
            skos:broader zilf:ParserTables ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:NewParserArchitecture ;
            skos:definition "DEFSTRUCT required by the new parser describing 8-byte verb dispatch entries (0-object action, preposition, 1-object syntax table, 2-object syntax table)."@en ;
            skos:prefLabel "VERB-DATA"@en .
 
@@ -10628,6 +10673,8 @@ zilf:FnTERMINALS rdf:type owl:NamedIndividual,
                     zilf:ParserTableConstruct ;
            skos:broader zilf:ParserTables ;
            skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:NewParserArchitecture ,
+                        zilf:NewParserPartsOfSpeech ;
            skos:definition "Game-defined function in the new parser that assigns part-of-speech CLASSIFICATION-NUMBER values and ordering (packing IDs that exceed 1 or 2 bytes with the high bit set)."@en ;
            skos:prefLabel "TERMINALS"@en .
 
@@ -10995,7 +11042,8 @@ zilf:FnGetClassification rdf:type owl:NamedIndividual ,
                     zilf:ParserTableConstruct ;
            skos:broader zilf:ParserTables ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:VarClassified ;
+           skos:related zilf:NewParserArchitecture ,
+                        zilf:VarClassified ;
            skos:definition "User-provided bootstrap FUNCTION required by the Version 6 new parser (NEW-PARSER? T) that returns the numeric part-of-speech classification ID for a given word type from CLASSIFIED/CLASSIFICATIONS."@en ;
            skos:prefLabel "<GET-CLASSIFICATION type>"@en .
 
@@ -11007,7 +11055,8 @@ zilf:FnMakeVword rdf:type owl:NamedIndividual ,
                     zilf:ParserTableConstruct ;
            skos:broader zilf:ParserTables ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:StructVWORD ;
+           skos:related zilf:NewParserArchitecture ,
+                        zilf:StructVWORD ;
            skos:definition "User-provided bootstrap constructor FUNCTION/MACRO (generated by DEFSTRUCT VWORD) used by the Version 6 new parser to build vocabulary word entries from name, classification, and flags."@en ;
            skos:prefLabel "<MAKE-VWORD name class flags>"@en .
 
@@ -11019,7 +11068,9 @@ zilf:VarClassified rdf:type owl:NamedIndividual ,
                     zilf:ParserTableConstruct ;
            skos:broader zilf:ParserTables ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:related zilf:FnGetClassification ;
+           skos:related zilf:FnGetClassification ,
+                        zilf:NewParserArchitecture ,
+                        zilf:NewParserPartsOfSpeech ;
            skos:altLabel "CLASSIFICATIONS"@en ;
            skos:definition "User-provided global LIST required by the Version 6 new parser mapping part-of-speech atoms (such as ADJ, BUZZ, DIR, NOUN, PREP, VERB) to their numeric classification values for GET-CLASSIFICATION."@en ;
            skos:prefLabel "CLASSIFIED"@en .
@@ -11197,5 +11248,377 @@ zilf:RuleNamingPrefixes rdf:type owl:NamedIndividual ,
 ,P?ACTION    ; Property number of ACTION
 ,ST?TAKE     ; Syntax table constant for TAKE"""@en ;
            skos:prefLabel "Compiler Identifier Prefixes (W?, P?, ST?)"@en .
+
+###  http://example.org/zilf/NewParserPartsOfSpeech
+zilf:NewParserPartsOfSpeech rdf:type owl:NamedIndividual ,
+                    skos:Concept ;
+           skos:broader zilf:ParserSystem ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ADD-WORD ,
+                        zilf:FnTERMINALS ,
+                        zilf:NewParserArchitecture ,
+                        zilf:VarClassified ;
+           skos:narrower zilf:NPPosADJ ,
+                   zilf:NPPosADV ,
+                   zilf:NPPosAPOSTR ,
+                   zilf:NPPosARTICLE ,
+                   zilf:NPPosASKWORD ,
+                   zilf:NPPosCANDO ,
+                   zilf:NPPosCOMMA ,
+                   zilf:NPPosENDOFINPUT ,
+                   zilf:NPPosMISCWORD ,
+                   zilf:NPPosNOUN ,
+                   zilf:NPPosOFWORD ,
+                   zilf:NPPosPARTICLE ,
+                   zilf:NPPosPREP ,
+                   zilf:NPPosQUANT ,
+                   zilf:NPPosQUOTE ,
+                   zilf:NPPosQWORD ,
+                   zilf:NPPosTOBE ,
+                   zilf:NPPosVERB ;
+           skos:definition "Part-of-speech classification atoms used with ADD-WORD, CLASSIFIED/CLASSIFICATIONS, and TERMINALS in the Version 6 new parser (NEW-PARSER? T)."@en ;
+           skos:prefLabel "Version 6 New Parser Parts of Speech"@en .
+
+
+###  http://example.org/zilf/NPPosADJ
+zilf:NPPosADJ rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for adjectives (classification ID 4 in Zork Zero, Shogun, Arthur, and Milliways)."@en ;
+           skos:prefLabel "ADJ"@en .
+
+
+###  http://example.org/zilf/NPPosADV
+zilf:NPPosADV rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for adverbs (classification ID 136 packed in Zork Zero, 8 in Arthur and Milliways)."@en ;
+           skos:prefLabel "ADV"@en .
+
+
+###  http://example.org/zilf/NPPosAPOSTR
+zilf:NPPosAPOSTR rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for apostrophe/possessive markers (classification ID 16384 in Shogun and Milliways)."@en ;
+           skos:prefLabel "APOSTR"@en .
+
+
+###  http://example.org/zilf/NPPosARTICLE
+zilf:NPPosARTICLE rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for articles (classification ID 32770 packed in Shogun and Milliways)."@en ;
+           skos:prefLabel "ARTICLE"@en .
+
+
+###  http://example.org/zilf/NPPosASKWORD
+zilf:NPPosASKWORD rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for question/ask words (classification ID 64 in Zork Zero, 4096 in Shogun, 8192 in Arthur and Milliways)."@en ;
+           skos:prefLabel "ASKWORD"@en .
+
+
+###  http://example.org/zilf/NPPosCANDO
+zilf:NPPosCANDO rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for auxiliary/modal verbs such as can/do (classification ID 256 in Shogun, 512 in Arthur and Milliways)."@en ;
+           skos:prefLabel "CANDO"@en .
+
+
+###  http://example.org/zilf/NPPosCOMMA
+zilf:NPPosCOMMA rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for comma separators (classification ID 132 packed in Zork Zero, 8192 in Shogun, 1024 in Arthur and Milliways)."@en ;
+           skos:prefLabel "COMMA"@en .
+
+
+###  http://example.org/zilf/NPPosENDOFINPUT
+zilf:NPPosENDOFINPUT rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom marking end-of-input tokens (classification ID 192 packed in Zork Zero, 32776 in Shogun and Milliways, 32769 in Arthur)."@en ;
+           skos:prefLabel "END-OF-INPUT"@en .
+
+
+###  http://example.org/zilf/NPPosMISCWORD
+zilf:NPPosMISCWORD rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for miscellaneous parser words (classification ID 160 packed in Zork Zero, 16 in Shogun, 32 in Arthur and Milliways)."@en ;
+           skos:prefLabel "MISCWORD"@en .
+
+
+###  http://example.org/zilf/NPPosNOUN
+zilf:NPPosNOUN rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for nouns (classification ID 2 in Zork Zero, Shogun, Arthur, and Milliways)."@en ;
+           skos:prefLabel "NOUN"@en .
+
+
+###  http://example.org/zilf/NPPosOFWORD
+zilf:NPPosOFWORD rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for the word 'of' (classification ID 129 packed in Zork Zero, 32769 packed in Shogun and Milliways)."@en ;
+           skos:prefLabel "OFWORD"@en .
+
+
+###  http://example.org/zilf/NPPosPARTICLE
+zilf:NPPosPARTICLE rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for verb particles (classification ID 16 in Zork Zero, 1024 in Shogun, 2048 in Arthur and Milliways)."@en ;
+           skos:prefLabel "PARTICLE"@en .
+
+
+###  http://example.org/zilf/NPPosPREP
+zilf:NPPosPREP rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for prepositions (classification ID 32 in Zork Zero, 2048 in Shogun, 4096 in Arthur and Milliways)."@en ;
+           skos:prefLabel "PREP"@en .
+
+
+###  http://example.org/zilf/NPPosQUANT
+zilf:NPPosQUANT rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for quantifiers (classification ID 144 packed in Zork Zero, 8 in Shogun, 16 in Arthur and Milliways)."@en ;
+           skos:prefLabel "QUANT"@en .
+
+
+###  http://example.org/zilf/NPPosQUOTE
+zilf:NPPosQUOTE rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for quotation delimiters (classification ID 130 packed in Zork Zero, 32772 in Shogun and Milliways, 16384 in Arthur)."@en ;
+           skos:prefLabel "QUOTE"@en .
+
+
+###  http://example.org/zilf/NPPosQWORD
+zilf:NPPosQWORD rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for interrogative/Q-words (classification ID 128 in Shogun, 256 in Arthur and Milliways)."@en ;
+           skos:prefLabel "QWORD"@en .
+
+
+###  http://example.org/zilf/NPPosTOBE
+zilf:NPPosTOBE rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for forms of the verb 'to be' (classification ID 64 in Shogun, 128 in Arthur and Milliways)."@en ;
+           skos:prefLabel "TOBE"@en .
+
+
+###  http://example.org/zilf/NPPosVERB
+zilf:NPPosVERB rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:PartOfSpeechConstant ;
+           skos:broader zilf:NewParserPartsOfSpeech ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser part-of-speech atom for verbs (classification ID 1 in Zork Zero, Shogun, Arthur, and Milliways)."@en ;
+           skos:prefLabel "VERB"@en .
+
+
+###  http://example.org/zilf/NewParserWordFlags
+zilf:NewParserWordFlags rdf:type owl:NamedIndividual ,
+                    skos:Concept ;
+           skos:broader zilf:ParserSystem ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:related zilf:ADD-WORD ,
+                        zilf:NewParserArchitecture ,
+                        zilf:TableWordFlagTable ;
+           skos:narrower zilf:WFlagDEFAULTOBJECT ,
+                   zilf:WFlagDONTORPHAN ,
+                   zilf:WFlagFIRSTPERSON ,
+                   zilf:WFlagFUTURETENSE ,
+                   zilf:WFlagPASTTENSE ,
+                   zilf:WFlagPLURALFLAG ,
+                   zilf:WFlagPOSSESSIVE ,
+                   zilf:WFlagPRESENTTENSE ,
+                   zilf:WFlagSECONDPERSON ,
+                   zilf:WFlagTHINGPNF ,
+                   zilf:WFlagTHIRDPERSON ;
+           skos:definition "Grammatical and parser behavior word flags passed to ADD-WORD and stored in WORD-FLAG-TABLE in the Version 6 new parser (NEW-PARSER? T)."@en ;
+           skos:prefLabel "Version 6 New Parser Word Flags"@en .
+
+
+###  http://example.org/zilf/WFlagFIRSTPERSON
+zilf:WFlagFIRSTPERSON rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:WordFlag ;
+           skos:broader zilf:NewParserWordFlags ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser word flag (value 8) marking a first-person grammatical word in ADD-WORD / WORD-FLAG-TABLE."@en ;
+           skos:prefLabel "FIRST-PERSON"@en .
+
+
+###  http://example.org/zilf/WFlagPLURALFLAG
+zilf:WFlagPLURALFLAG rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:WordFlag ;
+           skos:broader zilf:NewParserWordFlags ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser word flag (value 16) marking a plural vocabulary word in ADD-WORD / WORD-FLAG-TABLE."@en ;
+           skos:prefLabel "PLURAL-FLAG"@en .
+
+
+###  http://example.org/zilf/WFlagSECONDPERSON
+zilf:WFlagSECONDPERSON rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:WordFlag ;
+           skos:broader zilf:NewParserWordFlags ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser word flag (value 32) marking a second-person grammatical word in ADD-WORD / WORD-FLAG-TABLE."@en ;
+           skos:prefLabel "SECOND-PERSON"@en .
+
+
+###  http://example.org/zilf/WFlagTHIRDPERSON
+zilf:WFlagTHIRDPERSON rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:WordFlag ;
+           skos:broader zilf:NewParserWordFlags ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser word flag (value 64) marking a third-person grammatical word in ADD-WORD / WORD-FLAG-TABLE."@en ;
+           skos:prefLabel "THIRD-PERSON"@en .
+
+
+###  http://example.org/zilf/WFlagPRESENTTENSE
+zilf:WFlagPRESENTTENSE rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:WordFlag ;
+           skos:broader zilf:NewParserWordFlags ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser word flag (value 256) marking a present-tense verb form in ADD-WORD / WORD-FLAG-TABLE."@en ;
+           skos:prefLabel "PRESENT-TENSE"@en .
+
+
+###  http://example.org/zilf/WFlagPASTTENSE
+zilf:WFlagPASTTENSE rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:WordFlag ;
+           skos:broader zilf:NewParserWordFlags ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser word flag (value 512) marking a past-tense verb form in ADD-WORD / WORD-FLAG-TABLE."@en ;
+           skos:prefLabel "PAST-TENSE"@en .
+
+
+###  http://example.org/zilf/WFlagFUTURETENSE
+zilf:WFlagFUTURETENSE rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:WordFlag ;
+           skos:broader zilf:NewParserWordFlags ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser word flag (value 1024) marking a future-tense verb form in ADD-WORD / WORD-FLAG-TABLE."@en ;
+           skos:prefLabel "FUTURE-TENSE"@en .
+
+
+###  http://example.org/zilf/WFlagTHINGPNF
+zilf:WFlagTHINGPNF rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:WordFlag ;
+           skos:broader zilf:NewParserWordFlags ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser word flag (value 8192) used in Infocom Version 6 WORD-FLAG-TABLE entries."@en ;
+           skos:prefLabel "THING-PNF"@en .
+
+
+###  http://example.org/zilf/WFlagPOSSESSIVE
+zilf:WFlagPOSSESSIVE rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:WordFlag ;
+           skos:broader zilf:NewParserWordFlags ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser word flag (value 16384) marking a possessive word form in ADD-WORD / WORD-FLAG-TABLE."@en ;
+           skos:prefLabel "POSSESSIVE"@en .
+
+
+###  http://example.org/zilf/WFlagDONTORPHAN
+zilf:WFlagDONTORPHAN rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:WordFlag ;
+           skos:broader zilf:NewParserWordFlags ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser word flag (value 32768) preventing parser orphaning for a word in WORD-FLAG-TABLE."@en ;
+           skos:prefLabel "DONT-ORPHAN"@en .
+
+
+###  http://example.org/zilf/WFlagDEFAULTOBJECT
+zilf:WFlagDEFAULTOBJECT rdf:type owl:NamedIndividual ,
+                    skos:Concept ,
+                    zilf:LanguageConstruct ,
+                    zilf:WordFlag ;
+           skos:broader zilf:NewParserWordFlags ;
+           skos:inScheme zilf:ZILF_Scheme ;
+           skos:definition "Version 6 new-parser word flag (value 65536) marking a default-object word flag in WORD-FLAG-TABLE."@en ;
+           skos:prefLabel "DEFAULT-OBJECT"@en .
 
 ###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
