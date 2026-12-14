@@ -21,6 +21,8 @@ MDL and Z-code built-in function that multiplies numbers.
 
 MDL and Z-code built-in function that adds numbers.
 
+> **Note:** Note: The ZILF Reference Guide example erroneously prints 7 for <+ 2 3 4> instead of 9 (corrected in this ontology's example).
+
 **History:** Zapf syntax: ADD, Inform syntax: add
 
 ---
@@ -271,6 +273,8 @@ MDL built-in function that  pushes current binding of the local ATOM OBLIST and 
 MDL built-in predicate that returns true if the atom ever had a local value in the environment.
 
 If no environment is supplied, the environment defaults to current scope. See EVAL for more about the environment.
+
+> **Note:** Note: The ZILF Reference Guide example erroneously calls GBOUND?, GUNASSIGN, and GASSIGNED? instead of BOUND?, UNASSIGN, and ASSIGNED? (corrected in this ontology's example).
 
 ---
 
@@ -585,6 +589,8 @@ See DEFAULT-DEFINITION and REPLACE-DEFINITION.
 **Alternative Usage:** `<DIV numbers ...>`
 
 MDL and Z-code built-in function that divides the first number by subsequent numbers.
+
+> **Note:** Note: The ZILF Reference Guide Z-code example erroneously writes <* 20 5 2> instead of </ 20 5 2> (corrected in this ontology's example).
 
 **History:** Zapf syntax: DIV, Inform syntax: div
 
@@ -1145,7 +1151,7 @@ MDL built-in function that returns a list of containing values.
 
 ZIL library predicate that  tells the compiler whether to generate the CONSTANT LONG-WORDS-TABLE. The boolean defaults to true if omitted.
 
-> **Note:** LONG-WORDS-TABLE contains an entry for each vocab word whose length exceeds the maximum word length for the selected Z-machine version (6 Z-characters for V3, or 9 Z-characters for V4+). The table is prefixed by the number of entries, and each entry consists of a word pointer followed by a string giving the printed form of the word.
+> **Note:** LONG-WORDS-TABLE contains an entry for each vocab word whose length exceeds the maximum word length for the selected Z-machine version (6 Z-characters for V3, or 9 Z-characters for V4+). The table is prefixed by the number of entries, and each entry consists of a word pointer followed by a string giving the printed form of the word. Note: The ZILF Reference Guide code example has a typo referencing ,LONG-WORD-TABLE instead of ,LONG-WORDS-TABLE (corrected in this ontology's example).
 
 ---
 
@@ -1342,6 +1348,8 @@ MDL and Z-code predicate that returns FALSE if value1 and value2 are the same ob
 **Usage:** `<N=? value1 value2>`
 
 MDL and Z-code predicate that returns false if value1 and value2 are structurally equal (or equal to any subsequent argument in Z-code), otherwise true. Opposite of =?.
+
+> **Note:** Note: The ZILF Reference Guide MDL example erroneously states <N=? .X 1> returns True when X is 1; N=? returns FALSE for equal values.
 
 ---
 
@@ -1629,6 +1637,8 @@ Z-code built-in function (print_paddr) that prints a packed string from high mem
 
 > **Note:** PRINT is just like PRIN1, except that it first prints a CRLF, then the evaluated representation of value and lastly a space.
 
+**History:** Zapf syntax: PRINT, Inform syntax: print_paddr
+
 ---
 
 ### PRINT-MANY
@@ -1869,6 +1879,8 @@ In practice RETURN exits the current program-block and returns value  to the out
 
 > **Note:** In Z-code (inside a ROUTINE, Zapf: RETURN, Inform: ret), <RETURN [value] [activation]> returns 1 (true) if no value is given, or exits the specified/enclosing block; when DO-FUNNY-RETURN? is true (default V5+), <RETURN value> without an activation exits the ROUTINE. See AGAIN, BIND, DO, PROG and REPEAT.
 
+**History:** Zapf syntax: RETURN, Inform syntax: ret
+
 ---
 
 ### ROOM
@@ -1952,11 +1964,13 @@ ZIL library function that is the central building block of a ZIL-program. Inside
 ### ROUTINE-FLAGS
 **Usage:** `<ROUTINE-FLAGS CLEAN-STACK?>`
 
-ZIL library function that sets flags to control how ZILF should compile. Applies to the next ROUTINE definition. (Note: the ZILF Reference Guide example erroneously shows FILE-FLAGS.)
+ZIL library function that sets flags to control how ZILF should compile. Applies to the next ROUTINE definition.
 
 The flags are:
 
 *  CLEAN-STACK?  which tells the compiler to generate extra code to remove unneeded values from the stack. Without it, the compiler will generate smaller code in some cases, at the risk of potentially causing stack overflow at runtime.
+
+> **Note:** Note: The ZILF Reference Guide example erroneously writes <FILE-FLAGS CLEAN-STACK?> instead of <ROUTINE-FLAGS CLEAN-STACK?> (corrected in this ontology's example).
 
 ---
 

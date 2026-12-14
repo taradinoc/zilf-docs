@@ -21,6 +21,8 @@ MDL and Z-code built-in function that multiplies numbers.
 
 MDL and Z-code built-in function that adds numbers.
 
+> **Note:** Note: The ZILF Reference Guide example erroneously prints 7 for <+ 2 3 4> instead of 9 (corrected in this ontology's example).
+
 **History:** Zapf syntax: ADD, Inform syntax: add
 
 ---
@@ -163,6 +165,8 @@ Note that this is not a copy of the table, it is pointing to the same table with
 Bitwise AND function.
 
 > **Note:** ZILF supports BAND in all versions.
+
+**History:** Zapf syntax: BAND, Inform syntax: and
 
 ---
 
@@ -400,6 +404,8 @@ Later versions can format output text to width (number of characters if width is
 * 3 = Table
 * 4 = File of commands on host
 
+> **Note:** ZILF supports DIROUT in all versions (2 args in V1-5, optional width arg in V6+). Note: The ZILF Reference Guide example calls <DIROUT 3> for file output without a table, whereas stream 2 is host transcript file and stream 3 requires a table (corrected in this ontology's example).
+
 **History:** Zapf syntax: DIROUT, Inform syntax: output_stream
 
 ---
@@ -421,6 +427,8 @@ Draw picture-number at coordinates row and column. If row and column are omitted
 **Alternative Usage:** `<DIV numbers ...>`
 
 MDL and Z-code built-in function that divides the first number by subsequent numbers.
+
+> **Note:** Note: The ZILF Reference Guide Z-code example erroneously writes <* 20 5 2> instead of </ 20 5 2> (corrected in this ontology's example).
 
 **History:** Zapf syntax: DIV, Inform syntax: div
 
@@ -718,7 +726,7 @@ Z-code built-in predicate that returns the address of value if value is in the t
 
 In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for words and clear for bytes, rest defines the length of the field.
 
-> **Note:** ZILF supports INTBL? in versions 4-.
+> **Note:** ZILF supports INTBL? in versions 4-. Note: The ZILF Reference Guide example writes <T <INTBL? ...>> instead of <T? <INTBL? ...>> (corrected in this ontology's example).
 
 **History:** Zapf syntax: INTBL?, Inform syntax: scan_table
 
@@ -962,6 +970,8 @@ MDL and Z-code predicate that returns FALSE if value1 and value2 are the same ob
 
 MDL and Z-code predicate that returns false if value1 and value2 are structurally equal (or equal to any subsequent argument in Z-code), otherwise true. Opposite of =?.
 
+> **Note:** Note: The ZILF Reference Guide MDL example erroneously states <N=? .X 1> returns True when X is 1; N=? returns FALSE for equal values.
+
 ---
 
 ### NEXT?
@@ -1074,6 +1084,8 @@ MDL built-in function that prints a CRLF, the evaluated representation of value,
 Z-code built-in function (print_paddr) that prints a packed string from high memory pointed to by string.
 
 > **Note:** PRINT is just like PRIN1, except that it first prints a CRLF, then the evaluated representation of value and lastly a space.
+
+**History:** Zapf syntax: PRINT, Inform syntax: print_paddr
 
 ---
 
@@ -1396,6 +1408,8 @@ MDL built-in function that  returns value from program-block defined by activati
 In practice RETURN exits the current program-block and returns value  to the outer program-block defined by BIND (needs activation), PROG or REPEAT.
 
 > **Note:** In Z-code (inside a ROUTINE, Zapf: RETURN, Inform: ret), <RETURN [value] [activation]> returns 1 (true) if no value is given, or exits the specified/enclosing block; when DO-FUNNY-RETURN? is true (default V5+), <RETURN value> without an activation exits the ROUTINE. See AGAIN, BIND, DO, PROG and REPEAT.
+
+**History:** Zapf syntax: RETURN, Inform syntax: ret
 
 ---
 

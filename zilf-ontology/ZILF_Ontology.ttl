@@ -286,6 +286,7 @@ To use ADD-WORD, the game must define bootstrap structures and functions: CLASSI
 <ADD-WORD FOO NOUN <> 12345>
 <ADD-WORD BAR PREP>
 <SYNONYM BAR BAZ>"""@en ;
+           zilf:zMachineVersionRange "6 (primarily V6 YZIP; also usable in V3 with 4-byte lexical words)"^^xsd:string ;
            skos:prefLabel "<ADD-WORD atom-or-string [part-of-speech] [value] [flags]>"@en .
 
 
@@ -304,6 +305,9 @@ zilf:ADJ-SYNONYM rdf:type owl:NamedIndividual ,
 <ADJ-SYNONYM BAD AWFUL>
 <ADJ-SYNONYM STRONG SOLID>"""@en ;
            zilf:aliasOf zilf:SYNONYM ;
+           zilf:minZMachineVersion "3"^^xsd:integer ;
+           zilf:maxZMachineVersion "3"^^xsd:integer ;
+           zilf:zMachineVersionRange "3 (ZIP only)"^^xsd:string ;
                  skos:prefLabel "<ADJ-SYNONYM original synonyms ...>"@en .
 
 
@@ -473,6 +477,7 @@ Also see LSH."""@en ;
            zilf:zapfSyntax "ASHIFT"^^xsd:string ;
            zilf:informSyntax "art_shift"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
          skos:prefLabel "<ASH number places>"@en .
 
 
@@ -567,6 +572,9 @@ zilf:BAND rdf:type owl:NamedIndividual ,
           skos:example """<BAND 33 96>  ;  32
 <BAND 33 96 64>  ;  0"""@en ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
+           skos:historyNote "Zapf syntax: BAND, Inform syntax: and"@en ;
+           zilf:zapfSyntax "BAND"^^xsd:string ;
+           zilf:informSyntax "and"^^xsd:string ;
           skos:prefLabel "<BAND numbers ...>"@en .
 
 
@@ -758,6 +766,7 @@ zilf:BUFOUT rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "BUFOUT"^^xsd:string ;
            zilf:informSyntax "buffer_mode"^^xsd:string ;
            zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4+"^^xsd:string ;
             skos:prefLabel "<BUFOUT value>"@en .
 
 
@@ -830,6 +839,7 @@ zilf:CATCH rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "CATCH"^^xsd:string ;
            zilf:informSyntax "catch"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
            skos:prefLabel "<CATCH>"@en .
 
 
@@ -865,6 +875,7 @@ zilf:CHECKU rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "CHECKU"^^xsd:string ;
            zilf:informSyntax "check_unicode"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
             skos:prefLabel "<CHECKU character>"@en .
 
 
@@ -939,6 +950,8 @@ zyxwvutsrqponmlkjihgfedcba
 ;  -25868
 ;  -25868
 ;  0"""@en ;
+           zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
             skos:prefLabel "<CHRSET alphabet-number {string | character | number | byte} ...>"@en .
 
 
@@ -972,6 +985,7 @@ zilf:CLEAR rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "CLEAR"^^xsd:string ;
            zilf:informSyntax "erase_window"^^xsd:string ;
            zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4+"^^xsd:string ;
            skos:prefLabel "<CLEAR window-number>"@en .
 
 
@@ -1014,6 +1028,7 @@ zilf:COLOR rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "COLOR"^^xsd:string ;
            zilf:informSyntax "set_colour"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5 (fg/bg), 6- (fg/bg [window-number])"^^xsd:string ;
            skos:prefLabel "<COLOR fg-color bg-color>  ;  \"Version 5\""@en .
 
 
@@ -1194,6 +1209,7 @@ zilf:COPYT rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "COPYT"^^xsd:string ;
            zilf:informSyntax "copy_table"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
            skos:prefLabel "<COPYT src-table dest-table length>"@en .
 
 
@@ -1239,6 +1255,7 @@ zilf:CURGET rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "CURGET"^^xsd:string ;
            zilf:informSyntax "get_cursor"^^xsd:string ;
            zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4+"^^xsd:string ;
             skos:prefLabel "<CURGET table>"@en .
 
 
@@ -1257,6 +1274,8 @@ zilf:CURSET rdf:type owl:NamedIndividual ,
             skos:historyNote "In versions 4-5 it is only possible to move the cursor in the upper window (window-number = 1). In versions 6-, if row is -1 then the cursor is turned off (-2 turns it back on)."@en ;
            zilf:minZMachineVersion "4"^^xsd:integer ;
            zilf:zMachineVersionRange "4-5 (upper window only), 6- (window arg & cursor -1/-2)"^^xsd:string ;
+           zilf:zapfSyntax "CURSET"^^xsd:string ;
+           zilf:informSyntax "set_cursor"^^xsd:string ;
             skos:prefLabel "<CURSET row column>  ;  \"Versions: 4-5\""@en .
 
 
@@ -1505,6 +1524,7 @@ zilf:DCLEAR rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "DCLEAR"^^xsd:string ;
            zilf:informSyntax "erase_picture"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
             skos:prefLabel "<DCLEAR picture-number [row] [column]>"@en .
 
 
@@ -1953,6 +1973,7 @@ Later versions can format output text to width (number of characters if width is
            zilf:informSyntax "output_stream"^^xsd:string ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
            zilf:zMachineVersionRange "1-5 (2 args), 6- (3 args with width)"^^xsd:string ;
+           skos:editorialNote "ZILF supports DIROUT in all versions (2 args in V1-5, optional width arg in V6+). Note: The ZILF Reference Guide example calls <DIROUT 3> for file output without a table, whereas stream 2 is host transcript file and stream 3 requires a table (corrected in this ontology's example)."@en ;
             skos:prefLabel "<DIROUT stream-number [table]>  ;  Versions -5"@en .
 
 
@@ -1970,6 +1991,7 @@ zilf:DISPLAY rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "DISPLAY"^^xsd:string ;
            zilf:informSyntax "draw_picture"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
              skos:prefLabel "<DISPLAY picture-number [row] [column]>"@en .
 
 
@@ -1989,6 +2011,7 @@ zilf:DIV rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "DIV"^^xsd:string ;
            zilf:informSyntax "div"^^xsd:string ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
+           skos:editorialNote "Note: The ZILF Reference Guide Z-code example erroneously writes <* 20 5 2> instead of </ 20 5 2> (corrected in this ontology's example)."@en ;
            skos:prefLabel "</ numbers ...>"@en .
 
 
@@ -2315,6 +2338,7 @@ Version 6: if the value is 1, erase from the current cursor position to the end 
            zilf:zapfSyntax "ERASE"^^xsd:string ;
            zilf:informSyntax "erase_line"^^xsd:string ;
            zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4-5 (value=1 erases to EOL), 6- (value=1 or pixel count)"^^xsd:string ;
            skos:prefLabel "<ERASE value>"@en .
 
 
@@ -2554,6 +2578,7 @@ zilf:FSTACK rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "FSTACK"^^xsd:string ;
            zilf:informSyntax "pop / pop_stack"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
             skos:prefLabel "<FSTACK number [stack]>"@en .
 
 
@@ -2976,6 +3001,7 @@ zilf:HLIGHT rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "HLIGHT"^^xsd:string ;
            zilf:informSyntax "set_text_style"^^xsd:string ;
            zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4+"^^xsd:string ;
             skos:prefLabel "<HLIGHT style>"@en .
 
 
@@ -3185,6 +3211,7 @@ zilf:INPUT rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "INPUT"^^xsd:string ;
            zilf:informSyntax "read_char"^^xsd:string ;
            zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4+"^^xsd:string ;
            skos:prefLabel "<INPUT 1 [time] [routine]>"@en .
 
 
@@ -3248,6 +3275,7 @@ zilf:IRESTORE rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "IRESTORE"^^xsd:string ;
            zilf:informSyntax "restore_undo"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
               skos:prefLabel "<IRESTORE>"@en .
 
 
@@ -3266,6 +3294,7 @@ zilf:ISAVE rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "ISAVE"^^xsd:string ;
            zilf:informSyntax "save_undo"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
            skos:prefLabel "<ISAVE>"@en .
 
 
@@ -3404,6 +3433,7 @@ zilf:LEX rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "LEX"^^xsd:string ;
            zilf:informSyntax "tokenise"^^xsd:string ;
            zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4+"^^xsd:string ;
          skos:prefLabel "<LEX text parse [dictionary] [flag]>"@en .
 
 
@@ -3861,6 +3891,7 @@ zilf:MARGIN rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "MARGIN"^^xsd:string ;
            zilf:informSyntax "set_margins"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
             skos:prefLabel "<MARGIN left right [window-number]>"@en .
 
 
@@ -3932,6 +3963,7 @@ zilf:MENU rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "MENU"^^xsd:string ;
            zilf:informSyntax "make_menu"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
           skos:prefLabel "<MENU number table>"@en .
 
 
@@ -4011,6 +4043,7 @@ zilf:MOUSE-INFO rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "MOUSE-INFO"^^xsd:string ;
            zilf:informSyntax "read_mouse"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
                 skos:prefLabel "<MOUSE-INFO table>"@en .
 
 
@@ -4029,6 +4062,7 @@ zilf:MOUSE-LIMIT rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "MOUSE-LIMIT"^^xsd:string ;
            zilf:informSyntax "mouse_window"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
                  skos:prefLabel "<MOUSE-LIMIT window-number>"@en .
 
 
@@ -4081,6 +4115,7 @@ zilf:NEW-ADD-WORD rdf:type owl:NamedIndividual ,
            skos:related zilf:ADD-WORD ;
                   skos:definition "ZIL parser library function that is an alias to ADD-WORD."@en ;
            zilf:aliasOf zilf:ADD-WORD ;
+           zilf:zMachineVersionRange "6 (primarily V6 YZIP; also usable in V3 with 4-byte lexical words)"^^xsd:string ;
                   skos:prefLabel "<NEW-ADD-WORD atom-or-string [type] [value] [flags]>"@en .
 
 
@@ -4514,6 +4549,7 @@ zilf:PICINF rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "PICINF"^^xsd:string ;
            zilf:informSyntax "picture_data"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
             skos:prefLabel "<PICINF picture-number table>"@en .
 
 
@@ -4532,6 +4568,7 @@ zilf:PICSET rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "PICSET"^^xsd:string ;
            zilf:informSyntax "picture_table"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
             skos:prefLabel "<PICSET table>"@en .
 
 
@@ -4589,6 +4626,7 @@ zilf:POP rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "POP"^^xsd:string ;
            zilf:informSyntax "pull"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
          skos:prefLabel "<POP [stack]>"@en .
 
 
@@ -4683,6 +4721,9 @@ Z-code built-in function (print_paddr) that prints a packed string from high mem
 <PRINT (1 2 3)>  ;  (1 2 3)<space>
 <PRINT <+ 1 2>>  ;  3<space>"""@en ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
+           skos:historyNote "Zapf syntax: PRINT, Inform syntax: print_paddr"@en ;
+           zilf:zapfSyntax "PRINT"^^xsd:string ;
+           zilf:informSyntax "print_paddr"^^xsd:string ;
            skos:prefLabel "<PRINT value [channel]>"@en .
 
 
@@ -4773,6 +4814,7 @@ zilf:PRINTF rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "PRINTF"^^xsd:string ;
            zilf:informSyntax "print_form"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
             skos:prefLabel "<PRINTF table>"@en .
 
 
@@ -4846,6 +4888,7 @@ zilf:PRINTT rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "PRINTT"^^xsd:string ;
            zilf:informSyntax "print_table"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
             skos:prefLabel "<PRINTT table width [height] [skip]>"@en .
 
 
@@ -4922,6 +4965,7 @@ zilf:PRINTU rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "PRINTU"^^xsd:string ;
            zilf:informSyntax "print_unicode"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
             skos:prefLabel "<PRINTU number>"@en .
 
 
@@ -5924,6 +5968,9 @@ In practice RETURN exits the current program-block and returns value  to the out
     <PROG () <RETURN 42 .ACT>>
 <RETURN 43>> ;\"Never reached\"  -->  42"""@en ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
+           skos:historyNote "Zapf syntax: RETURN, Inform syntax: ret"@en ;
+           zilf:zapfSyntax "RETURN"^^xsd:string ;
+           zilf:informSyntax "ret"^^xsd:string ;
             skos:prefLabel "<RETURN [value] [activation]>"@en .
 
 
@@ -6091,12 +6138,13 @@ zilf:ROUTINE-FLAGS rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
                    skos:broader zilf:CoreFunctions ;
                    skos:inScheme zilf:ZILF_Scheme ;
-                   skos:definition """ZIL library function that sets flags to control how ZILF should compile. Applies to the next ROUTINE definition. (Note: the ZILF Reference Guide example erroneously shows FILE-FLAGS.)
+                   skos:definition """ZIL library function that sets flags to control how ZILF should compile. Applies to the next ROUTINE definition.
 
 The flags are:
 
 *  CLEAN-STACK?  which tells the compiler to generate extra code to remove unneeded values from the stack. Without it, the compiler will generate smaller code in some cases, at the risk of potentially causing stack overflow at runtime."""@en ;
                    skos:example "<ROUTINE-FLAGS CLEAN-STACK?>"@en ;
+           skos:editorialNote "Note: The ZILF Reference Guide example erroneously writes <FILE-FLAGS CLEAN-STACK?> instead of <ROUTINE-FLAGS CLEAN-STACK?> (corrected in this ontology's example)."@en ;
                    skos:prefLabel "<ROUTINE-FLAGS CLEAN-STACK?>"@en .
 
 
@@ -6204,6 +6252,7 @@ zilf:SCREEN rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "SCREEN"^^xsd:string ;
            zilf:informSyntax "set_window"^^xsd:string ;
            zilf:minZMachineVersion "3"^^xsd:integer ;
+           zilf:zMachineVersionRange "3+"^^xsd:string ;
             skos:prefLabel "<SCREEN window-number>"@en .
 
 
@@ -6224,6 +6273,7 @@ zilf:SCROLL rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "SCROLL"^^xsd:string ;
            zilf:informSyntax "scroll_window"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
             skos:prefLabel "<SCROLL window-number pixels>"@en .
 
 
@@ -6350,6 +6400,7 @@ Also see ASH."""@en ;
            zilf:zapfSyntax "SHIFT"^^xsd:string ;
            zilf:informSyntax "log_shift"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
            skos:prefLabel "<SHIFT number places>"@en .
 
 
@@ -6433,6 +6484,7 @@ See SCREEN for example on how to use SPLIT."""@en ;
            zilf:zapfSyntax "SPLIT"^^xsd:string ;
            zilf:informSyntax "split_window"^^xsd:string ;
            zilf:minZMachineVersion "3"^^xsd:integer ;
+           zilf:zMachineVersionRange "3+"^^xsd:string ;
            skos:prefLabel "<SPLIT number>"@en .
 
 
@@ -6723,6 +6775,7 @@ zilf:THROW rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "THROW"^^xsd:string ;
            zilf:informSyntax "throw"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
            skos:prefLabel "<THROW value stack-frame>"@en .
 
 
@@ -6903,6 +6956,7 @@ zilf:USL rdf:type owl:NamedIndividual ,
            zilf:informSyntax "show_status"^^xsd:string ;
            zilf:minZMachineVersion "3"^^xsd:integer ;
            zilf:maxZMachineVersion "3"^^xsd:integer ;
+           zilf:zMachineVersionRange "3 only"^^xsd:string ;
          skos:prefLabel "<USL>"@en .
 
 
@@ -7174,6 +7228,7 @@ The `operations` are:
            zilf:zapfSyntax "WINATTR"^^xsd:string ;
            zilf:informSyntax "window_style"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
              skos:prefLabel "<WINATTR window-number flags operation>"@en .
 
 
@@ -7197,6 +7252,7 @@ zilf:WINGET rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "WINGET"^^xsd:string ;
            zilf:informSyntax "get_wind_prop"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
             skos:prefLabel "<WINGET window-number property>"@en .
 
 
@@ -7219,6 +7275,7 @@ zilf:WINPOS rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "WINPOS"^^xsd:string ;
            zilf:informSyntax "move_window"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
             skos:prefLabel "<WINPOS window-number row column>"@en .
 
 
@@ -7243,6 +7300,7 @@ zilf:WINPUT rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "WINPUT"^^xsd:string ;
            zilf:informSyntax "put_wind_prop"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
             skos:prefLabel "<WINPUT window-number property value>"@en .
 
 
@@ -7263,6 +7321,7 @@ zilf:WINSIZE rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "WINSIZE"^^xsd:string ;
            zilf:informSyntax "window_size"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
              skos:prefLabel "<WINSIZE window-number height width>"@en .
 
 
@@ -7308,6 +7367,7 @@ zilf:XPUSH rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "XPUSH"^^xsd:string ;
            zilf:informSyntax "push_stack"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
            skos:prefLabel "<XPUSH value stack>"@en .
 
 
@@ -7522,6 +7582,8 @@ zilf:ZIP-OPTIONS rdf:type owl:NamedIndividual ,
   (ZIP)
   (EZIP)
   (ELSE <ZIP-OPTIONS UNDO COLOR>)>"""@en ;
+           zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5- (COLOR, DISPLAY, MOUSE, SOUND, UNDO), 6- (MENU)"^^xsd:string ;
                  skos:prefLabel "<ZIP-OPTIONS {BIG | COLOR | DISPLAY | MENU | MOUSE | SOUND | UNDO} ...>"@en .
 
 
@@ -7649,6 +7711,7 @@ zilf:ZWSTR rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "ZWSTR"^^xsd:string ;
            zilf:informSyntax "encode_text"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
            skos:prefLabel "<ZWSTR src-table length offset dest-table>"@en .
 
 
@@ -7713,6 +7776,7 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "ADD"^^xsd:string ;
            zilf:informSyntax "add"^^xsd:string ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
+           skos:editorialNote "Note: The ZILF Reference Guide example erroneously prints 7 for <+ 2 3 4> instead of 9 (corrected in this ontology's example)."@en ;
            skos:prefLabel "<+ numbers ...>"@en .
 
 
@@ -7894,6 +7958,7 @@ Z-code built-in predicate (<ASSIGNED? name>) that tests if an optional argument 
            zilf:zapfSyntax "ASSIGNED?"^^xsd:string ;
            zilf:informSyntax "check_arg_count"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+ (Z-code); all versions (MDL)"^^xsd:string ;
                                     skos:prefLabel "<ASSIGNED? Name>"@en .
 
 
@@ -7914,6 +7979,7 @@ If no environment is supplied, the environment defaults to current scope. See EV
 <UNASSIGN X>
 <ASSIGNED? X>  ;  False
 <BOUND? X>  ;  True"""@en ;
+           skos:editorialNote "Note: The ZILF Reference Guide example erroneously calls GBOUND?, GUNASSIGN, and GASSIGNED? instead of BOUND?, UNASSIGN, and ASSIGNED? (corrected in this ontology's example)."@en ;
                                  skos:prefLabel "<BOUND? atom [environment]>"@en .
 
 
@@ -8290,7 +8356,7 @@ If needed, ZILF will move the extra variables into a table (GLOBAL-VARS-TABLE) a
                                  skos:definition """Z-code built-in predicate that returns the address of value if value is in the table table of the length length, otherwise 0.
 
 In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for words and clear for bytes, rest defines the length of the field."""@en ;
-                                 skos:editorialNote "ZILF supports INTBL? in versions 4-."@en ;
+                                 skos:editorialNote "ZILF supports INTBL? in versions 4-. Note: The ZILF Reference Guide example writes <T <INTBL? ...>> instead of <T? <INTBL? ...>> (corrected in this ontology's example)."@en ;
                                  skos:example """<T? <INTBL? 3 <TABLE 1 2 3 4> 4>>  ;  T
 <T? <INTBL? 6 <TABLE 1 2 3 4> 4>>  ;  #FALSE
 
@@ -8305,6 +8371,7 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
            zilf:zapfSyntax "INTBL?"^^xsd:string ;
            zilf:informSyntax "scan_table"^^xsd:string ;
            zilf:minZMachineVersion "4"^^xsd:integer ;
+           zilf:zMachineVersionRange "4, 6 (3 args), 5, 7- (4 args with rec-spec)"^^xsd:string ;
                                  skos:prefLabel """<INTBL? value table length [rec-spec]>  ;  \"Version 5, 7-\"
 <INTBL? value table length>   ;  \"Version 4, 6\""""@en .
 
@@ -8416,7 +8483,7 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
                                       skos:inScheme zilf:ZILF_Scheme ;
            skos:related zilf:ResLongWordsTable ;
                                       skos:definition "ZIL library predicate that  tells the compiler whether to generate the CONSTANT LONG-WORDS-TABLE. The boolean defaults to true if omitted."@en ;
-                                      skos:editorialNote "LONG-WORDS-TABLE contains an entry for each vocab word whose length exceeds the maximum word length for the selected Z-machine version (6 Z-characters for V3, or 9 Z-characters for V4+). The table is prefixed by the number of entries, and each entry consists of a word pointer followed by a string giving the printed form of the word."@en ;
+                                      skos:editorialNote "LONG-WORDS-TABLE contains an entry for each vocab word whose length exceeds the maximum word length for the selected Z-machine version (6 Z-characters for V3, or 9 Z-characters for V4+). The table is prefixed by the number of entries, and each entry consists of a word pointer followed by a string giving the printed form of the word. Note: The ZILF Reference Guide code example has a typo referencing ,LONG-WORD-TABLE instead of ,LONG-WORDS-TABLE (corrected in this ontology's example)."@en ;
                                       skos:example """;  For example, the table might be defined as equivalent to the following.
 
 <CONSTANT LONG-WORDS-TABLE
@@ -8475,6 +8542,7 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
            skos:example """<N=? 1 1>  ;  FALSE
 <N=? 1 2>  ;  TRUE"""@en ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
+           skos:editorialNote "Note: The ZILF Reference Guide MDL example erroneously states <N=? .X 1> returns True when X is 1; N=? returns FALSE for equal values."@en ;
            skos:prefLabel "<N=? value1 value2>"@en .
 
 
@@ -8619,6 +8687,7 @@ By default, if ORDER-TREE? is not used, the order is the same as REVERSE-DEFINED
            zilf:zapfSyntax "ORIGINAL?"^^xsd:string ;
            zilf:informSyntax "piracy"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
                                     skos:prefLabel "<ORIGINAL?>"@en .
 
 
@@ -9632,6 +9701,7 @@ zilf:HdrZVERSION rdf:type owl:NamedIndividual,
            zilf:headerOffset "0-1"^^xsd:string ;
            zilf:accessMode "R"^^xsd:string ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:zMachineVersionRange "1-3 (V1-3 Flags 1), 4- (V4+ Flags 1)"^^xsd:string ;
            skos:prefLabel "ZVERSION"@en .
 
 
@@ -9748,6 +9818,7 @@ zilf:HdrFLAGS rdf:type owl:NamedIndividual,
            zilf:headerOffset "16-17"^^xsd:string ;
            zilf:accessMode "R/W"^^xsd:string ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:zMachineVersionRange "1- (bit 0), 3- (bit 1), 5- (bits 3-7), 6- (bits 2, 8)"^^xsd:string ;
            skos:prefLabel "FLAGS"@en .
 
 
@@ -9959,6 +10030,7 @@ zilf:HdrFWRD rdf:type owl:NamedIndividual,
            zilf:headerOffset "38-39"^^xsd:string ;
            zilf:accessMode "R"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5 (byte 38 width, byte 39 height), 6- (byte 38 height, byte 39 width)"^^xsd:string ;
            skos:prefLabel "FWRD"@en .
 
 
@@ -9974,6 +10046,7 @@ zilf:HdrLMRG rdf:type owl:NamedIndividual,
            zilf:headerOffset "40-41"^^xsd:string ;
            zilf:accessMode "R"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
            skos:prefLabel "LMRG"@en .
 
 
@@ -9989,6 +10062,7 @@ zilf:HdrRMRG rdf:type owl:NamedIndividual,
            zilf:headerOffset "42-43"^^xsd:string ;
            zilf:accessMode "R"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5+"^^xsd:string ;
            skos:prefLabel "RMRG"@en .
 
 
@@ -10031,6 +10105,8 @@ zilf:HdrCRCNT rdf:type owl:NamedIndividual,
            zilf:headerOffset "48-49"^^xsd:string ;
            zilf:accessMode "R/W"^^xsd:string ;
            zilf:minZMachineVersion "5"^^xsd:integer ;
+           zilf:maxZMachineVersion "5"^^xsd:integer ;
+           zilf:zMachineVersionRange "5 only"^^xsd:string ;
            skos:prefLabel "CRCNT"@en .
 
 
@@ -10045,6 +10121,7 @@ zilf:HdrTWID rdf:type owl:NamedIndividual,
            zilf:headerOffset "48-49"^^xsd:string ;
            zilf:accessMode "R"^^xsd:string ;
            zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
            skos:prefLabel "TWID"@en .
 
 
@@ -10357,6 +10434,7 @@ zilf:ResNewParser rdf:type owl:NamedIndividual,
            skos:inScheme zilf:ZILF_Scheme ;
            skos:related zilf:NewParserArchitecture ;
            skos:definition "Reserved GVAL (undefined by default); set via <SETG NEW-PARSER? T> to enable the Version 6 new parser vocabulary/syntax format."@en ;
+           zilf:zMachineVersionRange "6 (primarily V6 YZIP; also usable in V3 with 4-byte lexical words)"^^xsd:string ;
            skos:prefLabel "NEW-PARSER?"@en .
 
 
@@ -10390,6 +10468,8 @@ zilf:ResSentenceEnds rdf:type owl:NamedIndividual,
            skos:broader zilf:ReservedSymbols ;
            skos:inScheme zilf:ZILF_Scheme ;
            skos:definition "Reserved FILE-FLAG (Version 6) instructing the compiler to treat two spaces after a period or question mark as a sentence end in TELL."@en ;
+           zilf:minZMachineVersion "6"^^xsd:integer ;
+           zilf:zMachineVersionRange "6+"^^xsd:string ;
            skos:prefLabel "SENTENCE-ENDS?"@en .
 
 
@@ -10563,6 +10643,7 @@ zilf:NewParserArchitecture rdf:type owl:NamedIndividual,
                         zilf:TableWordFlagTable ,
                         zilf:VarClassified ;
            skos:definition "Infocom Version 6 parser format (used in Arthur, Shogun, Zork Zero, Abyss, Milliways) replacing standard vocabulary/syntax tables with VWORD, VERB-DATA, WORD-FLAG-TABLE, and NEW-SFLAGS."@en ;
+           zilf:zMachineVersionRange "6 (primarily V6 YZIP; also usable in V3 with 4-byte lexical words)"^^xsd:string ;
            skos:prefLabel "Version 6 New Parser (NEW-PARSER?)"@en .
 
 
@@ -11127,6 +11208,9 @@ zilf:PosP1Adjective rdf:type owl:NamedIndividual ,
            skos:broader zilf:PartOfSpeechConstants ;
            skos:inScheme zilf:ZILF_Scheme ;
            skos:definition "Standard parser PoS constant (value 2; bits 0-1 = 2) indicating the adjective number is stored in vocabulary byte V1 (Versions 1-3)."@en ;
+           zilf:minZMachineVersion "1"^^xsd:integer ;
+           zilf:maxZMachineVersion "3"^^xsd:integer ;
+           zilf:zMachineVersionRange "1-3"^^xsd:string ;
            skos:prefLabel "P1?ADJECTIVE"@en .
 
 
