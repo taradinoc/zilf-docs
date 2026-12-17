@@ -14,7 +14,7 @@ To use ADD-WORD, the game must define bootstrap structures and functions: CLASSI
 
 > **Note:** Note that zillib (ZILF's standard library) does not support the new parser. Infocom used the new parser in Arthur, Shogun, Zork Zero, Abyss, and Restaurant. Common word flags include FIRST-PERSON (8), PLURAL-FLAG (16), SECOND-PERSON (32), THIRD-PERSON (64), PRESENT-TENSE (256), PAST-TENSE (512), FUTURE-TENSE (1024), and POSSESSIVE (16384).
 
-**See Also:** `NEW-ADD-WORD`, `NewParserArchitecture`, `NewParserPartsOfSpeech`, `NewParserWordFlags`, `VOC`
+**See Also:** [`NEW-ADD-WORD`](#new-add-word), [`NewParserArchitecture`](#newparserarchitecture), [`NewParserPartsOfSpeech`](#version-6-new-parser-parts-of-speech), [`NewParserWordFlags`](#version-6-new-parser-word-flags), [`VOC`](#voc)
 
 ---
 
@@ -23,7 +23,7 @@ To use ADD-WORD, the game must define bootstrap structures and functions: CLASSI
 
 **Z-Machine Version:** 3 (ZIP only)
 
-**Alias of:** `SYNONYM`
+**Alias of:** [`SYNONYM`](#synonym)
 
 ZIL parser library function that creates one or more synonyms to the original adjective. ZILF treats ADJ-SYNONYM as an alias to SYNONYM.
 
@@ -36,7 +36,7 @@ ZIL parser library function that creates one or more synonyms to the original ad
 
 ZIL parser library function that creates synonyms to flag-bits.
 
-**See Also:** `PropFlags`
+**See Also:** [`PropFlags`](./object-system.md#flags)
 
 ---
 
@@ -47,14 +47,14 @@ ZIL parser library function that creates words in the vocabulary with the part-o
 
 > **Note:** These are words that can be ignored by the parser or have special handling in the parser.
 
-**See Also:** `SYNTAX`
+**See Also:** [`SYNTAX`](#syntax)
 
 ---
 
 ### DIR-SYNONYM
 **Usage:** `<DIR-SYNONYM original synonyms ...>`
 
-**Alias of:** `SYNONYM`
+**Alias of:** [`SYNONYM`](#synonym)
 
 ZIL parser library function that creates one or more synonyms to the original direction.
 
@@ -69,7 +69,7 @@ ZIL parser library function that creates words in the vocabulary with the part-o
 
 > **Note:** DIRECTIONS are often defined in the parser and the order is usually tightly tied to the parser. Be careful if you change these. You can use DIR-SYNONYM if you, for example, want to add FORE, AFT, PORT and STARBOARD.
 
-**See Also:** `MAP-DIRECTIONS`, `SYNTAX`
+**See Also:** [`MAP-DIRECTIONS`](./z-code-built-ins.md#map-directions), [`SYNTAX`](#syntax)
 
 ---
 
@@ -78,7 +78,7 @@ ZIL parser library function that creates words in the vocabulary with the part-o
 
 **Z-Machine Version:** 6 (primarily V6 YZIP; also usable in V3 with 4-byte lexical words)
 
-**Alias of:** `ADD-WORD`
+**Alias of:** [`ADD-WORD`](#add-word)
 
 ZIL parser library function that is an alias to ADD-WORD.
 
@@ -87,7 +87,7 @@ ZIL parser library function that is an alias to ADD-WORD.
 ### PREP-SYNONYM
 **Usage:** `<PREP-SYNONYM original synonyms ...>`
 
-**Alias of:** `SYNONYM`
+**Alias of:** [`SYNONYM`](#synonym)
 
 ZIL parser library function that creates one or more synonyms to the original preposition.
 
@@ -102,7 +102,7 @@ ZIL parser library function that creates one or more synonyms to the original ve
 
 > **Note:** Note that due to the way words, especially adjectives and nouns,  are stored in the vocabulary synonyms for adjectives only work in version 3 (ZIP) games.
 
-**See Also:** `ADJ-SYNONYM`, `DIR-SYNONYM`, `PREP-SYNONYM`, `SYNTAX`, `VERB-SYNONYM`
+**See Also:** [`ADJ-SYNONYM`](#adj-synonym), [`DIR-SYNONYM`](#dir-synonym), [`PREP-SYNONYM`](#prep-synonym), [`SYNTAX`](#syntax), [`VERB-SYNONYM`](#verb-synonym)
 
 ---
 
@@ -146,14 +146,14 @@ Each occurrence of an action-routine-name together with an optional preaction-ro
 
 > **Note:** It is possible to replace the search-flags with the GVAL NEW-SFLAGS. This is used with the new parser in Arthur, Shogun and Zork Zero where the search-flags ALL, ROOM, HELD, CARRIED, IN-ROOM, ON-GROUND, EVERYWHERE, MOBY and ADJACENT are defined.
 
-**See Also:** `BUZZ`, `DIRECTIONS`, `SYNONYM`, `SyntaxFlags`, `VOC`
+**See Also:** [`BUZZ`](#buzz), [`DIRECTIONS`](#directions), [`SYNONYM`](#synonym), [`SyntaxFlags`](#syntax-search--scope-flags), [`VOC`](#voc)
 
 ---
 
 ### VERB-SYNONYM
 **Usage:** `<VERB-SYNONYM original synonyms ...>`
 
-**Alias of:** `SYNONYM`
+**Alias of:** [`SYNONYM`](#synonym)
 
 ZIL parser library function that creates one or more synonyms to the original verb.
 
@@ -217,7 +217,7 @@ The different part-of-speech and first definitions have all global values define
 - PS?VERB   64
 - PS?OBJECT  128
 
-**See Also:** `ADD-WORD`, `PartOfSpeechConstants`, `PosP1Object`, `PosPSObject`, `SYNTAX`
+**See Also:** [`ADD-WORD`](#add-word), [`PartOfSpeechConstants`](#part-of-speech-constants-p1--ps), [`PosP1Object`](#posp1object), [`PosPSObject`](#pospsobject), [`SYNTAX`](#syntax)
 
 ---
 
@@ -229,7 +229,7 @@ The different part-of-speech and first definitions have all global values define
 
 Version 6 new-parser SYNTAX search flag (value 192) searching adjacent rooms/locations.
 
-**See Also:** `FlagNEWSFLAGS`
+**See Also:** [`FlagNEWSFLAGS`](#flagnewsflags)
 
 ---
 
@@ -238,7 +238,7 @@ Version 6 new-parser SYNTAX search flag (value 192) searching adjacent rooms/loc
 
 Version 6 new-parser SYNTAX search flag (value 15 = ROOM + CARRIED) searching both the room and inventory.
 
-**See Also:** `FlagNEWSFLAGS`
+**See Also:** [`FlagNEWSFLAGS`](#flagnewsflags)
 
 ---
 
@@ -254,7 +254,7 @@ SYNTAX scope flag to search inside open containers in the player's inventory.
 
 Version 6 new-parser SYNTAX search flag (value 128) allowing an object to be matched anywhere in the game.
 
-**See Also:** `FlagNEWSFLAGS`
+**See Also:** [`FlagNEWSFLAGS`](#flagnewsflags)
 
 ---
 
@@ -298,7 +298,7 @@ SYNTAX search flag allowing multiple objects with the verb.
 
 Version 6 new-parser SYNTAX search flag (value 128, synonym for EVERYWHERE) matching objects regardless of location.
 
-**See Also:** `FlagNEWSFLAGS`
+**See Also:** [`FlagNEWSFLAGS`](#flagnewsflags)
 
 ---
 
@@ -307,7 +307,7 @@ Version 6 new-parser SYNTAX search flag (value 128, synonym for EVERYWHERE) matc
 
 GVAL table used to define custom search flags in Version 6 new parser games.
 
-**See Also:** `FlagADJACENT`, `FlagALL`, `FlagEVERYWHERE`, `FlagMOBY`, `FlagOFFGROUND`, `FlagPOCKETS`, `FlagROOM`, `NewParserArchitecture`
+**See Also:** [`FlagADJACENT`](#flagadjacent), [`FlagALL`](#flagall), [`FlagEVERYWHERE`](#flageverywhere), [`FlagMOBY`](#flagmoby), [`FlagOFFGROUND`](#flagoffground), [`FlagPOCKETS`](#flagpockets), [`FlagROOM`](#flagroom), [`NewParserArchitecture`](#newparserarchitecture)
 
 ---
 
@@ -316,7 +316,7 @@ GVAL table used to define custom search flags in Version 6 new parser games.
 
 Version 6 new-parser SYNTAX search bit (value 2, implicit component of ROOM/IN-ROOM; not explicitly defined in NEW-SFLAGS).
 
-**See Also:** `FlagNEWSFLAGS`
+**See Also:** [`FlagNEWSFLAGS`](#flagnewsflags)
 
 ---
 
@@ -332,7 +332,7 @@ SYNTAX scope flag to search on the ground at top-level.
 
 Version 6 new-parser SYNTAX search bit (value 8, implicit component of CARRIED; not explicitly defined in NEW-SFLAGS).
 
-**See Also:** `FlagNEWSFLAGS`
+**See Also:** [`FlagNEWSFLAGS`](#flagnewsflags)
 
 ---
 
@@ -341,7 +341,7 @@ Version 6 new-parser SYNTAX search bit (value 8, implicit component of CARRIED; 
 
 Version 6 new-parser SYNTAX search flag (value 3 = ON-GROUND + OFF-GROUND) searching the current room.
 
-**See Also:** `FlagNEWSFLAGS`
+**See Also:** [`FlagNEWSFLAGS`](#flagnewsflags)
 
 ---
 
@@ -358,7 +358,7 @@ SYNTAX search flag instructing the parser to attempt an implicit take if the obj
 ### PosP1Adjective
 **Usage:** `P1?ADJECTIVE`
 
-**Z-Machine Version:** 1-3
+**Z-Machine Version:** Versions 1-3
 
 Standard parser PoS constant (value 2; bits 0-1 = 2) indicating the adjective number is stored in vocabulary byte V1 (Versions 1-3).
 
@@ -376,7 +376,7 @@ Standard parser PoS constant (value 3; bits 0-1 = 3) indicating the direction nu
 
 Standard parser PoS constant (value 0; bits 0-1 = 0) indicating none, preposition, buzzword, or noun number is stored in vocabulary byte V1.
 
-**See Also:** `VOC`
+**See Also:** [`VOC`](#voc)
 
 ---
 
@@ -415,7 +415,7 @@ Standard parser PoS flag constant (value 16; bit 4) marking a vocabulary word as
 
 Standard parser PoS flag constant (value 128; bit 7) marking a vocabulary word as a noun (object).
 
-**See Also:** `VOC`
+**See Also:** [`VOC`](#voc)
 
 ---
 
@@ -650,7 +650,7 @@ Version 6 new-parser word flag (value 64) marking a third-person grammatical wor
 
 Compilation flag in the new parser controlling whether CLASSIFICATION-NUMBER occupies 1 byte (9-byte entry, e.g. Zork Zero) or 2 bytes (10-byte entry, e.g. Shogun/Arthur).
 
-**See Also:** `NewParserArchitecture`
+**See Also:** [`NewParserArchitecture`](#newparserarchitecture)
 
 ---
 
@@ -659,7 +659,7 @@ Compilation flag in the new parser controlling whether CLASSIFICATION-NUMBER occ
 
 Compilation flag (default true in new parser) storing word flags in WORD-FLAG-TABLE instead of inline in each VWORD entry.
 
-**See Also:** `NewParserArchitecture`, `TableWordFlagTable`
+**See Also:** [`NewParserArchitecture`](#newparserarchitecture), [`TableWordFlagTable`](#tablewordflagtable)
 
 ---
 
@@ -668,7 +668,7 @@ Compilation flag (default true in new parser) storing word flags in WORD-FLAG-TA
 
 User-provided bootstrap FUNCTION required by the Version 6 new parser (NEW-PARSER? T) that returns the numeric part-of-speech classification ID for a given word type from CLASSIFIED/CLASSIFICATIONS.
 
-**See Also:** `NewParserArchitecture`, `VarClassified`
+**See Also:** [`NewParserArchitecture`](#newparserarchitecture), [`VarClassified`](#varclassified)
 
 ---
 
@@ -677,7 +677,7 @@ User-provided bootstrap FUNCTION required by the Version 6 new parser (NEW-PARSE
 
 User-provided bootstrap constructor FUNCTION/MACRO (generated by DEFSTRUCT VWORD) used by the Version 6 new parser to build vocabulary word entries from name, classification, and flags.
 
-**See Also:** `NewParserArchitecture`, `StructVWORD`
+**See Also:** [`NewParserArchitecture`](#newparserarchitecture), [`StructVWORD`](#structvword)
 
 ---
 
@@ -686,7 +686,7 @@ User-provided bootstrap constructor FUNCTION/MACRO (generated by DEFSTRUCT VWORD
 
 Game-defined function in the new parser that assigns part-of-speech CLASSIFICATION-NUMBER values and ordering (packing IDs that exceed 1 or 2 bytes with the high bit set).
 
-**See Also:** `NewParserArchitecture`, `NewParserPartsOfSpeech`
+**See Also:** [`NewParserArchitecture`](#newparserarchitecture), [`NewParserPartsOfSpeech`](#version-6-new-parser-parts-of-speech)
 
 ---
 
@@ -697,7 +697,7 @@ Game-defined function in the new parser that assigns part-of-speech CLASSIFICATI
 
 Infocom Version 6 parser format (used in Arthur, Shogun, Zork Zero, Abyss, Milliways) replacing standard vocabulary/syntax tables with VWORD, VERB-DATA, WORD-FLAG-TABLE, and NEW-SFLAGS.
 
-**See Also:** `ADD-WORD`, `FlagNEWSFLAGS`, `FlagOneBytePartsOfSpeech`, `FlagWordFlagsInTable`, `FnGetClassification`, `FnMakeVword`, `FnTERMINALS`, `NewParserPartsOfSpeech`, `NewParserWordFlags`, `ResNewParser`, `StructVWORD`, `StructVerbData`, `TableWordFlagTable`, `VarClassified`
+**See Also:** [`ADD-WORD`](#add-word), [`FlagNEWSFLAGS`](#flagnewsflags), [`FlagOneBytePartsOfSpeech`](#flagonebytepartsofspeech), [`FlagWordFlagsInTable`](#flagwordflagsintable), [`FnGetClassification`](#fngetclassification), [`FnMakeVword`](#fnmakevword), [`FnTERMINALS`](#fnterminals), [`NewParserPartsOfSpeech`](#version-6-new-parser-parts-of-speech), [`NewParserWordFlags`](#version-6-new-parser-word-flags), [`ResNewParser`](./reserved-symbols.md#resnewparser), [`StructVWORD`](#structvword), [`StructVerbData`](#structverbdata), [`TableWordFlagTable`](#tablewordflagtable), [`VarClassified`](#varclassified)
 
 ---
 
@@ -706,7 +706,7 @@ Infocom Version 6 parser format (used in Arthur, Shogun, Zork Zero, Abyss, Milli
 
 DEFSTRUCT required by the new parser describing vocabulary entries (LEXICAL-WORD, SEMANTIC-STUFF, optional FLAGS, CLASSIFICATION-NUMBER).
 
-**See Also:** `FnMakeVword`, `NewParserArchitecture`
+**See Also:** [`FnMakeVword`](#fnmakevword), [`NewParserArchitecture`](#newparserarchitecture)
 
 ---
 
@@ -715,7 +715,7 @@ DEFSTRUCT required by the new parser describing vocabulary entries (LEXICAL-WORD
 
 DEFSTRUCT required by the new parser describing 8-byte verb dispatch entries (0-object action, preposition, 1-object syntax table, 2-object syntax table).
 
-**See Also:** `NewParserArchitecture`
+**See Also:** [`NewParserArchitecture`](#newparserarchitecture)
 
 ---
 
@@ -724,7 +724,7 @@ DEFSTRUCT required by the new parser describing 8-byte verb dispatch entries (0-
 
 Pointer table accessible via ACTIONS holding packed addresses of verb action routines indexed by ACTION.
 
-**See Also:** `ResActions`
+**See Also:** [`ResActions`](./reserved-symbols.md#resactions)
 
 ---
 
@@ -733,7 +733,7 @@ Pointer table accessible via ACTIONS holding packed addresses of verb action rou
 
 Pointer table accessible via PREACTIONS holding packed addresses of verb preaction routines indexed by ACTION.
 
-**See Also:** `ResPreactions`
+**See Also:** [`ResPreactions`](./reserved-symbols.md#respreactions)
 
 ---
 
@@ -742,7 +742,7 @@ Pointer table accessible via PREACTIONS holding packed addresses of verb preacti
 
 Lookup table accessible via PREPOSITIONS mapping vocabulary addresses to preposition numbers (4 bytes per entry, or 3 bytes when COMPACT-VOCABULARY? is set).
 
-**See Also:** `ResPrepositions`, `VarCompactVocabulary`
+**See Also:** [`ResPrepositions`](./reserved-symbols.md#resprepositions), [`VarCompactVocabulary`](#varcompactvocabulary)
 
 ---
 
@@ -751,7 +751,7 @@ Lookup table accessible via PREPOSITIONS mapping vocabulary addresses to preposi
 
 Table of verb syntax lines (8 bytes per line by default: NOBJ, PREP1, PREP2, FIND1, FIND2, OPTS1, OPTS2, ACTION; or 2/4/7 bytes when COMPACT-SYNTAXES? is set). Each verb defines an ST?<VERB> constant.
 
-**See Also:** `VarCompactSyntaxes`
+**See Also:** [`VarCompactSyntaxes`](#varcompactsyntaxes)
 
 ---
 
@@ -760,7 +760,7 @@ Table of verb syntax lines (8 bytes per line by default: NOBJ, PREP1, PREP2, FIN
 
 Pointer table accessible via VERBS mapping verb numbers (starting at 255 downwards) to the start of each verb's syntax lines.
 
-**See Also:** `ResVerbs`
+**See Also:** [`ResVerbs`](./reserved-symbols.md#resverbs)
 
 ---
 
@@ -769,7 +769,7 @@ Pointer table accessible via VERBS mapping verb numbers (starting at 255 downwar
 
 Dictionary table located at header VOCAB: break characters, entry count, and 7-byte (V1-3) or 9-byte (V4+) entries containing Z-characters plus PoS, V1, and V2 bytes. Each word defines a W?<WORD> constant.
 
-**See Also:** `VarCompactVocabulary`
+**See Also:** [`VarCompactVocabulary`](#varcompactvocabulary)
 
 ---
 
@@ -778,7 +778,7 @@ Dictionary table located at header VOCAB: break characters, entry count, and 7-b
 
 GVAL table created when WORD-FLAGS-IN-TABLE is true, storing pairs of vocabulary word pointers and word flags (FIRST-PERSON, PLURAL-FLAG, SECOND-PERSON, THIRD-PERSON, PRESENT-TENSE, PAST-TENSE, FUTURE-TENSE, POSSESSIVE, THING-PNF, DONT-ORPHAN, DEFAULT-OBJECT).
 
-**See Also:** `FlagWordFlagsInTable`, `NewParserArchitecture`, `NewParserWordFlags`
+**See Also:** [`FlagWordFlagsInTable`](#flagwordflagsintable), [`NewParserArchitecture`](#newparserarchitecture), [`NewParserWordFlags`](#version-6-new-parser-word-flags)
 
 ---
 
@@ -789,7 +789,7 @@ GVAL table created when WORD-FLAGS-IN-TABLE is true, storing pairs of vocabulary
 
 User-provided global LIST required by the Version 6 new parser mapping part-of-speech atoms (such as ADJ, BUZZ, DIR, NOUN, PREP, VERB) to their numeric classification values for GET-CLASSIFICATION.
 
-**See Also:** `FnGetClassification`, `NewParserArchitecture`, `NewParserPartsOfSpeech`
+**See Also:** [`FnGetClassification`](#fngetclassification), [`NewParserArchitecture`](#newparserarchitecture), [`NewParserPartsOfSpeech`](#version-6-new-parser-parts-of-speech)
 
 ---
 
@@ -798,7 +798,7 @@ User-provided global LIST required by the Version 6 new parser mapping part-of-s
 
 Global flag enabling variable-length compact syntax table entries (2, 4, or 7 bytes depending on NOBJ).
 
-**See Also:** `TableSyntax`
+**See Also:** [`TableSyntax`](#tablesyntax)
 
 ---
 
@@ -807,7 +807,7 @@ Global flag enabling variable-length compact syntax table entries (2, 4, or 7 by
 
 Global flag that removes extra byte V2 from vocabulary entries (shrinking preposition table entries to 3 bytes) and frees nouns, buzzwords, and prepositions from the part-of-speech limit.
 
-**See Also:** `TablePrepositions`, `TableVocabulary`
+**See Also:** [`TablePrepositions`](#tableprepositions), [`TableVocabulary`](#tablevocabulary)
 
 ---
 

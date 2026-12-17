@@ -55,7 +55,7 @@ MDL and Z-code built-in function that subtracts the first number by subsequent n
 
 MDL and Z-code built-in predicate that returns true if value is 0, otherwise false.
 
-**See Also:** `1?`, `F?`, `T?`
+**See Also:** [`1?`](#1), [`F?`](#f), [`T?`](#t)
 
 ---
 
@@ -66,7 +66,7 @@ MDL and Z-code built-in predicate that returns true if value is 0, otherwise fal
 
 MDL and Z-code built-in predicate that returns true if value is 1, otherwise false.
 
-**See Also:** `0?`
+**See Also:** [`0?`](#0)
 
 ---
 
@@ -81,7 +81,7 @@ MDL and Z-code predicate that returns TRUE if value1 and value2 are the same obj
 
 > **Note:** ZILF defines "the same object" more loosely than classic MDL: STRINGs are ==? if they contain the same text, and LVALs/GVALs are ==? if they refer to the same ATOM.
 
-**See Also:** `N==?`
+**See Also:** [`N==?`](#n)
 
 ---
 
@@ -96,7 +96,7 @@ MDL and Z-code predicate that returns TRUE if value1 and value2 are the same obj
 
 MDL and Z-code predicate that returns TRUE if value1 and value2 are of the same TYPE and structurally equal (or equal to any subsequent argument in Z-code), otherwise FALSE.
 
-**See Also:** `G=?`, `L=?`, `N=?`
+**See Also:** [`G=?`](#g), [`L=?`](#l), [`N=?`](#n)
 
 ---
 
@@ -120,7 +120,7 @@ MDL built-in function that is a boolean AND. Requires that all expressions evalu
 
 > **Note:** Because 0 is considered false and all other values are considered true inside a routine AND returns 0 if one expression is false or the value of the last expression if all expressions are true. Because false is its own TYPE outside a routine AND returns #FALSE if one of the expressions is false or the value of the last expression if all expressions are true.
 
-**See Also:** `AND?`, `NOT`, `OR`
+**See Also:** [`AND?`](./core-functions.md#and), [`NOT`](#not), [`OR`](#or)
 
 ---
 
@@ -129,7 +129,7 @@ MDL built-in function that is a boolean AND. Requires that all expressions evalu
 
 **Z-Machine Version:** All versions (1+)
 
-**Alias of:** `BAND`
+**Alias of:** [`BAND`](#band)
 
 MDL built-in function for bitwise AND (and alias for BAND in Z-code).
 
@@ -153,7 +153,7 @@ Z-code built-in function (<APPLY routine values ...>) that calls a Z-machine rou
 
 **Alternative Usage:** `<ASHIFT number places>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `ASHIFT`, Inform `art_shift`
 
@@ -182,7 +182,7 @@ Z-code built-in predicate (<ASSIGNED? name>) that tests if an optional argument 
 
 > **Note:** ZILF supports ASSIGNED? in versions 5-.
 
-**See Also:** `BOUND?`, `UNASSIGN`
+**See Also:** [`BOUND?`](./core-functions.md#bound), [`UNASSIGN`](./core-functions.md#unassign)
 
 ---
 
@@ -197,7 +197,7 @@ Z-code built-in function (<BACK table [bytes]>) that returns table with address 
 
 Note that this is not a copy of the table, it is pointing to the same table with another starting address. Also see GET, GETB, PUT, PUTB and REST.
 
-**See Also:** `SUBSTRUC`, `TOP`
+**See Also:** [`SUBSTRUC`](./core-functions.md#substruc), [`TOP`](./core-functions.md#top)
 
 ---
 
@@ -214,7 +214,7 @@ Bitwise AND function.
 
 > **Note:** ZILF supports BAND in all versions.
 
-**See Also:** `ANDB`
+**See Also:** [`ANDB`](#andb)
 
 ---
 
@@ -259,7 +259,7 @@ Z-code built-in function that is a bitwise OR.
 
 > **Note:** ZILF supports BOR in all versions.
 
-**See Also:** `ORB`
+**See Also:** [`ORB`](#orb)
 
 ---
 
@@ -279,7 +279,7 @@ Z-code built-in predicate that performs a binary test that evaluates to true if 
 ### BUFOUT
 **Usage:** `<BUFOUT value>`
 
-**Z-Machine Version:** 4+
+**Z-Machine Version:** Versions 4+
 
 **Assembly Syntax:** ZAPF `BUFOUT`, Inform `buffer_mode`
 
@@ -292,7 +292,7 @@ Z-code built-in flag that controls if output is buffered (to enable proper word-
 ### CATCH
 **Usage:** `<CATCH>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `CATCH`, Inform `catch`
 
@@ -300,14 +300,14 @@ Used in conjunction with THROW, this Z-code built-in function returns the curren
 
 > **Note:** ZILF supports CATCH in versions 5-.
 
-**See Also:** `THROW`
+**See Also:** [`THROW`](#throw)
 
 ---
 
 ### CHECKU
 **Usage:** `<CHECKU character>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `CHECKU`, Inform `check_unicode`
 
@@ -325,7 +325,7 @@ Checks if a given unicode character can be printed and/or received from the keyb
 ### CLEAR
 **Usage:** `<CLEAR window-number>`
 
-**Z-Machine Version:** 4+
+**Z-Machine Version:** Versions 4+
 
 **Assembly Syntax:** ZAPF `CLEAR`, Inform `erase_window`
 
@@ -333,7 +333,7 @@ Clears window with given window-number. If window-number is -1 it unsplit all wi
 
 > **Note:** ZILF supports CLEAR in versions 4-.
 
-**See Also:** `SPLIT`
+**See Also:** [`SPLIT`](#split)
 
 ---
 
@@ -379,7 +379,7 @@ MDL built-in (<COND (condition body ...) ...>): Outside a ROUTINE, evaluates eac
 ### COPYT
 **Usage:** `<COPYT src-table dest-table length>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `COPYT`, Inform `copy_table`
 
@@ -409,15 +409,15 @@ Z-code built-in function (<CRLF>) that prints a carriage-return and line-feed to
 ### CURGET
 **Usage:** `<CURGET table>`
 
-**Z-Machine Version:** 4+
+**Z-Machine Version:** Versions 4+
 
 **Assembly Syntax:** ZAPF `CURGET`, Inform `get_cursor`
 
-CURGET puts the current cursor row in record 0 and current cursor column in record 1 of the supplied table.Both row and column are WORD (16-bit).
+CURGET puts the current cursor row in record 0 and current cursor column in record 1 of the supplied table. Both row and column are WORD (16-bit).
 
 > **Note:** ZILF supports CURGET in versions 4-.
 
-**See Also:** `CURSET`
+**See Also:** [`CURSET`](#curset)
 
 ---
 
@@ -436,14 +436,14 @@ CURSET moves the cursor to row and column in the current window (or supplied win
 
 **History:** In versions 4-5 it is only possible to move the cursor in the upper window (window-number = 1). In versions 6-, if row is -1 then the cursor is turned off (-2 turns it back on).
 
-**See Also:** `CURGET`
+**See Also:** [`CURGET`](#curget)
 
 ---
 
 ### DCLEAR
 **Usage:** `<DCLEAR picture-number [row] [column]>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `DCLEAR`, Inform `erase_picture`
 
@@ -509,7 +509,7 @@ Later versions can format output text to width (number of characters if width is
 ### DISPLAY
 **Usage:** `<DISPLAY picture-number [row] [column]>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `DISPLAY`, Inform `draw_picture`
 
@@ -591,7 +591,7 @@ Z-code built-in predicate that tests if expression evaluates to false.
 
 > **Note:** ZILF supports F? in all versions.
 
-**See Also:** `0?`
+**See Also:** [`0?`](#0)
 
 ---
 
@@ -606,7 +606,7 @@ Z-code built-in function that removes flag from object.
 
 > **Note:** ZILF supports FCLEAR in all versions.
 
-**See Also:** `FSET`, `FSET?`, `PropFlags`
+**See Also:** [`FSET`](#fset), [`FSET?`](#fset), [`PropFlags`](./object-system.md#flags)
 
 ---
 
@@ -621,7 +621,7 @@ Z-code built-in function that returns the first object inside (contained) in the
 
 > **Note:** ZILF supports FIRST? in all versions.
 
-**See Also:** `LOC`, `MAP-CONTENTS`, `NEXT?`
+**See Also:** [`LOC`](#loc), [`MAP-CONTENTS`](#map-contents), [`NEXT?`](#next)
 
 ---
 
@@ -654,7 +654,7 @@ Z-code built-in function that adds flag to object.
 
 > **Note:** ZILF supports FSET in all versions.
 
-**See Also:** `FCLEAR`, `FSET?`, `PropFlags`
+**See Also:** [`FCLEAR`](#fclear), [`FSET?`](#fset), [`PropFlags`](./object-system.md#flags)
 
 ---
 
@@ -669,14 +669,14 @@ Z-code built-in predicate that tests if the flag is set on the object.
 
 > **Note:** ZILF supports FSET? in all versions.
 
-**See Also:** `FCLEAR`, `FSET`, `PropFlags`
+**See Also:** [`FCLEAR`](#fclear), [`FSET`](#fset), [`PropFlags`](./object-system.md#flags)
 
 ---
 
 ### FSTACK
 **Usage:** `<FSTACK number [stack]>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `FSTACK`, Inform `pop / pop_stack`
 
@@ -684,7 +684,7 @@ Removes number of items from system stack or given stack (table).
 
 > **Note:** ZILF supports FSTACK in versions 6-.
 
-**See Also:** `POP`
+**See Also:** [`POP`](#pop)
 
 ---
 
@@ -695,7 +695,7 @@ Removes number of items from system stack or given stack (table).
 
 MDL and Z-code predicate that returns true if value1 is greater than or equal to value2, otherwise false.
 
-**See Also:** `=?`, `G?`
+**See Also:** [`=?`](./z-code-built-ins.md), [`G?`](#g)
 
 ---
 
@@ -708,7 +708,7 @@ MDL built-in predicate that returns true if value1 is greater than value2, other
 
 > **Note:** 'G' means "is greater than."
 
-**See Also:** `G=?`, `GRTR?`
+**See Also:** [`G=?`](#g), [`GRTR?`](#grtr)
 
 ---
 
@@ -725,7 +725,7 @@ Also see BACK, GETB, PUT, PUTB and REST.
 
 > **Note:** ZILF supports GET in all versions.
 
-**See Also:** `GETB`, `ZGET`
+**See Also:** [`GETB`](#getb), [`ZGET`](./core-functions.md#zget)
 
 ---
 
@@ -742,7 +742,7 @@ Also see BACK, GET, PUT, PUTB and REST.
 
 > **Note:** ZILF supports GETB in all versions.
 
-**See Also:** `GET`
+**See Also:** [`GET`](#get)
 
 ---
 
@@ -757,7 +757,7 @@ Z-code built-in function that gets property from the object. Returns default val
 
 > **Note:** ZILF supports GETP in all versions.
 
-**See Also:** `GETPT`, `NEXTP`, `PTSIZE`, `PUTP`
+**See Also:** [`GETPT`](#getpt), [`NEXTP`](#nextp), [`PTSIZE`](#ptsize), [`PUTP`](#putp)
 
 ---
 
@@ -772,7 +772,7 @@ Z-code built-in that gets property address from object. Returns 0 (false) if pro
 
 > **Note:** ZILF supports GETPT in all versions.
 
-**See Also:** `GETP`
+**See Also:** [`GETP`](#getp)
 
 ---
 
@@ -785,7 +785,7 @@ Z-code built-in that gets property address from object. Returns 0 (false) if pro
 
 **Assembly Syntax:** ZAPF `GRTR?`, Inform `jg`
 
-**Alias of:** `G?`
+**Alias of:** [`G?`](#g)
 
 Predicate. Returns true if value1 is greater than value2, otherwise false.
 
@@ -804,14 +804,14 @@ MDL built-in function that gets the value of the global atom.
 
 > **Note:** Typically used in its alternate form ",atom".
 
-**See Also:** `LVAL`
+**See Also:** [`LVAL`](#lval)
 
 ---
 
 ### HLIGHT
 **Usage:** `<HLIGHT style>`
 
-**Z-Machine Version:** 4+
+**Z-Machine Version:** Versions 4+
 
 **Assembly Syntax:** ZAPF `HLIGHT`, Inform `set_text_style`
 
@@ -841,7 +841,7 @@ ZIL library function that returns the result as soon as any body is evaluated. I
 
 > **Note:** As a consequence of the evaluation conditions (rules), undefined compilation flags are effectively TRUE.
 
-**See Also:** `COMPILATION-FLAG`
+**See Also:** [`COMPILATION-FLAG`](./core-functions.md#compilation-flag)
 
 ---
 
@@ -865,11 +865,11 @@ Predicate. Increase variable (signed) name with 1 and returns true if variable n
 
 **Assembly Syntax:** ZAPF `IN?`, Inform `jin`
 
-Z-code built-in predicate that returns true if object1 is in object2 (object1 has object2 as parent),otherwise false.
+Z-code built-in predicate that returns true if object1 is in object2 (object1 has object2 as parent), otherwise false.
 
 > **Note:** ZILF supports IN? in all versions.
 
-**See Also:** `MOVE`
+**See Also:** [`MOVE`](#move)
 
 ---
 
@@ -889,7 +889,7 @@ Z-code built-in function that increments name by 1, which is signed, such that -
 ### INPUT
 **Usage:** `<INPUT 1 [time] [routine]>`
 
-**Z-Machine Version:** 4+
+**Z-Machine Version:** Versions 4+
 
 **Assembly Syntax:** ZAPF `INPUT`, Inform `read_char`
 
@@ -917,7 +917,7 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
 ### IRESTORE
 **Usage:** `<IRESTORE>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `IRESTORE`, Inform `restore_undo`
 
@@ -925,14 +925,14 @@ Z-code built-in function that restores game state saved to memory by ISAVE (undo
 
 > **Note:** ZILF supports IRESTORE in versions 5-.
 
-**See Also:** `ISAVE`
+**See Also:** [`ISAVE`](#isave)
 
 ---
 
 ### ISAVE
 **Usage:** `<ISAVE>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `ISAVE`, Inform `save_undo`
 
@@ -940,7 +940,7 @@ Z-code built-in function that saves the game state to memory that later can be r
 
 > **Note:** ZILF supports ISAVE in versions 5-.
 
-**See Also:** `IRESTORE`
+**See Also:** [`IRESTORE`](#irestore)
 
 ---
 
@@ -955,7 +955,7 @@ The optional specifier may be the atoms NONE, BYTE, or WORD. BYTE and WORD turn 
 
 > **Note:** TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES.
 
-**See Also:** `TABLE`
+**See Also:** [`TABLE`](#table)
 
 ---
 
@@ -966,7 +966,7 @@ The optional specifier may be the atoms NONE, BYTE, or WORD. BYTE and WORD turn 
 
 MDL and Z-code predicate that returns true if value1 is less than or equal to value2, otherwise false.
 
-**See Also:** `=?`, `L?`
+**See Also:** [`=?`](./z-code-built-ins.md), [`L?`](#l)
 
 ---
 
@@ -979,7 +979,7 @@ MDL built-in predicate that returns true if value1 is lower than value2 otherwis
 
 > **Note:** L means less than.
 
-**See Also:** `L=?`, `LESS?`
+**See Also:** [`L=?`](#l), [`LESS?`](#less)
 
 ---
 
@@ -992,7 +992,7 @@ MDL built-in predicate that returns true if value1 is lower than value2 otherwis
 
 **Assembly Syntax:** ZAPF `LESS?`, Inform `jl`
 
-**Alias of:** `L?`
+**Alias of:** [`L?`](#l)
 
 Predicate. Returns true if value1 is less than value2, otherwise false.
 
@@ -1003,7 +1003,7 @@ Predicate. Returns true if value1 is less than value2, otherwise false.
 ### LEX
 **Usage:** `<LEX text parse [dictionary] [flag]>`
 
-**Z-Machine Version:** 4+
+**Z-Machine Version:** Versions 4+
 
 **Assembly Syntax:** ZAPF `LEX`, Inform `tokenise`
 
@@ -1011,7 +1011,7 @@ Z-code built-in function that parses the text into parse. See READ for more info
 
 > **Note:** ZILF supports LEX in versions 4-.
 
-**See Also:** `PARSE`, `READ`
+**See Also:** [`PARSE`](./core-functions.md#parse), [`READ`](#read)
 
 ---
 
@@ -1026,7 +1026,7 @@ Z-code built-in function that returns parent to object.
 
 > **Note:** ZILF supports LOC in all versions.
 
-**See Also:** `FIRST?`, `NEXT?`
+**See Also:** [`FIRST?`](#first), [`NEXT?`](#next)
 
 ---
 
@@ -1039,7 +1039,7 @@ Z-code built-in function that reads and in some cases writes to the header infor
 
 > **Note:** Valid field-spec symbols (Appendix B): ZVERSION, ZORKID/RELEASEID, ENDLOD, START, VOCAB, OBJECT, GLOBALS, PURBOT, FLAGS, SERIAL, SERI1, SERI2, FWORDS, PLENTH, PCHKSUM, INTWRD, INTID, INTVER, SCRWRD, SCRV, SCRH, HWRD, VWRD, FWRD, LMRG/FOFF, RMRG/SOFF, CLRWRD, TCHARS, CRCNT, TWID, CRFUNC/STDREV, CHRSET, EXTAB, and extended header fields MSLOCX, MSLOCY, MSETBL/UNITBL, MSEDIR/FLAGS3, MSEINV/TRUFGC, MSEVRB/TRUBGC, MSEWRD, BUTTON, JOYSTICK, BSTAT, JSTAT.
 
-**See Also:** `ExtendedHeaderFields`, `HdrEXTAB`, `HdrFLAGS`, `HdrZORKID`, `HdrZVERSION`, `HeaderFields`, `LOWCORE-TABLE`, `OrdinaryHeaderFields`
+**See Also:** [`ExtendedHeaderFields`](./header-fields.md#extended-header-fields), [`HdrEXTAB`](./header-fields.md#hdrextab), [`HdrFLAGS`](./header-fields.md#hdrflags), [`HdrZORKID`](./header-fields.md#hdrzorkid), [`HdrZVERSION`](./header-fields.md#hdrzversion), [`HeaderFields`](./header-fields.md), [`LOWCORE-TABLE`](#lowcore-table), [`OrdinaryHeaderFields`](./header-fields.md#ordinary-header-fields)
 
 ---
 
@@ -1052,7 +1052,7 @@ Z-code built-in function that reads the length number of bytes from field-spec a
 
 > **Note:** See LOWCORE and Appendix B of the ZILF Reference Guide for valid header field-spec symbols.
 
-**See Also:** `HdrSERIAL`, `HeaderFields`, `LOWCORE`
+**See Also:** [`HdrSERIAL`](./header-fields.md#hdrserial), [`HeaderFields`](./header-fields.md), [`LOWCORE`](#lowcore)
 
 ---
 
@@ -1061,7 +1061,7 @@ Z-code built-in function that reads the length number of bytes from field-spec a
 
 **Z-Machine Version:** All versions (1+)
 
-**Alias of:** `SHIFT`
+**Alias of:** [`SHIFT`](#shift)
 
 MDL built-in function that is a bitwise shift, shifting number left when places is positive and right if it is negative. When right shifting, the sign is not preserved (0 is always shifted in). For example.
 
@@ -1078,7 +1078,7 @@ Z-code built-in function that defines a table containing the specified values an
 
 > **Note:** See TABLE for more information about LENGTH and other flags.
 
-**See Also:** `TABLE`
+**See Also:** [`TABLE`](#table)
 
 ---
 
@@ -1095,7 +1095,7 @@ Z-code built-in function (<LVAL name>) that gets the value of local variable nam
 
 > **Note:** LVAL is more often used in its short form, which is .name.
 
-**See Also:** `GVAL`
+**See Also:** [`GVAL`](#gval)
 
 ---
 
@@ -1108,7 +1108,7 @@ Z-code built-in function that loops over all objects that have an object as pare
 
 For each iteration the expressions are evaluated and, if supplied, the (END expressions...) is evaluated last after all iterations.
 
-**See Also:** `FIRST?`, `NEXT?`
+**See Also:** [`FIRST?`](#first), [`NEXT?`](#next)
 
 ---
 
@@ -1121,14 +1121,14 @@ Z-code built-in function that loops over all defined directions in a room. For e
 
 For each iteration the expressions are evaluated and, if supplied, the (END expressions...) is evaluated last after all iterations.
 
-**See Also:** `DIRECTIONS`, `PROPDEF`
+**See Also:** [`DIRECTIONS`](./parser-system.md#directions), [`PROPDEF`](./core-functions.md#propdef)
 
 ---
 
 ### MARGIN
 **Usage:** `<MARGIN left right [window-number]>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `MARGIN`, Inform `set_margins`
 
@@ -1141,7 +1141,7 @@ Z-code built-in function that sets the left and right margin (in pixels) of the 
 ### MENU
 **Usage:** `<MENU number table>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `MENU`, Inform `make_menu`
 
@@ -1169,7 +1169,7 @@ Z-code built-in function that returns the remainder of 16-bit signed division (n
 ### MOUSE-INFO
 **Usage:** `<MOUSE-INFO table>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `MOUSE-INFO`, Inform `read_mouse`
 
@@ -1182,14 +1182,14 @@ Reads mouse information into table. The table is 4 WORDS (2 bytes) long.
 
 > **Note:** ZILF supports MOUSE-INFO in versions 6-.
 
-**See Also:** `MOUSE-LIMIT`
+**See Also:** [`MOUSE-LIMIT`](#mouse-limit)
 
 ---
 
 ### MOUSE-LIMIT
 **Usage:** `<MOUSE-LIMIT window-number>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `MOUSE-LIMIT`, Inform `mouse_window`
 
@@ -1197,7 +1197,7 @@ Restricts mouse movement to window-number. If window-number is -1 all restrictio
 
 > **Note:** ZILF supports MOUSE-LIMIT in versions 6-.
 
-**See Also:** `MOUSE-INFO`
+**See Also:** [`MOUSE-INFO`](#mouse-info)
 
 ---
 
@@ -1212,7 +1212,7 @@ Move object1 to be the first child of object2. Children of object1 move with it.
 
 > **Note:** ZILF supports MOVE in all versions.
 
-**See Also:** `IN?`, `REMOVE`
+**See Also:** [`IN?`](#in), [`REMOVE`](#remove)
 
 ---
 
@@ -1225,7 +1225,7 @@ MDL and Z-code predicate that returns FALSE if value1 and value2 are the same ob
 
 > **Note:** ZILF defines "the same object" more loosely than classic MDL (strings with equal text and LVALs/GVALs referencing the same ATOM are considered ==?). See ==?.
 
-**See Also:** `==?`
+**See Also:** [`==?`](./z-code-built-ins.md)
 
 ---
 
@@ -1238,7 +1238,7 @@ MDL and Z-code predicate that returns false if value1 and value2 are structurall
 
 > **Note:** The ZILF Reference Guide MDL example erroneously states <N=? .X 1> returns True when X is 1; N=? returns FALSE for equal values.
 
-**See Also:** `=?`
+**See Also:** [`=?`](./z-code-built-ins.md)
 
 ---
 
@@ -1253,7 +1253,7 @@ Returns object after object in object-list (sibling). Returns 0 (false) if no ob
 
 > **Note:** ZILF supports NEXT? in all versions.
 
-**See Also:** `FIRST?`, `LOC`, `MAP-CONTENTS`
+**See Also:** [`FIRST?`](#first), [`LOC`](#loc), [`MAP-CONTENTS`](#map-contents)
 
 ---
 
@@ -1268,7 +1268,7 @@ Returns the property that comes after property on the object. Returns 0 if there
 
 > **Note:** ZILF supports NEXTP in all versions.
 
-**See Also:** `GETP`
+**See Also:** [`GETP`](#getp)
 
 ---
 
@@ -1283,7 +1283,7 @@ Z-code built-in function (<NOT expression>) that returns boolean NOT (1 if expre
 
 > **Note:** This is a boolean (logical) "not."
 
-**See Also:** `AND`
+**See Also:** [`AND`](#and)
 
 ---
 
@@ -1296,7 +1296,7 @@ MDL built-in function that is a boolean OR. Requires that one of the expressions
 
 > **Note:** Outside a routine (MDL), OR returns #FALSE if all expressions are false, or the value of the first non-false expression (0 is truthy). Inside a routine (Z-code), 0 is false, so OR returns 0 if all expressions are false or the value of the first non-zero expression.
 
-**See Also:** `AND`, `OR?`
+**See Also:** [`AND`](#and), [`OR?`](./core-functions.md#or)
 
 ---
 
@@ -1305,7 +1305,7 @@ MDL built-in function that is a boolean OR. Requires that one of the expressions
 
 **Z-Machine Version:** All versions (1+)
 
-**Alias of:** `BOR`
+**Alias of:** [`BOR`](#bor)
 
 MDL built-in function that performs a bitwise OR.
 
@@ -1314,7 +1314,7 @@ MDL built-in function that performs a bitwise OR.
 ### ORIGINAL?
 **Usage:** `<ORIGINAL?>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `ORIGINAL?`, Inform `piracy`
 
@@ -1327,7 +1327,7 @@ Predicate that tests if the game disc is an original. Almost all modern interpre
 ### PICINF
 **Usage:** `<PICINF picture-number table>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `PICINF`, Inform `picture_data`
 
@@ -1340,7 +1340,7 @@ Z-code built-in function that writes picture data from picture-number into table
 ### PICSET
 **Usage:** `<PICSET table>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `PICSET`, Inform `picture_table`
 
@@ -1359,14 +1359,14 @@ ZIL library function that defines a table containing the specified values and wi
 
 > **Note:** TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES.
 
-**See Also:** `TABLE`
+**See Also:** [`TABLE`](#table)
 
 ---
 
 ### POP
 **Usage:** `<POP [stack]>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `POP`, Inform `pull`
 
@@ -1374,7 +1374,7 @@ Z-code built-in function used inside ROUTINE that pops a value from a stack. If 
 
 > **Note:** ZILF currently supports POP in versions 6-.
 
-**See Also:** `FSTACK`, `PUSH`, `XPUSH`
+**See Also:** [`FSTACK`](#fstack), [`PUSH`](#push), [`XPUSH`](#xpush)
 
 ---
 
@@ -1404,7 +1404,7 @@ Prints the unpacked-string from the dynamic or static memory (referenced by an u
 
 > **Note:** ZILF supports PRINTB in all versions.
 
-**See Also:** `ZWSTR`
+**See Also:** [`ZWSTR`](#zwstr)
 
 ---
 
@@ -1432,14 +1432,14 @@ Print description of object.
 
 > **Note:** ZILF supports PRINTD in all versions.
 
-**See Also:** `OBJECT`, `ROOM`
+**See Also:** [`OBJECT`](./core-functions.md#object), [`ROOM`](./core-functions.md#room)
 
 ---
 
 ### PRINTF
 **Usage:** `<PRINTF table>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `PRINTF`, Inform `print_form`
 
@@ -1491,7 +1491,7 @@ The same as PRINTI with the addition that PRINTR prints the string and then exec
 ### PRINTT
 **Usage:** `<PRINTT table width [height] [skip]>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `PRINTT`, Inform `print_table`
 
@@ -1504,7 +1504,7 @@ Print table (string) in rectangle defined by width and height. Default height is
 ### PRINTU
 **Usage:** `<PRINTU number>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `PRINTU`, Inform `print_unicode`
 
@@ -1525,7 +1525,7 @@ The decl is used to specify the valid TYPE of the variables. In its simplest for
 
 > **Note:** In Z-code (inside a ROUTINE), DO-FUNNY-RETURN? controls whether <RETURN value> exits the enclosing ROUTINE (when true, default in V5+) or the PROG block (when false, default in V3-4). Bare <RETURN> always exits the PROG block. Also see AGAIN, BIND, REPEAT and RETURN.
 
-**See Also:** `ResDoFunnyReturns`
+**See Also:** [`ResDoFunnyReturns`](./reserved-symbols.md#resdofunnyreturns)
 
 ---
 
@@ -1538,7 +1538,7 @@ ZIL library function that defines a table containing the specified values and wi
 
 > **Note:** TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES.
 
-**See Also:** `TABLE`
+**See Also:** [`TABLE`](#table)
 
 ---
 
@@ -1553,7 +1553,7 @@ Z-code built-in function that gets the property size in bytes at property-addres
 
 > **Note:** ZILF supports PTSIZE in all versions.
 
-**See Also:** `GETP`
+**See Also:** [`GETP`](#getp)
 
 ---
 
@@ -1568,7 +1568,7 @@ Z-code built-in function that pushes value on the game stack.
 
 > **Note:** ZILF supports PUSH in all versions.
 
-**See Also:** `POP`
+**See Also:** [`POP`](#pop)
 
 ---
 
@@ -1587,7 +1587,7 @@ Also see BACK, GET, GETB, PUTB and REST.
 
 > **Note:** ZILF supports PUT in all versions.
 
-**See Also:** `PUTB`, `SUBSTRUC`, `ZPUT`
+**See Also:** [`PUTB`](#putb), [`SUBSTRUC`](./core-functions.md#substruc), [`ZPUT`](./core-functions.md#zput)
 
 ---
 
@@ -1604,7 +1604,7 @@ Also see BACK, GET, GETB, PUT and REST.
 
 > **Note:** ZILF supports PUTB in all versions.
 
-**See Also:** `PUT`
+**See Also:** [`PUT`](#put)
 
 ---
 
@@ -1619,7 +1619,7 @@ Z-code built-in function that puts value into property on the object.
 
 > **Note:** ZILF supports PUTP in all versions.
 
-**See Also:** `GETP`
+**See Also:** [`GETP`](#getp)
 
 ---
 
@@ -1690,7 +1690,7 @@ Version 5 -,
 
 > **Note:** `<READ text parse>`  ;  Versions 1-3
 
-**See Also:** `LEX`, `ZWSTR`
+**See Also:** [`LEX`](#lex), [`ZWSTR`](#zwstr)
 
 ---
 
@@ -1707,7 +1707,7 @@ Z-code built-in function (<REMOVE object>) that detaches object from its parent 
 
 > **Note:** ZILF supports REMOVE in all versions.
 
-**See Also:** `BLOCK`, `MOVE`
+**See Also:** [`BLOCK`](./core-functions.md#block), [`MOVE`](#move)
 
 ---
 
@@ -1722,7 +1722,7 @@ The decl is used to specify the valid TYPE of the variables. In its simplest for
 
 > **Note:** In Z-code (inside a ROUTINE), DO-FUNNY-RETURN? controls whether <RETURN value> exits the enclosing ROUTINE (when true, default in V5+) or the REPEAT block (when false, default in V3-4). Bare <RETURN> always exits the REPEAT block. Also see AGAIN, BIND, PROG and RETURN.
 
-**See Also:** `ResDoFunnyReturns`
+**See Also:** [`ResDoFunnyReturns`](./reserved-symbols.md#resdofunnyreturns)
 
 ---
 
@@ -1741,7 +1741,7 @@ structure must be an object that STRUCTURED? evaluates to true.
 >
 > Also see BACK, LENGTH, NTH, PUT, SUBSTRUC and TOP.
 
-**See Also:** `ZREST`
+**See Also:** [`ZREST`](./core-functions.md#zrest)
 
 ---
 
@@ -1776,7 +1776,7 @@ See The Inform Designer’s Manual (ch. §42, p. 319) and The Z-machine Standard
 
 > **Note:** ZILF supports RESTORE in all versions.
 
-**See Also:** `SAVE`
+**See Also:** [`SAVE`](#save)
 
 ---
 
@@ -1793,7 +1793,7 @@ In practice RETURN exits the current program-block and returns value  to the out
 
 > **Note:** In Z-code (inside a ROUTINE, Zapf: RETURN, Inform: ret), <RETURN [value] [activation]> returns 1 (true) if no value is given, or exits the specified/enclosing block; when DO-FUNNY-RETURN? is true (default V5+), <RETURN value> without an activation exits the ROUTINE. See AGAIN, BIND, DO, PROG and REPEAT.
 
-**See Also:** `ResDoFunnyReturns`
+**See Also:** [`ResDoFunnyReturns`](./reserved-symbols.md#resdofunnyreturns)
 
 ---
 
@@ -1864,14 +1864,14 @@ See The Inform Designer’s Manual (ch. §42, p. 319) and The Z-machine Standard
 
 > **Note:** ZILF supports SAVE in all versions.
 
-**See Also:** `RESTORE`
+**See Also:** [`RESTORE`](#restore)
 
 ---
 
 ### SCREEN
 **Usage:** `<SCREEN window-number>`
 
-**Z-Machine Version:** 3+
+**Z-Machine Version:** Versions 3+
 
 **Assembly Syntax:** ZAPF `SCREEN`, Inform `set_window`
 
@@ -1879,14 +1879,14 @@ Z-code built-in function that selects window-number for text output. Note that i
 
 > **Note:** ZILF supports SCREEN in versions 3-.
 
-**See Also:** `SPLIT`
+**See Also:** [`SPLIT`](#split)
 
 ---
 
 ### SCROLL
 **Usage:** `<SCROLL window-number pixels>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `SCROLL`, Inform `scroll_window`
 
@@ -1909,7 +1909,7 @@ Z-code built-in function that stores value in local variable name.
 
 > **Note:** ZILF supports SET in all versions.
 
-**See Also:** `SETG`
+**See Also:** [`SETG`](#setg)
 
 ---
 
@@ -1926,7 +1926,7 @@ Z-code built-in function that stores value in global variable name. The name var
 
 > **Note:** ZILF supports SETG in all versions.
 
-**See Also:** `SET`, `SETG20`
+**See Also:** [`SET`](#set), [`SETG20`](./core-functions.md#setg20)
 
 ---
 
@@ -1935,7 +1935,7 @@ Z-code built-in function that stores value in global variable name. The name var
 
 **Alternative Usage:** `<LSH number places>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `SHIFT`, Inform `log_shift`
 
@@ -1947,7 +1947,7 @@ Also see ASH.
 
 > **Note:** ZILF supports SHIFT in versions 5-.
 
-**See Also:** `LSH`
+**See Also:** [`LSH`](#lsh)
 
 ---
 
@@ -1975,17 +1975,17 @@ See The Inform Designer’s Manual (ch. §42, p. 315-316 and ch. §43) and The Z
 ### SPLIT
 **Usage:** `<SPLIT number>`
 
-**Z-Machine Version:** 3+
+**Z-Machine Version:** Versions 3+
 
 **Assembly Syntax:** ZAPF `SPLIT`, Inform `split_window`
 
-Z-code built-in function that splits the screen  in two parts with the upper part having number rows. If number is 0 the screen is unsplit.The upper screen is window-number 1 and the lower screen is window-number 0.
+Z-code built-in function that splits the screen  in two parts with the upper part having number rows. If number is 0 the screen is unsplit. The upper screen is window-number 1 and the lower screen is window-number 0.
 
 See SCREEN for example on how to use SPLIT.
 
 > **Note:** ZILF supports SPLIT in versions 3-.
 
-**See Also:** `CLEAR`, `SCREEN`
+**See Also:** [`CLEAR`](#clear), [`SCREEN`](#screen)
 
 ---
 
@@ -1996,7 +1996,7 @@ See SCREEN for example on how to use SPLIT.
 
 Predicate. Test if expression evaluates to true ( not 0).
 
-**See Also:** `0?`
+**See Also:** [`0?`](#0)
 
 ---
 
@@ -2025,7 +2025,7 @@ The flag LENGTH is implied in LTABLE and PLTABLE. The flag PURE is implied in PT
 
 > **Note:** TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES.
 
-**See Also:** `ITABLE`, `LTABLE`, `PLTABLE`, `PTABLE`
+**See Also:** [`ITABLE`](#itable), [`LTABLE`](#ltable), [`PLTABLE`](#pltable), [`PTABLE`](#ptable)
 
 ---
 
@@ -2046,14 +2046,14 @@ The built-in tokens are:
 | C * | `<PRINTC .X>` | Print character |
 | B * | `<PRINTB .X>` | Print unpacked-string |
 
-**See Also:** `ADD-TELL-TOKENS`, `TELL-TOKENS`
+**See Also:** [`ADD-TELL-TOKENS`](./core-functions.md#add-tell-tokens), [`TELL-TOKENS`](./core-functions.md#tell-tokens)
 
 ---
 
 ### THROW
 **Usage:** `<THROW value stack-frame>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `THROW`, Inform `throw`
 
@@ -2061,14 +2061,14 @@ Z-code built-in function that is used with CATCH. THROW sets the stack to stack-
 
 > **Note:** ZILF supports THROW in versions 5-.
 
-**See Also:** `CATCH`
+**See Also:** [`CATCH`](#catch)
 
 ---
 
 ### USL
 **Usage:** `<USL>`
 
-**Z-Machine Version:** 3 only
+**Z-Machine Version:** Version 3 only
 
 **Assembly Syntax:** ZAPF `USL`, Inform `show_status`
 
@@ -2122,14 +2122,14 @@ Valid version-spec values:
 * 8
 * ELSE / T
 
-**See Also:** `VERSION`
+**See Also:** [`VERSION`](./core-functions.md#version)
 
 ---
 
 ### WINATTR
 **Usage:** `<WINATTR window-number flags operation>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `WINATTR`, Inform `window_style`
 
@@ -2155,14 +2155,14 @@ The `operations` are:
 
 > **Note:** ZILF supports WINATTR in versions 6-.
 
-**See Also:** `WINPOS`
+**See Also:** [`WINPOS`](#winpos)
 
 ---
 
 ### WINGET
 **Usage:** `<WINGET window-number property>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `WINGET`, Inform `get_wind_prop`
 
@@ -2170,14 +2170,14 @@ Z-code built-in function that reads property on window-number.
 
 > **Note:** ZILF supports WINGET in versions 6-.
 
-**See Also:** `WINPUT`
+**See Also:** [`WINPUT`](#winput)
 
 ---
 
 ### WINPOS
 **Usage:** `<WINPOS window-number row column>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `WINPOS`, Inform `move_window`
 
@@ -2185,14 +2185,14 @@ Z-code built-in function that moves window-number to position row column (pixels
 
 > **Note:** ZILF supports WINPOS in versions 6-.
 
-**See Also:** `WINATTR`, `WINSIZE`
+**See Also:** [`WINATTR`](#winattr), [`WINSIZE`](#winsize)
 
 ---
 
 ### WINPUT
 **Usage:** `<WINPUT window-number property value>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `WINPUT`, Inform `put_wind_prop`
 
@@ -2200,14 +2200,14 @@ Z-code built-in function that writes value to property window-number.
 
 > **Note:** ZILF supports WINPUT in versions 6-.
 
-**See Also:** `WINGET`
+**See Also:** [`WINGET`](#winget)
 
 ---
 
 ### WINSIZE
 **Usage:** `<WINSIZE window-number height width>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `WINSIZE`, Inform `window_size`
 
@@ -2215,14 +2215,14 @@ Z-code built-in function that changes window-number size.
 
 > **Note:** ZILF supports WINSIZE in versions 6-.
 
-**See Also:** `WINPOS`
+**See Also:** [`WINPOS`](#winpos)
 
 ---
 
 ### XPUSH
 **Usage:** `<XPUSH value stack>`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Assembly Syntax:** ZAPF `XPUSH`, Inform `push_stack`
 
@@ -2230,14 +2230,14 @@ Z-code built-in function that pushes value on the stack.
 
 > **Note:** ZILF supports XPUSH in versions 6-.
 
-**See Also:** `POP`
+**See Also:** [`POP`](#pop)
 
 ---
 
 ### ZWSTR
 **Usage:** `<ZWSTR src-table length offset dest-table>`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Assembly Syntax:** ZAPF `ZWSTR`, Inform `encode_text`
 
@@ -2245,6 +2245,6 @@ Z-code built-in function that encodes length characters starting at offset from 
 
 > **Note:** ZILF supports ZWSTR in versions 5-.
 
-**See Also:** `PRINTB`, `READ`
+**See Also:** [`PRINTB`](#printb), [`READ`](#read)
 
 ---

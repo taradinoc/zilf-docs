@@ -34,7 +34,7 @@ Bytes 44-45 (Ver 5-, R): Default background color (byte 44) and default foregrou
 ### HdrCRCNT
 **Usage:** `CRCNT`
 
-**Z-Machine Version:** 5 only
+**Z-Machine Version:** Version 5 only
 
 **Header Offset:** `48-49` | **Access Mode:** `R/W`
 
@@ -69,13 +69,13 @@ Bytes 4-5 (Ver 1-, R): Base of high memory (byte address).
 ### HdrEXTAB
 **Usage:** `EXTAB`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Header Offset:** `54-55` | **Access Mode:** `R`
 
 Bytes 54-55 (Ver 5-, R): Header extension table byte address.
 
-**See Also:** `LOWCORE`
+**See Also:** [`LOWCORE`](./z-code-built-ins.md#lowcore)
 
 ---
 
@@ -88,7 +88,7 @@ Bytes 54-55 (Ver 5-, R): Header extension table byte address.
 
 Bytes 16-17 (Flags 2, R/W): Bit 0 transcripting (V1-, R/W), Bit 1 force monospace (V3-, R/W), Bit 2 redraw request (V6-, R/W), Bit 3 pictures (V5-, R), Bit 4 UNDO (V5-, R; V3 Lurking Horror sound), Bit 5 mouse (V5-, R), Bit 6 colors (V5-, R), Bit 7 sound (V5-, R), Bit 8 menu (V6, R).
 
-**See Also:** `LOWCORE`
+**See Also:** [`LOWCORE`](./z-code-built-ins.md#lowcore)
 
 ---
 
@@ -174,7 +174,7 @@ Bytes 30-31 (Ver 4-, R): Interpreter number and version word.
 
 **Alternative Usage:** `FOFF`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Header Offset:** `40-41` | **Access Mode:** `R`
 
@@ -231,7 +231,7 @@ Bytes 14-15 (Ver 1-, R): Base of static memory (byte address).
 
 **Alternative Usage:** `SOFF`
 
-**Z-Machine Version:** 5+
+**Z-Machine Version:** Versions 5+
 
 **Header Offset:** `42-43` | **Access Mode:** `R`
 
@@ -303,7 +303,7 @@ Bytes 22-23 (Ver 3-, R): Serial number DD-part.
 
 Bytes 18-19 (Ver 3-, R): Serial number YY-part (start of 6-byte ASCII serial number).
 
-**See Also:** `LOWCORE-TABLE`
+**See Also:** [`LOWCORE-TABLE`](./z-code-built-ins.md#lowcore-table)
 
 ---
 
@@ -332,7 +332,7 @@ Bytes 46-47 (Ver 5-, R): Byte address of terminating characters table.
 ### HdrTWID
 **Usage:** `TWID`
 
-**Z-Machine Version:** 6+
+**Z-Machine Version:** Versions 6+
 
 **Header Offset:** `48-49` | **Access Mode:** `R`
 
@@ -373,7 +373,7 @@ Bytes 36-37 (Ver 5-, R): Screen height in units.
 
 Bytes 2-3 (Ver 1-, R): Release number word (traditionally 11 bits masked with *3777* in Infocom games).
 
-**See Also:** `LOWCORE`
+**See Also:** [`LOWCORE`](./z-code-built-ins.md#lowcore)
 
 ---
 
@@ -386,7 +386,7 @@ Bytes 2-3 (Ver 1-, R): Release number word (traditionally 11 bits masked with *3
 
 Bytes 0-1 (Ver 1-, R): Byte 0 is the Z-machine version number; Byte 1 is Flags 1 (V1-3: status line type, split disc, Tandy bit, status line unavailable, screen-splitting, proportional font; V4+: colors, pictures, bold, italic, monospace, sound, timed input).
 
-**See Also:** `LOWCORE`
+**See Also:** [`LOWCORE`](./z-code-built-ins.md#lowcore)
 
 ---
 

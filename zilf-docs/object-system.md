@@ -44,7 +44,7 @@ ZIL library function that creates an object with the internal objectname, name. 
 
 > **Note:** See Learning ZIL, Steve E. Meretzky and ZIL Course, Marc S. Blank for more on properties, flagbits and how to write and design games.
 
-**See Also:** `ArgMOBJDESC`, `ArgMOBJDESCQ`, `LocGenericObjects`, `LocGlobalObjects`, `LocLocalGlobals`, `LocROOMS`, `ORDER-OBJECTS?`, `ORDER-TREE?`, `PRINTD`, `ROOM`
+**See Also:** [`ArgMOBJDESC`](#argmobjdesc), [`ArgMOBJDESCQ`](#argmobjdescq), [`LocGenericObjects`](#locgenericobjects), [`LocGlobalObjects`](#locglobalobjects), [`LocLocalGlobals`](#loclocalglobals), [`LocROOMS`](#locrooms), [`ORDER-OBJECTS?`](./core-functions.md#order-objects), [`ORDER-TREE?`](./core-functions.md#order-tree), [`PRINTD`](./z-code-built-ins.md#printd), [`ROOM`](#room)
 
 ---
 
@@ -92,7 +92,7 @@ ZIL library function that creates a room-object with the internal objectname, na
 >
 > See Learning ZIL, Steve E. Meretzky and ZIL Course, Marc S. Blank for more on properties, flagbits and how to write and design games.
 
-**See Also:** `ArgMBEG`, `ArgMEND`, `ArgMENTER`, `ArgMLOOK`, `OBJECT`, `ORDER-OBJECTS?`, `ORDER-TREE?`, `PRINTD`, `PROPDEF`
+**See Also:** [`ArgMBEG`](#argmbeg), [`ArgMEND`](#argmend), [`ArgMENTER`](#argmenter), [`ArgMLOOK`](#argmlook), [`OBJECT`](#object), [`ORDER-OBJECTS?`](./core-functions.md#order-objects), [`ORDER-TREE?`](./core-functions.md#order-tree), [`PRINTD`](./z-code-built-ins.md#printd), [`PROPDEF`](./core-functions.md#propdef)
 
 ---
 
@@ -103,7 +103,7 @@ ZIL library function that creates a room-object with the internal objectname, na
 
 Action routine associated with an OBJECT or ROOM.
 
-**See Also:** `ArgMBEG`, `ArgMEND`, `ArgMENTER`, `ArgMLOOK`
+**See Also:** [`ArgMBEG`](#argmbeg), [`ArgMEND`](#argmend), [`ArgMENTER`](#argmenter), [`ArgMLOOK`](#argmlook)
 
 ---
 
@@ -147,7 +147,7 @@ A short string used to name the object in game output.
 
 Routine that handles custom description printing for an OBJECT.
 
-**See Also:** `ArgMOBJDESC`, `ArgMOBJDESCQ`
+**See Also:** [`ArgMOBJDESC`](#argmobjdesc), [`ArgMOBJDESCQ`](#argmobjdescq)
 
 ---
 
@@ -177,7 +177,7 @@ Function room exit: (dir PER routine-name).
 
 List of LOCAL-GLOBALS objects accessible from a ROOM.
 
-**See Also:** `LocLocalGlobals`
+**See Also:** [`LocLocalGlobals`](#loclocalglobals)
 
 ---
 
@@ -188,7 +188,7 @@ List of LOCAL-GLOBALS objects accessible from a ROOM.
 
 Initial location (parent object or room) of an OBJECT or ROOM.
 
-**See Also:** `SpecialLocations`
+**See Also:** [`SpecialLocations`](#special-object-locations)
 
 ---
 
@@ -333,7 +333,7 @@ Flag indicating that an object can be picked up by the player.
 
 Special parent location for abstract or conceptual objects rather than physical items (for example, the murder or the new will in Infocom's Deadline).
 
-**See Also:** `OBJECT`
+**See Also:** [`OBJECT`](#object)
 
 ---
 
@@ -342,7 +342,7 @@ Special parent location for abstract or conceptual objects rather than physical 
 
 Special parent location for objects that the player can refer to from anywhere in the game.
 
-**See Also:** `OBJECT`
+**See Also:** [`OBJECT`](#object)
 
 ---
 
@@ -351,7 +351,7 @@ Special parent location for objects that the player can refer to from anywhere i
 
 Special parent location for objects (such as doors or scenery shared across rooms) that are in scope only in ROOMs listing them in their (GLOBAL ...) property. Recognized by ORDER-OBJECTS? for ROOMS-AND-LGS-FIRST.
 
-**See Also:** `OBJECT`, `PropGlobal`
+**See Also:** [`OBJECT`](#object), [`PropGlobal`](#propglobal)
 
 ---
 
@@ -360,7 +360,7 @@ Special parent location for objects (such as doors or scenery shared across room
 
 Special parent container object holding all ROOM objects via (IN ROOMS) or (LOC ROOMS). Also recognized by ORDER-OBJECTS? to identify rooms.
 
-**See Also:** `OBJECT`
+**See Also:** [`OBJECT`](#object)
 
 ---
 
@@ -372,7 +372,7 @@ Special parent container object holding all ROOM objects via (IN ROOMS) or (LOC 
 
 Room ACTION argument (RARG) passed before any object or verb action routines execute during a turn.
 
-**See Also:** `PropAction`, `ROOM`
+**See Also:** [`PropAction`](#propaction), [`ROOM`](#room)
 
 ---
 
@@ -381,7 +381,7 @@ Room ACTION argument (RARG) passed before any object or verb action routines exe
 
 Room ACTION argument (RARG) passed after object and verb action routines complete during a turn.
 
-**See Also:** `PropAction`, `ROOM`
+**See Also:** [`PropAction`](#propaction), [`ROOM`](#room)
 
 ---
 
@@ -390,7 +390,7 @@ Room ACTION argument (RARG) passed after object and verb action routines complet
 
 Room ACTION argument (RARG) passed when the player enters a ROOM, before its room description is printed.
 
-**See Also:** `PropAction`, `ROOM`
+**See Also:** [`PropAction`](#propaction), [`ROOM`](#room)
 
 ---
 
@@ -399,7 +399,7 @@ Room ACTION argument (RARG) passed when the player enters a ROOM, before its roo
 
 Room ACTION argument (RARG) passed when the player executes LOOK to print a custom room description.
 
-**See Also:** `PropAction`, `ROOM`
+**See Also:** [`PropAction`](#propaction), [`ROOM`](#room)
 
 ---
 
@@ -408,7 +408,7 @@ Room ACTION argument (RARG) passed when the player executes LOOK to print a cust
 
 DESCFCN routine argument instructing the routine to print the object's custom description.
 
-**See Also:** `OBJECT`, `PropDescfcn`
+**See Also:** [`OBJECT`](#object), [`PropDescfcn`](#propdescfcn)
 
 ---
 
@@ -417,6 +417,6 @@ DESCFCN routine argument instructing the routine to print the object's custom de
 
 DESCFCN routine argument querying whether the object uses a custom description; returning FALSE falls back to standard FDESC/LDESC output.
 
-**See Also:** `OBJECT`, `PropDescfcn`
+**See Also:** [`OBJECT`](#object), [`PropDescfcn`](#propdescfcn)
 
 ---

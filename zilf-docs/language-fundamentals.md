@@ -16,7 +16,7 @@ Stack-lived control-flow frame created automatically by PROG and REPEAT, or expl
 
 > **Note:** Passed to AGAIN and RETURN to target a specific enclosing block; remains valid (LEGAL? returns T) only while its block is active on the stack.
 
-**See Also:** `LEGAL?`
+**See Also:** [`LEGAL?`](./core-functions.md#legal)
 
 ---
 
@@ -76,7 +76,7 @@ Stack-lived variable-binding frame captured via the "BIND" parameter token in a 
 
 > **Note:** Accepted as an optional argument by EVAL, LVAL, SET, ASSIGNED?, BOUND?, UNASSIGN, and VALUE; validity is tested with LEGAL?.
 
-**See Also:** `LEGAL?`
+**See Also:** [`LEGAL?`](./core-functions.md#legal)
 
 ---
 
@@ -143,7 +143,7 @@ Applicable type created by OFFSET that pairs a 1-based structure index with a DE
 
 > **Note:** Inspect or modify an OFFSET's declaration with GET-DECL and PUT-DECL; retrieve its index with INDEX.
 
-**See Also:** `OFFSET`
+**See Also:** [`OFFSET`](./core-functions.md#offset)
 
 ---
 
@@ -189,7 +189,7 @@ Stack-allocated vector type in MDL used for variable-length argument lists ("TUP
 
 > **Note:** In MDL, a TUPLE is only valid while its creating function frame is active on the stack (checked with LEGAL?).
 
-**See Also:** `LEGAL?`
+**See Also:** [`LEGAL?`](./core-functions.md#legal)
 
 ---
 
