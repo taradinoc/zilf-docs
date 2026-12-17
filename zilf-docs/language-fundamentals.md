@@ -16,6 +16,8 @@ Stack-lived control-flow frame created automatically by PROG and REPEAT, or expl
 
 > **Note:** Passed to AGAIN and RETURN to target a specific enclosing block; remains valid (LEGAL? returns T) only while its block is active on the stack.
 
+**See Also:** `LEGAL?`
+
 ---
 
 ### TypeADECL
@@ -73,6 +75,8 @@ Structured type representing a type/structure declaration pattern (e.g., #DECL (
 Stack-lived variable-binding frame captured via the "BIND" parameter token in a FUNCTION, allowing dynamic lookup and mutation of LVALs in a caller's scope.
 
 > **Note:** Accepted as an optional argument by EVAL, LVAL, SET, ASSIGNED?, BOUND?, UNASSIGN, and VALUE; validity is tested with LEGAL?.
+
+**See Also:** `LEGAL?`
 
 ---
 
@@ -139,6 +143,8 @@ Applicable type created by OFFSET that pairs a 1-based structure index with a DE
 
 > **Note:** Inspect or modify an OFFSET's declaration with GET-DECL and PUT-DECL; retrieve its index with INDEX.
 
+**See Also:** `OFFSET`
+
 ---
 
 ### TypeSEGMENT
@@ -182,6 +188,8 @@ ZIL-specific primitive type representing a zero-based contiguous byte or word ar
 Stack-allocated vector type in MDL used for variable-length argument lists ("TUPLE" in FUNCTION/DEFINE) and intermediate results in MAPF/MAPR. ZILF treats TUPLE as an alias for VECTOR.
 
 > **Note:** In MDL, a TUPLE is only valid while its creating function frame is active on the stack (checked with LEGAL?).
+
+**See Also:** `LEGAL?`
 
 ---
 

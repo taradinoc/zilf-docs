@@ -5,6 +5,7 @@
 # Script usage: python ontology-conversion.py
 # Questions: Please join the ZILF Community Discord server if there are questions about the docs.
 
+import re
 from pathlib import Path
 from rdflib import Graph, Namespace, SKOS
 
@@ -28,7 +29,7 @@ def load_ontology():
 def get_literal(graph, subject, predicate):
     """Helper to get a single literal value as string."""
     val = graph.value(subject, predicate)
-    return str(val) if val else None
+    return str(val) if val is not None else None
 
 
 def get_literals(graph, subject, predicate):
@@ -36,28 +37,114 @@ def get_literals(graph, subject, predicate):
     return sorted(str(v) for v in graph.objects(subject, predicate))
 
 
-def format_zil_code(code_str):
-    """Wraps ZIL code in a markdown block."""
-    if not code_str:
+def get_local_name(uri):
+    """Extracts the local name from a ZILF URI."""
+    return str(uri).split("/")[-1]
+
+
+def get_related_names(graph, subject, predicate):
+    """Returns sorted local names for object-property targets."""
+    return sorted({get_local_name(obj) for obj in graph.objects(subject, predicate)})
+
+
+def format_example(example_str):
+    """Formats ZIL examples, rendering embedded Markdown tables outside ```zil fences."""
+    if not example_str:
         return ""
-    return f"```zil\n{code_str}\n```"
+
+    raw_lines = example_str.splitlines()
+    blocks = []
+    current_lines = []
+    current_is_table = None
+
+    for line in raw_lines:
+        is_table_line = line.lstrip().startswith("|")
+        if current_is_table is None:
+            current_is_table = is_table_line
+            current_lines.append(line)
+        elif is_table_line == current_is_table:
+            current_lines.append(line)
+        else:
+            blocks.append((current_is_table, current_lines))
+            current_is_table = is_table_line
+            current_lines = [line]
+
+    if current_lines:
+        blocks.append((current_is_table, current_lines))
+
+    rendered = []
+    for is_table, block_lines in blocks:
+        while block_lines and not block_lines[0].strip():
+            block_lines.pop(0)
+        while block_lines and not block_lines[-1].strip():
+            block_lines.pop()
+        if not block_lines:
+            continue
+
+        segment = "\n".join(block_lines)
+        if is_table:
+            rendered.append(segment)
+        else:
+            rendered.append(f"```zil\n{segment}\n```")
+
+    return "\n\n".join(rendered)
 
 
 def format_inline_usage(usage_str):
-    """Formats single or multi-line usage strings safely for inline backticks."""
+    """Formats single or multi-line usage strings safely for inline backticks.
+
+    Preserves wrapped single signatures (such as SYNTAX) as one inline span,
+    while separating distinct multi-line syntaxes with ' | ' and trimming
+    trailing commas.
+    """
     lines = [line.strip() for line in usage_str.splitlines() if line.strip()]
-    return " | ".join(f"`{line}`" for line in lines)
+    if not lines:
+        return ""
+    if len(lines) == 1:
+        return f"`{lines[0].rstrip(',')}`"
+
+    # Detect a single wrapped <...> signature across multiple lines
+    if lines[0].startswith("<") and ">" not in lines[0]:
+        collapsed = " ".join(lines)
+        return f"`{collapsed}`"
+
+    # Otherwise treat each line as a distinct syntax variant
+    cleaned = [line.rstrip(",").strip() for line in lines]
+    return " | ".join(f"`{line}`" for line in cleaned if line)
 
 
 def format_blockquote(prefix, text):
     """Formats single or multi-line notes as a valid Markdown blockquote."""
-    raw_lines = text.splitlines()
+    if not text:
+        return ""
+    cleaned = text.strip()
+    if "Note:" in prefix:
+        cleaned = re.sub(r"^Note:\s*", "", cleaned, flags=re.IGNORECASE)
+    raw_lines = cleaned.splitlines()
     if not raw_lines:
         return ""
     formatted = [f"> {prefix} {raw_lines[0]}"]
     for line in raw_lines[1:]:
         formatted.append(f"> {line}" if line.strip() else ">")
     return "\n".join(formatted)
+
+
+def format_zmachine_version(g, subj):
+    """Builds a human-readable Z-machine version string from ontology properties."""
+    version_range = get_literal(g, subj, ZILF.zMachineVersionRange)
+    if version_range:
+        return version_range
+
+    min_v = get_literal(g, subj, ZILF.minZMachineVersion)
+    max_v = get_literal(g, subj, ZILF.maxZMachineVersion)
+
+    if min_v and max_v:
+        return f"Version {min_v}" if min_v == max_v else f"Versions {min_v}-{max_v}"
+    if min_v:
+        return "All versions (1+)" if min_v == "1" else f"Versions {min_v}+"
+    if max_v:
+        return f"Up to Version {max_v}"
+    return None
 
 
 def write_file(filename, content):
@@ -72,19 +159,28 @@ def get_sorted_children(g, parent, exclude=None):
     """Returns sorted subjects with skos:broader pointing to parent, excluding sub-containers."""
     exclude_set = set(exclude) if exclude else set()
     subjects = [s for s in g.subjects(SKOS.broader, parent) if s not in exclude_set]
-    subjects.sort(key=lambda s: s.split("/")[-1])
+    subjects.sort(key=get_local_name)
     return subjects
 
 
 def append_concept_documentation(g, subj, lines):
-    """Helper to append standard documentation fields to the line list."""
-    name = subj.split("/")[-1]
+    """Helper to append standard and extended OWL/SKOS documentation fields."""
+    name = get_local_name(subj)
     usage = get_literal(g, subj, SKOS.prefLabel)
     alt_usages = get_literals(g, subj, SKOS.altLabel)
 
     definition = get_literal(g, subj, SKOS.definition)
     note = get_literal(g, subj, SKOS.editorialNote)
     history = get_literal(g, subj, SKOS.historyNote)
+
+    version_str = format_zmachine_version(g, subj)
+    header_offset = get_literal(g, subj, ZILF.headerOffset)
+    access_mode = get_literal(g, subj, ZILF.accessMode)
+    zapf_syntax = get_literal(g, subj, ZILF.zapfSyntax)
+    inform_syntax = get_literal(g, subj, ZILF.informSyntax)
+    zilf_ignored = get_literal(g, subj, ZILF.zilfIgnored)
+    aliases = get_related_names(g, subj, ZILF.aliasOf)
+    related = [r for r in get_related_names(g, subj, SKOS.related) if r not in aliases]
 
     lines.append(f"\n### {name}")
 
@@ -97,12 +193,56 @@ def append_concept_documentation(g, subj, lines):
         formatted_alts = " | ".join(format_inline_usage(a) for a in alt_usages)
         lines.append(f"**Alternative Usage:** {formatted_alts}\n")
 
+    # Structured Metadata
+    if version_str:
+        lines.append(f"**Z-Machine Version:** {version_str}\n")
+
+    if header_offset or access_mode:
+        hdr_parts = []
+        if header_offset:
+            hdr_parts.append(f"**Header Offset:** `{header_offset}`")
+        if access_mode:
+            hdr_parts.append(f"**Access Mode:** `{access_mode}`")
+        lines.append(" | ".join(hdr_parts) + "\n")
+
+    if zapf_syntax or inform_syntax:
+        asm_parts = []
+        if zapf_syntax:
+            asm_parts.append(f"ZAPF `{zapf_syntax}`")
+        if inform_syntax:
+            asm_parts.append(f"Inform `{inform_syntax}`")
+        lines.append(f"**Assembly Syntax:** {', '.join(asm_parts)}\n")
+
+    if zilf_ignored and zilf_ignored.lower() == "true":
+        lines.append(
+            "**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)\n"
+        )
+
+    if aliases:
+        alias_list = ", ".join(f"`{a}`" for a in aliases)
+        lines.append(f"**Alias of:** {alias_list}\n")
+
     if definition:
         lines.append(f"{definition}\n")
+
     if note:
         lines.append(f"{format_blockquote('**Note:**', note)}\n")
+
+    # Avoid duplicating historyNote when it only repeats ZAPF/Inform syntax already rendered above
     if history:
-        lines.append(f"**History:** {history}\n")
+        is_redundant_asm = (
+            (zapf_syntax or inform_syntax)
+            and re.fullmatch(
+                r"Zapf syntax:\s*[^,]+,\s*Inform syntax:\s*.+", history.strip()
+            )
+        )
+        if not is_redundant_asm:
+            lines.append(f"**History:** {history}\n")
+
+    if related:
+        related_list = ", ".join(f"`{r}`" for r in related)
+        lines.append(f"**See Also:** {related_list}\n")
+
     lines.append("---")
 
 
@@ -119,7 +259,7 @@ Welcome to the ZILF Reference Guide. Select a concept below to view detailed doc
 | **[Core Functions](./core-functions.md)** | Fundamental MDL built-in functions and ZIL library functions (`EVAL`, `ROUTINE`, `DEFSTRUCT`). |
 | **[Z-Code Built-ins](./z-code-built-ins.md)** | Z-machine instructions used inside `ROUTINE` (`POP`, `TELL`, `DO`). |
 | **[Object System](./object-system.md)** | Entities (`OBJECT`, `ROOM`), properties (`DESC`, `SYNONYM`), state flags (`LIGHTBIT`, `OPENBIT`, `TAKEBIT`), special locations, and action arguments. |
-| **[Parser System](./parser-system.md)** | Directives for vocabulary/syntax (`VOC`, `SYNTAX`, `SYNONYM`), search flags (`HAVE`, `TAKE`), part-of-speech constants (`P1?*`, `PS?*`), and Appendix D internal parser tables. |
+| **[Parser System](./parser-system.md)** | Directives for vocabulary/syntax (`VOC`, `SYNTAX`, `SYNONYM`), search flags (`HAVE`, `TAKE`), part-of-speech constants (`P1?*`, `PS?*`), Version 6 new-parser parts of speech & word flags, and Appendix D internal parser tables. |
 | **[Z-Machine OP-Codes](./z-machine-opcodes.md)** | Appendix A: Low-level Z-machine opcodes without direct ZIL equivalents (`CALL`, `ICALL`, `JUMP`). |
 | **[Z-Machine Header Fields](./header-fields.md)** | Appendix B: Ordinary and extended Z-machine header `field-spec` symbols for `LOWCORE` and `LOWCORE-TABLE`. |
 | **[Reserved Symbols](./reserved-symbols.md)** | Appendix C: Compiler-reserved constants, globals, locals, and flags (`REDEFINE`, `NEW-PARSER?`, `DO-FUNNY-RETURNS?`). |
@@ -130,9 +270,9 @@ Welcome to the ZILF Reference Guide. Select a concept below to view detailed doc
 For practical implementation patterns, consult the cookbook:
 * **[View the Cookbook](./cookbook.md)** – A collection of code examples extracted directly from the ZILF ontology.
 
-Copyright (C) 2026 ZILF Contributors. Permission is granted to copy, distribute and/or modify this document under 
-the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software 
-Foundation; with no Invariant Sections, no Front- Cover Texts, and no Back-Cover Texts. A copy of the license is 
+Copyright (C) 2026 ZILF Contributors. Permission is granted to copy, distribute and/or modify this document under
+the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software
+Foundation; with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. A copy of the license is
 included in the section entitled "GNU Free Documentation License".
 """
     write_file("index.md", content)
@@ -249,14 +389,22 @@ def generate_object_system(g):
 
 
 def generate_parser_system(g):
-    """Generates parser-system.md including SyntaxFlags, PartOfSpeechConstants, and Appendix D ParserTables."""
+    """Generates parser-system.md including SyntaxFlags, PartOfSpeechConstants,
+    Version 6 New Parser Parts of Speech & Word Flags, and Appendix D ParserTables.
+    """
     lines = ["[← Back to Main Index](./index.md)", "", "# Parser System", "---"]
 
     # 1. Parser Directives (ADD-WORD, BUZZ, DIRECTIONS, SYNONYM, SYNTAX, VOC, etc.)
     for c in get_sorted_children(
         g,
         ZILF.ParserSystem,
-        exclude=[ZILF.SyntaxFlags, ZILF.PartOfSpeechConstants, ZILF.ParserTables],
+        exclude=[
+            ZILF.SyntaxFlags,
+            ZILF.PartOfSpeechConstants,
+            ZILF.NewParserPartsOfSpeech,
+            ZILF.NewParserWordFlags,
+            ZILF.ParserTables,
+        ],
     ):
         append_concept_documentation(g, c, lines)
 
@@ -280,7 +428,27 @@ def generate_parser_system(g):
         for pc in pos_consts:
             append_concept_documentation(g, pc, lines)
 
-    # 4. Appendix D: Internal Parser Tables & New Parser
+    # 4. Version 6 New Parser Parts of Speech
+    np_pos = get_sorted_children(g, ZILF.NewParserPartsOfSpeech)
+    if np_pos:
+        lines.append("\n## Version 6 New Parser Parts of Speech")
+        np_pos_def = get_literal(g, ZILF.NewParserPartsOfSpeech, SKOS.definition)
+        if np_pos_def:
+            lines.append(f"*{np_pos_def}*")
+        for pos in np_pos:
+            append_concept_documentation(g, pos, lines)
+
+    # 5. Version 6 New Parser Word Flags
+    np_wflags = get_sorted_children(g, ZILF.NewParserWordFlags)
+    if np_wflags:
+        lines.append("\n## Version 6 New Parser Word Flags")
+        np_wf_def = get_literal(g, ZILF.NewParserWordFlags, SKOS.definition)
+        if np_wf_def:
+            lines.append(f"*{np_wf_def}*")
+        for wf in np_wflags:
+            append_concept_documentation(g, wf, lines)
+
+    # 6. Appendix D: Internal Parser Tables & New Parser
     parser_tables = get_sorted_children(g, ZILF.ParserTables)
     if parser_tables:
         lines.append("\n## Appendix D: Internal Parser Tables & New Parser")
@@ -370,10 +538,12 @@ def generate_cookbook(g):
     fundamentals_subjects = list(g.subjects(SKOS.broader, ZILF.DataTypes))
     fundamentals_subjects.extend(g.subjects(SKOS.broader, ZILF.LexicalAndEvaluationRules))
 
-    # Collect Parser System subjects (including SyntaxFlags, PartOfSpeechConstants, and ParserTables)
+    # Collect Parser System subjects (including all Version 6 sub-containers & Appendix D)
     parser_subjects = list(g.subjects(SKOS.broader, ZILF.ParserSystem))
     parser_subjects.extend(g.subjects(SKOS.broader, ZILF.SyntaxFlags))
     parser_subjects.extend(g.subjects(SKOS.broader, ZILF.PartOfSpeechConstants))
+    parser_subjects.extend(g.subjects(SKOS.broader, ZILF.NewParserPartsOfSpeech))
+    parser_subjects.extend(g.subjects(SKOS.broader, ZILF.NewParserWordFlags))
     parser_subjects.extend(g.subjects(SKOS.broader, ZILF.ParserTables))
 
     # Collect Object System subjects (Entities, Properties, Flags, SpecialLocations, ActionArguments)
@@ -405,17 +575,17 @@ def generate_cookbook(g):
 
         if subjects_with_examples:
             lines.append(f"\n## {cat_name}")
-            subjects_with_examples.sort(key=lambda s: s.split("/")[-1])
+            subjects_with_examples.sort(key=get_local_name)
 
             for subj in subjects_with_examples:
                 processed_subjects.add(subj)
-                name = subj.split("/")[-1]
+                name = get_local_name(subj)
                 examples = get_literals(g, subj, SKOS.example)
 
                 if examples:
                     lines.append(f"\n### {name}")
                     for ex in examples:
-                        lines.append(format_zil_code(ex))
+                        lines.append(format_example(ex))
                     lines.append("")
 
     all_example_subjects = set(g.subjects(SKOS.example, None))
@@ -423,14 +593,14 @@ def generate_cookbook(g):
 
     if uncategorized:
         lines.append("\n## Uncategorized Examples")
-        uncategorized.sort(key=lambda s: s.split("/")[-1])
+        uncategorized.sort(key=get_local_name)
         for subj in uncategorized:
-            name = subj.split("/")[-1]
+            name = get_local_name(subj)
             examples = get_literals(g, subj, SKOS.example)
             if examples:
                 lines.append(f"\n### {name}")
                 for ex in examples:
-                    lines.append(format_zil_code(ex))
+                    lines.append(format_example(ex))
                 lines.append("")
 
     write_file("cookbook.md", "\n".join(lines))

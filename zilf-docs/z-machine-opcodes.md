@@ -11,9 +11,11 @@ Z-machine opcodes without direct ZIL function equivalents, used internally by th
 
 **Alternative Usage:** `call_vs`
 
-Calls routine with 0 to 3 arguments and stores the resulting return value (the only call instruction in Version 3). Calling address 0 does nothing and returns false.
+**Z-Machine Version:** 3+ (call_vs)
 
-**History:** Zapf syntax: CALL, Inform syntax: call_vs
+**Assembly Syntax:** ZAPF `CALL`, Inform `call_vs`
+
+Calls routine with 0 to 3 arguments and stores the resulting return value (the only call instruction in Version 3). Calling address 0 does nothing and returns false.
 
 ---
 
@@ -22,9 +24,11 @@ Calls routine with 0 to 3 arguments and stores the resulting return value (the o
 
 **Alternative Usage:** `call_1s`
 
-Executes routine() and stores resulting return value.
+**Z-Machine Version:** 4+ (call_1s)
 
-**History:** Zapf syntax: CALL1, Inform syntax: call_1s
+**Assembly Syntax:** ZAPF `CALL1`, Inform `call_1s`
+
+Executes routine() and stores resulting return value.
 
 ---
 
@@ -33,9 +37,11 @@ Executes routine() and stores resulting return value.
 
 **Alternative Usage:** `call_2s`
 
-Executes routine(arg1) and stores resulting return value.
+**Z-Machine Version:** 4+ (call_2s)
 
-**History:** Zapf syntax: CALL2, Inform syntax: call_2s
+**Assembly Syntax:** ZAPF `CALL2`, Inform `call_2s`
+
+Executes routine(arg1) and stores resulting return value.
 
 ---
 
@@ -44,9 +50,11 @@ Executes routine(arg1) and stores resulting return value.
 
 **Alternative Usage:** `call_vn`
 
-Like CALL, calls routine with 0 to 3 arguments and discards the result.
+**Z-Machine Version:** 5+ (call_vn)
 
-**History:** Zapf syntax: ICALL, Inform syntax: call_vn
+**Assembly Syntax:** ZAPF `ICALL`, Inform `call_vn`
+
+Like CALL, calls routine with 0 to 3 arguments and discards the result.
 
 ---
 
@@ -55,9 +63,11 @@ Like CALL, calls routine with 0 to 3 arguments and discards the result.
 
 **Alternative Usage:** `call_1n`
 
-Executes routine() and discards the result.
+**Z-Machine Version:** 5+ (call_1n)
 
-**History:** Zapf syntax: ICALL1, Inform syntax: call_1n
+**Assembly Syntax:** ZAPF `ICALL1`, Inform `call_1n`
+
+Executes routine() and discards the result.
 
 ---
 
@@ -66,9 +76,11 @@ Executes routine() and discards the result.
 
 **Alternative Usage:** `call_2n`
 
-Executes routine(arg1) and discards the result.
+**Z-Machine Version:** 5+ (call_2n)
 
-**History:** Zapf syntax: ICALL2, Inform syntax: call_2n
+**Assembly Syntax:** ZAPF `ICALL2`, Inform `call_2n`
+
+Executes routine(arg1) and discards the result.
 
 ---
 
@@ -77,9 +89,11 @@ Executes routine(arg1) and discards the result.
 
 **Alternative Usage:** `call_vn2`
 
-Calls routine with a variable number (0 to 7) of arguments using an extra operand-type byte, discarding the result.
+**Z-Machine Version:** 5+ (call_vn2)
 
-**History:** Zapf syntax: IXCALL, Inform syntax: call_vn2
+**Assembly Syntax:** ZAPF `IXCALL`, Inform `call_vn2`
+
+Calls routine with a variable number (0 to 7) of arguments using an extra operand-type byte, discarding the result.
 
 ---
 
@@ -88,9 +102,11 @@ Calls routine with a variable number (0 to 7) of arguments using an extra operan
 
 **Alternative Usage:** `jump`
 
-Unconditional jump to a given label using a 2-byte signed offset applied to the program counter.
+**Z-Machine Version:** 1+ (jump)
 
-**History:** Zapf syntax: JUMP, Inform syntax: jump
+**Assembly Syntax:** ZAPF `JUMP`, Inform `jump`
+
+Unconditional jump to a given label using a 2-byte signed offset applied to the program counter.
 
 ---
 
@@ -99,9 +115,11 @@ Unconditional jump to a given label using a 2-byte signed offset applied to the 
 
 **Alternative Usage:** `nop`
 
-No-operation instruction (never emitted in Infocom story files; likely originally intended as a breakpoint).
+**Z-Machine Version:** 1+ (nop)
 
-**History:** Zapf syntax: NOOP, Inform syntax: nop
+**Assembly Syntax:** ZAPF `NOOP`, Inform `nop`
+
+No-operation instruction (never emitted in Infocom story files; likely originally intended as a breakpoint).
 
 ---
 
@@ -110,8 +128,10 @@ No-operation instruction (never emitted in Infocom story files; likely originall
 
 **Alternative Usage:** `call_vs2`
 
-Like IXCALL, calls routine with 0 to 7 arguments and stores the resulting return value.
+**Z-Machine Version:** 4+ (call_vs2)
 
-**History:** Zapf syntax: XCALL, Inform syntax: call_vs2
+**Assembly Syntax:** ZAPF `XCALL`, Inform `call_vs2`
+
+Like IXCALL, calls routine with 0 to 7 arguments and stores the resulting return value.
 
 ---

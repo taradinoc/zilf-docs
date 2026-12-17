@@ -357,7 +357,7 @@ zyxwvutsrqponmlkjihgfedcba
 ```zil
 <COMPILATION-FLAG MYFLAG>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  T
-<COMPILATION-FLAG “MYFLAG” 123>
+<COMPILATION-FLAG "MYFLAG" 123>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  123
 ```
 
@@ -366,7 +366,7 @@ zyxwvutsrqponmlkjihgfedcba
 ```zil
 <COMPILATION-FLAG-DEFAULT MYFLAG T>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  T
-<COMPILATION-FLAG “MYFLAG” 123>
+<COMPILATION-FLAG "MYFLAG" 123>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  123
 <COMPILATION-FLAG-DEFAULT MYFLAG T>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  123
@@ -1108,7 +1108,7 @@ BAR!-OB  ;  BAR!-OB
 ### INSERT-FILE
 ```zil
 <INSERT-FILE "rooms">  ;  Include "rooms.zil" from current directory
-<INSERT-FILE "zillib/parser">  ;  Include "parser.zil" from subdir "zilllib"
+<INSERT-FILE "zillib/parser">  ;  Include "parser.zil" from subdir "zillib"
 ```
 
 
@@ -1677,7 +1677,7 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
 <PRINTTYPE ROMAN FIX>
 <=? <PRINTTYPE ROMAN> <>>  ;  T
 #ROMAN 2020  ;  2020
-;  "Change in ROMAN doesn’t affect ROMAN2"
+;  "Change in ROMAN doesn't affect ROMAN2"
 
 #ROMAN2 2020  ;  MMXX
 <PRINTTYPE FIX ,ROMAN-PRINT>  ;  "Works on built-in too!"
@@ -1929,7 +1929,7 @@ FOO!-NEW-OBLIST  ;  "This can also be done with trailer"
 <SETG ANSWER 42>
 <RENTRY ANSWER>
 <ENDPACKAGE>
-,ANSWER  ;  42 ;”Accessible without previous USE”
+,ANSWER  ;  42 ;"Accessible without previous USE"
 ```
 
 
@@ -2127,15 +2127,19 @@ MDL/Zapf: <SETG MYVAR 42>  ;  Store 42 in global atom MYVAR
 ### TABLE
 ```zil
 <TABLE 1 2 3 4>
+```
+
 |  Element 0 WORD | Element 1 WORD | Element 2 WORD | Element 3 WORD |
 | --- | --- | --- | --- |
 | 1 | 2 | 3 | 4 |
 
+```zil
 <TABLE (BYTE LENGTH) 1 2 3 4>
+```
+
 |  Element 0 BYTE | Element 1 BYTE | Element 2 BYTE | Element 3 BYTE | Element 4 BYTE |
 | --- | --- | --- | --- |
 | 4 | 1 | 2 | 3 | 4 |
-```
 
 
 ### TELL-TOKENS
@@ -2318,7 +2322,7 @@ THEI   <THEI-PRINT>>
 <GLOBAL X 5>
 <ROUTINE GO () <TELL N .X>>
 
-;"Don’t compile with error [ZIL0204]"
+;"Don't compile with error [ZIL0204]"
 <WARN-AS-ERROR? T>
 <GLOBAL X 5>
 <ROUTINE GO () <TELL N .X>>
@@ -2563,7 +2567,7 @@ THEI   <THEI-PRINT>>
 
 ### CATCH
 ```zil
-<SETG CATCH-POINT <CATCH>>  ;  Saves the current stack fram in global variable.
+<SETG CATCH-POINT <CATCH>>  ;  Saves the current stack frame in global variable.
 ```
 
 
@@ -3487,7 +3491,7 @@ THEI   <THEI-PRINT>>
 
 ### READ
 ```zil
-; See The Inform Designer’s Manual (ch. §2.5, p. 44-46) for more details about READ.
+; See The Inform Designer's Manual (ch. §2.5, p. 44-46) for more details about READ.
 <GLOBAL READBUF <ITABLE BYTE 63>>
 <GLOBAL PARSEBUF <ITABLE BYTE 28>>
 <ROUTINE READ-TEST ("AUX" WORDS WLEN WSTART WEND)
@@ -3691,15 +3695,19 @@ MDL/Zapf: <SETG MYVAR 42>  ;  Store 42 in global atom MYVAR
 ### TABLE
 ```zil
 <TABLE 1 2 3 4>
+```
+
 |  Element 0 WORD | Element 1 WORD | Element 2 WORD | Element 3 WORD |
 | --- | --- | --- | --- |
 | 1 | 2 | 3 | 4 |
 
+```zil
 <TABLE (BYTE LENGTH) 1 2 3 4>
+```
+
 |  Element 0 BYTE | Element 1 BYTE | Element 2 BYTE | Element 3 BYTE | Element 4 BYTE |
 | --- | --- | --- | --- |
 | 4 | 1 | 2 | 3 | 4 |
-```
 
 
 ### TELL

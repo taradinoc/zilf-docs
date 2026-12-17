@@ -8,9 +8,11 @@
 
 **Alternative Usage:** `<MUL numbers ...>`
 
-MDL and Z-code built-in function that multiplies numbers.
+**Z-Machine Version:** All versions (1+)
 
-**History:** Zapf syntax: MUL, Inform syntax: mul
+**Assembly Syntax:** ZAPF `MUL`, Inform `mul`
+
+MDL and Z-code built-in function that multiplies numbers.
 
 ---
 
@@ -19,11 +21,13 @@ MDL and Z-code built-in function that multiplies numbers.
 
 **Alternative Usage:** `<ADD numbers ...>`
 
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `ADD`, Inform `add`
+
 MDL and Z-code built-in function that adds numbers.
 
-> **Note:** Note: The ZILF Reference Guide example erroneously prints 7 for <+ 2 3 4> instead of 9 (corrected in this ontology's example).
-
-**History:** Zapf syntax: ADD, Inform syntax: add
+> **Note:** The ZILF Reference Guide example erroneously prints 7 for <+ 2 3 4> instead of 9 (corrected in this ontology's example).
 
 ---
 
@@ -32,9 +36,11 @@ MDL and Z-code built-in function that adds numbers.
 
 **Alternative Usage:** `<BACK number1 number2>` | `<SUB numbers ...>`
 
-MDL and Z-code built-in function that subtracts the first number by subsequent numbers, or negates a single number.
+**Z-Machine Version:** All versions (1+)
 
-**History:** Zapf syntax: SUB, Inform syntax: sub
+**Assembly Syntax:** ZAPF `SUB`, Inform `sub`
+
+MDL and Z-code built-in function that subtracts the first number by subsequent numbers, or negates a single number.
 
 ---
 
@@ -43,27 +49,39 @@ MDL and Z-code built-in function that subtracts the first number by subsequent n
 
 **Alternative Usage:** `<ZERO? value>`
 
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `ZERO?`, Inform `jz`
+
 MDL and Z-code built-in predicate that returns true if value is 0, otherwise false.
 
-**History:** Zapf syntax: ZERO?, Inform syntax: jz
+**See Also:** `1?`, `F?`, `T?`
 
 ---
 
 ### 1?
 **Usage:** `<1? value>`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL and Z-code built-in predicate that returns true if value is 1, otherwise false.
+
+**See Also:** `0?`
 
 ---
 
 ### ==?
 **Usage:** `<==? value1 value2>`
 
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `EQUAL?`, Inform `je`
+
 MDL and Z-code predicate that returns TRUE if value1 and value2 are the same object (same pointer for structured types, same type and value for unstructured types; in Z-code, compares value1 against value2..valueN), otherwise FALSE.
 
 > **Note:** ZILF defines "the same object" more loosely than classic MDL: STRINGs are ==? if they contain the same text, and LVALs/GVALs are ==? if they refer to the same ATOM.
 
-**History:** Zapf syntax: EQUAL?, Inform syntax: je
+**See Also:** `N==?`
 
 ---
 
@@ -72,9 +90,13 @@ MDL and Z-code predicate that returns TRUE if value1 and value2 are the same obj
 
 **Alternative Usage:** `<EQUAL? value1 value2 ...>`
 
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `EQUAL?`, Inform `je`
+
 MDL and Z-code predicate that returns TRUE if value1 and value2 are of the same TYPE and structurally equal (or equal to any subsequent argument in Z-code), otherwise FALSE.
 
-**History:** Zapf syntax: EQUAL?, Inform syntax: je
+**See Also:** `G=?`, `L=?`, `N=?`
 
 ---
 
@@ -90,10 +112,14 @@ Each pattern starts with either a single ATOM (other than *) or a LIST of ATOMs 
 
 Each pattern is followed by a FORM inserted in place of the TELL token when matched. Form elements must be ATOM, FIX, STRING, FALSE, LVAL, GVAL, or an empty FORM, and the form must contain one positional LVAL placeholder for each captured parameter in order.
 
+**See Also:** `TELL`, `TELL-TOKENS`
+
 ---
 
 ### AGAIN
 **Usage:** `<AGAIN [activation]>`
+
+**Z-Machine Version:** All versions (1+)
 
 MDL built-in function (<AGAIN [activation]>) that restarts evaluation from the specified or most recent automatically created activation (PROG or REPEAT) without re-binding arguments or AUX variables.
 
@@ -106,14 +132,20 @@ Z-code built-in function (<AGAIN [activation]>) that restarts a BIND, DO, PROG, 
 
 MDL built-in function that returns a VECTOR containing the ATOMs which can currently be returned by TYPE or PRIMTYPE.
 
+**See Also:** `TYPE?`
+
 ---
 
 ### AND
 **Usage:** `<AND expressions...>`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL built-in function that is a boolean AND. Requires that all expressions evaluate to true to return true. Exits on the first expression that evaluates to false (rest of expressions are not evaluated).
 
 > **Note:** Because 0 is considered false and all other values are considered true inside a routine AND returns 0 if one expression is false or the value of the last expression if all expressions are true. Because false is its own TYPE outside a routine AND returns #FALSE if one of the expressions is false or the value of the last expression if all expressions are true.
+
+**See Also:** `AND?`, `NOT`, `OR`
 
 ---
 
@@ -122,10 +154,16 @@ MDL built-in function that is a boolean AND. Requires that all expressions evalu
 
 MDL built-in function that returns the same result as AND with the difference that all expressions are evaluated.
 
+**See Also:** `AND`
+
 ---
 
 ### ANDB
 **Usage:** `<ANDB numbers ...>`
+
+**Z-Machine Version:** All versions (1+)
+
+**Alias of:** `BAND`
 
 MDL built-in function for bitwise AND (and alias for BAND in Z-code).
 
@@ -145,6 +183,8 @@ MDL built-in predicate. Returns true if TYPE of value is of an applicable TYPE.
 
 **Alternative Usage:** `<APPLY applicable args ...>`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL built-in function (<APPLY applicable args ...>) that calls an applicable object (FUNCTION, SUBR, FSUBR, MACRO, FIX, or OFFSET) with args.
 
 Z-code built-in function (<APPLY routine values ...>) that calls a Z-machine routine with values, commonly used when the target routine is resolved at runtime (e.g., dispatch tables or object ACTION properties).
@@ -158,6 +198,8 @@ MDL built-in function that tells the TYPE atom how it should be applied in a FOR
 
 > **Note:** It is possible to replace the handler even on predefined TYPEs. See EVALTYPE, NEWTYPE, and PRINTTYPE.
 
+**See Also:** `EVALTYPE`, `PRINTTYPE`
+
 ---
 
 ### ASCII
@@ -165,10 +207,14 @@ MDL built-in function that tells the TYPE atom how it should be applied in a FOR
 
 MDL built-in function that converts a number to a character or a character to a number.
 
+**See Also:** `STRING`
+
 ---
 
 ### ASK-FOR-PICTURE-FILE?
 **Usage:** `<ASK-FOR-PICTURE-FILE?>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 ZIL library function.
 
@@ -181,13 +227,17 @@ ZIL library function.
 
 **Alternative Usage:** `<ASSIGNED? atom [environment]>`
 
+**Z-Machine Version:** 5+ (Z-code); all versions (MDL)
+
+**Assembly Syntax:** ZAPF `ASSIGNED?`, Inform `check_arg_count`
+
 MDL built-in predicate (<ASSIGNED? atom [environment]>) that returns true if atom has a local value (LVAL) in the given or current environment.
 
 Z-code built-in predicate (<ASSIGNED? name>) that tests if an optional argument named name was supplied in the call to the current ROUTINE.
 
 > **Note:** ZILF supports ASSIGNED? in versions 5-.
 
-**History:** Zapf syntax: ASSIGNED?, Inform syntax: check_arg_count
+**See Also:** `BOUND?`, `UNASSIGN`
 
 ---
 
@@ -205,6 +255,8 @@ MDL built-in function that gives access to the association chain, returning the 
 
 MDL built-in that returns a newly created ATOM with pname (string). The ATOM is not on any OBLIST and therefore has the trailer !-#FALSE () attached to it.
 
+**See Also:** `PNAME`
+
 ---
 
 ### AVALUE
@@ -214,10 +266,14 @@ MDL built-in function that returns the value part from an asoc entry, of TYPE AS
 
 > **Note:** See ASSOCIATIONS, GETPROP, INDICATOR, ITEM, NEXT and PUTPROP.
 
+**See Also:** `INDICATOR`, `ITEM`
+
 ---
 
 ### BACK
 **Usage:** `<BACK table [bytes]>`
+
+**Z-Machine Version:** All versions (1+)
 
 MDL built-in function (<BACK array [count]>) that moves count elements back in a VECTOR or STRING array.
 
@@ -225,10 +281,14 @@ Z-code built-in function (<BACK table [bytes]>) that returns table with address 
 
 Note that this is not a copy of the table, it is pointing to the same table with another starting address. Also see GET, GETB, PUT, PUTB and REST.
 
+**See Also:** `SUBSTRUC`, `TOP`
+
 ---
 
 ### BEGIN-SEGMENT
 **Usage:** `<BEGIN-SEGMENT value>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 ZIL library function that groups code and data into segments of memory outside the main game memory. BEGIN-SEGMENT pairs with END-SEGMENT.
 
@@ -236,10 +296,14 @@ ZIL library function that groups code and data into segments of memory outside t
 
 **History:** Having been used in a few InfoCom projects, BEGIN-SEGMENT was notably used in The Abyss, an unreleased interactive fiction game written by Bob Bates for Infocom under historical source code for the game, entitled The Abyss Source Code Collection.
 
+**See Also:** `END-SEGMENT`
+
 ---
 
 ### BIND
 **Usage:** `<BIND [activation] (bindings ...) [decl] expressions ...>`
+
+**Z-Machine Version:** All versions (1+)
 
 MDL built-in function that defines a program block with its own set of bindings. BIND is similar to PROG and REPEAT but BIND doesn't create a default activation (like PROG and REPEAT) at the start of the block and doesn't have an automatic AGAIN at the end of the block (like REPEAT). If an activation is needed it must be specified. AGAIN and RETURN without specified activation inside a BIND-block will start over or return from the closest surrounding activation within the current function.
 
@@ -254,6 +318,8 @@ Z-code built-in (<BIND [activation] (bindings...) expressions...>): Inside a ROU
 ### BLOAT
 **Usage:** `<BLOAT>`
 
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
+
 MDL built-in function that is used in MDL to temporarily expand available storage space to avoid unnecessary garbage collection when loading large files.
 
 > **Note:** ZILF ignores this and always returns FALSE.
@@ -265,6 +331,8 @@ MDL built-in function that is used in MDL to temporarily expand available storag
 
 MDL built-in function that  pushes current binding of the local ATOM OBLIST and rebinds it with the LIST of oblist supplied as argument and returns the new <LVAL OBLIST>. Usually you want <ROOT> as the last oblist in LIST. <ENDBLOCK> then restores the local ATOM OBLIST to its previous value.
 
+**See Also:** `ENDBLOCK`, `INSERT`, `LOOKUP`, `MOBLIST`, `OBLIST?`, `REMOVE`, `ROOT`
+
 ---
 
 ### BOUND?
@@ -274,7 +342,9 @@ MDL built-in predicate that returns true if the atom ever had a local value in t
 
 If no environment is supplied, the environment defaults to current scope. See EVAL for more about the environment.
 
-> **Note:** Note: The ZILF Reference Guide example erroneously calls GBOUND?, GUNASSIGN, and GASSIGNED? instead of BOUND?, UNASSIGN, and ASSIGNED? (corrected in this ontology's example).
+> **Note:** The ZILF Reference Guide example erroneously calls GBOUND?, GUNASSIGN, and GASSIGNED? instead of BOUND?, UNASSIGN, and ASSIGNED? (corrected in this ontology's example).
+
+**See Also:** `ASSIGNED?`
 
 ---
 
@@ -294,10 +364,14 @@ ZIL library function that changes number of TYPE to #BYTE.
 
 ZIL library predicate that  returns TRUE if current setting of VERSION is version-spec. Valid values for version-spec are ZIP, EZIP, XZIP, YZIP and the values 3-8.
 
+**See Also:** `VERSION`
+
 ---
 
 ### CHECKPOINT
 **Usage:** `<CHECKPOINT>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 ZIL library function.
 
@@ -307,6 +381,8 @@ ZIL library function.
 
 ### CHRSET
 **Usage:** `<CHRSET alphabet-number {string | character | number | byte} ...>`
+
+**Z-Machine Version:** 5+
 
 ZIL library function that can be used in version 5+ to replace one or more of the standard character alphabets. The ZSCII alphabet table is divided up in three blocks of 26 characters each, totaling 78 characters.
 
@@ -355,6 +431,8 @@ Characters 2 and 3 change the alphabet for the next character (“shift”) and 
 
 MDL built-in function that returns a new object with TYPE type and the same data part as value, provided their PRIMTYPE matches.
 
+**See Also:** `NEWTYPE`
+
 ---
 
 ### CLOSE
@@ -362,7 +440,9 @@ MDL built-in function that returns a new object with TYPE type and the same data
 
 MDL built-in function that closes the channel opened by OPEN and returns the channel.
 
-> **Note:** See READSTRING for and example of CLOSE.
+> **Note:** See READSTRING for an example of CLOSE.
+
+**See Also:** `OPEN`
 
 ---
 
@@ -376,6 +456,8 @@ IFFLAG.
 
 > **Note:** A call to COMPILATION-FLAG with an already defined ATOM changes the value of the ATOM.
 
+**See Also:** `COMPILATION-FLAG-DEFAULT`, `COMPILATION-FLAG-VALUE`, `IFFLAG`
+
 ---
 
 ### COMPILATION-FLAG-DEFAULT
@@ -387,6 +469,8 @@ The flag can then be read by COMPILATION-FLAG-VALUE or used as a condition in IF
 
 > **Note:** A call to COMPILATION-FLAG-DEFAULT with an already defined ATOM doesn't change the value of the ATOM.
 
+**See Also:** `COMPILATION-FLAG`
+
 ---
 
 ### COMPILATION-FLAG-VALUE
@@ -394,10 +478,14 @@ The flag can then be read by COMPILATION-FLAG-VALUE or used as a condition in IF
 
 ZIL library function that returns the value of the COMPILATION-FLAG atom-or-string. If no atom-or-string is defined it returns FALSE.
 
+**See Also:** `COMPILATION-FLAG`
+
 ---
 
 ### COMPILING?
 **Usage:** `<COMPILING?>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 ZIL library function that is presumably  used in the MDL environment to determine if the game is compiled with ZILCH or running in the interpreter.
 
@@ -407,6 +495,8 @@ ZIL library function that is presumably  used in the MDL environment to determin
 
 ### COND
 **Usage:** `<COND (condition expressions...)...>`
+
+**Z-Machine Version:** All versions (1+)
 
 Test condition (predicate) and if condition evaluates to true expressions are executed.
 
@@ -423,14 +513,18 @@ MDL built-in function that adds first to the front of list, without copying list
 
 > **Note:** CONS means "construct".
 
+**See Also:** `LIST`
+
 ---
 
 ### CONSTANT
 **Usage:** `<CONSTANT atom value>`
 
-ZIL library function that defines an atom with value that will never be changed. The atom can is accessed inside a ROUTINE with GVAL (or ,) just like a GLOBAL atom. Defining a CONSTANT instead of a GLOBAL when possible can be vital information the compiler can use for optimization.
+ZIL library function that defines an atom with value that will never be changed. The atom is accessed inside a ROUTINE with GVAL (or ,) just like a GLOBAL atom. Defining a CONSTANT instead of a GLOBAL when possible can be vital information the compiler can use for optimization.
 
 > **Note:** MSETG is an alias for CONSTANT.
+
+**See Also:** `MSETG`
 
 ---
 
@@ -439,13 +533,15 @@ ZIL library function that defines an atom with value that will never be changed.
 
 **Alternative Usage:** `<CRLF>`
 
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `CRLF`, Inform `new_line`
+
 MDL built-in function (<CRLF [channel]>) that prints a carriage-return and line-feed to channel (default <LVAL OUTCHAN>) and returns true.
 
 Z-code built-in function (<CRLF>) that prints a carriage-return and line-feed to the active Z-machine output stream (takes no channel argument).
 
 > **Note:** ZILF supports CRLF in all versions.
-
-**History:** Zapf syntax: CRLF, Inform syntax: new_line
 
 ---
 
@@ -454,12 +550,16 @@ Z-code built-in function (<CRLF>) that prints a carriage-return and line-feed to
 
 MDL built-in function that turns off or on type declaration checking. It is initially on.
 
+**See Also:** `GDECL`
+
 ---
 
 ### DECL?
 **Usage:** `<DECL? value pattern>`
 
 MDL built-in predicate that returns TRUE if value checks against pattern, otherwise FALSE. For the format of the pattern, see GDECL.
+
+**See Also:** `GDECL`
 
 ---
 
@@ -478,10 +578,14 @@ If the block was delayed (via DELAY-DEFINITION), the body is ignored, and this f
 >
 > See DELAY-DEFINITION and REPLACE-DEFINITION.
 
+**See Also:** `DELAY-DEFINITION`, `REPLACE-DEFINITION`
+
 ---
 
 ### DEFAULTS-DEFINED
 **Usage:** `<DEFAULTS-DEFINED>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 ZIL library function.
 
@@ -495,6 +599,8 @@ ZIL library function.
 MDL built-in function that  assigns the global variable name with a FUNCTION. See FUNCTION for an explanation of activation, arg-list, decl and expressions.
 
 > **Note:** <DEFINE name ...> is equivalent to <SETG name #FUNCTION ...> with the exception that DEFINE protects from overwriting a name with a new FUNCTION (this behaviour can be changed by setting REDEFINE to true, instead of false).
+
+**See Also:** `DEFINE20`, `DEFMAC`, `FUNCTION`
 
 ---
 
@@ -514,14 +620,18 @@ Each atom-or-adecl becomes the name of a new macro which can be called with no a
 ### DEFINE-SEGMENT
 **Usage:** `<DEFINE-SEGMENT>`
 
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
+
 ZIL library function.
 
-> **Note:** ZILF ignores this an always returns false.
+> **Note:** ZILF ignores this and always returns false.
 
 ---
 
 ### DEFINE20
 **Usage:** `<DEFINE20 name [activation] arg-list [decl] expressions ...>`
+
+**Alias of:** `DEFINE`
 
 ZIL library function that  is an alias for DEFINE except that it isn’t affected by MDL-ZIL mode: it always defines an MDL function.
 
@@ -538,6 +648,8 @@ See END-DEFINITIONS, INCLUDE, INCLUDE-WHEN, PACKAGE and RENTRY.
 
 > **Note:** To activate a package-name INCLUDE or INCLUDE-WHEN is used.
 
+**See Also:** `ZSECTION`, `ZZSECTION`
+
 ---
 
 ### DEFMAC
@@ -546,6 +658,8 @@ See END-DEFINITIONS, INCLUDE, INCLUDE-WHEN, PACKAGE and RENTRY.
 MDL built-in function that  has the same syntax as DEFINE, but defines a MACRO instead of a FUNCTION. A MACRO is evaluated two times, the first evaluation inserts the arguments in the MACRO and creates an object that is evaluated during the second evaluation. The first evaluation is done at “top-level”, in other words during compilation. EXPAND is used to perform the first evaluation.
 
 > **Note:** Note that two identical calls to a MACRO always generate the same result from the first evaluation.
+
+**See Also:** `DEFINE`, `EXPAND`
 
 ---
 
@@ -570,6 +684,8 @@ Then follows all the fields in the record. Every field has a field-name and a TY
 
 For every field in the record there is a MACRO created with the field-name that can be used to read and insert values in the field.
 
+**See Also:** `NEWTYPE`, `SET-DEFSTRUCT-FILE-DEFAULTS`
+
 ---
 
 ### DELAY-DEFINITION
@@ -581,6 +697,8 @@ DELAY-DEFINITION also means that the body of REPLACE-DEFINITION will be evaluate
 
 See DEFAULT-DEFINITION and REPLACE-DEFINITION.
 
+**See Also:** `DEFAULT-DEFINITION`, `REPLACE-DEFINITION`
+
 ---
 
 ### DIV
@@ -588,11 +706,13 @@ See DEFAULT-DEFINITION and REPLACE-DEFINITION.
 
 **Alternative Usage:** `<DIV numbers ...>`
 
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `DIV`, Inform `div`
+
 MDL and Z-code built-in function that divides the first number by subsequent numbers.
 
-> **Note:** Note: The ZILF Reference Guide Z-code example erroneously writes <* 20 5 2> instead of </ 20 5 2> (corrected in this ontology's example).
-
-**History:** Zapf syntax: DIV, Inform syntax: div
+> **Note:** The ZILF Reference Guide Z-code example erroneously writes <* 20 5 2> instead of </ 20 5 2> (corrected in this ontology's example).
 
 ---
 
@@ -603,10 +723,14 @@ MDL built-in predicate that returns true if structure contains no elements, othe
 
 > **Note:** structure must be an object that STRUCTURED? evaluates to true.
 
+**See Also:** `STRUCTURED?`
+
 ---
 
 ### END-DEFINITIONS
 **Usage:** `<END-DEFINITIONS>`
+
+**Alias of:** `ENDBLOCK`
 
 MDL package system that is an alias of ENDBLOCK.
 
@@ -617,11 +741,15 @@ MDL package system that is an alias of ENDBLOCK.
 ### END-SEGMENT
 **Usage:** `<END-SEGMENT>`
 
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
+
 ZIL library function that terminates the current code and data group, returning to main game memory. END-SEGMENT pairs with BEGIN-SEGMENT.
 
 > **Note:** ZILF ignores this and always returns FALSE.
 
 **History:** Having been used in a few InfoCom projects, BEGIN-SEGMENT was notably used in The Abyss, an unreleased interactive fiction game written by Bob Bates for Infocom under historical source code for the game, entitled The Abyss Source Code Collection.
+
+**See Also:** `BEGIN-SEGMENT`
 
 ---
 
@@ -630,10 +758,14 @@ ZIL library function that terminates the current code and data group, returning 
 
 MDL built-in function that  pops back, rebinds and returns the local ATOM OBLIST to the state it had before the call to BLOCK. ENDBLOCK without previous BLOCK (or PACKAGE, DEFINITIONS, etc) results in an error.
 
+**See Also:** `BLOCK`, `END-DEFINITIONS`, `ENDPACKAGE`, `ENDSECTION`
+
 ---
 
 ### ENDLOAD
 **Usage:** `<ENDLOAD>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 ZIL library function.
 
@@ -644,6 +776,8 @@ ZIL library function.
 ### ENDPACKAGE
 **Usage:** `<ENDPACKAGE>`
 
+**Alias of:** `ENDBLOCK`
+
 MDL package system that is an alias to ENDBLOCK.
 
 > **Note:** See PACKAGE.
@@ -652,6 +786,8 @@ MDL package system that is an alias to ENDBLOCK.
 
 ### ENDSECTION
 **Usage:** `<ENDSECTION>`
+
+**Alias of:** `ENDBLOCK`
 
 MDL package system that is an alias to ENDBLOCK.
 
@@ -665,6 +801,8 @@ MDL package system that is an alias to ENDBLOCK.
 MDL package system that creates/moves one or more ATOMs to the external OBLIST in a PACKAGE. ENTRY is only valid inside a PACKAGE, if it's used outside an error is raised.
 
 > **Note:** See PACKAGE, RENTRY, USE, USE-WHEN.
+
+**See Also:** `PACKAGE`
 
 ---
 
@@ -691,6 +829,8 @@ MDL built-in function that evaluates value (usually a FORM created by FORM or QU
 
 > **Note:** It is possible to supply an environment for EVAL. This tells EVAL from which environment. EVAL should take variable bindings. See The MDL Programming Language, chap. 9.7 for more about the environment.
 
+**See Also:** `FORM`
+
 ---
 
 ### EVAL-IN-SEGMENT
@@ -709,12 +849,16 @@ MDL built-in function that tells the TYPE atom how it should be evaluated by EVA
 
 > **Note:** Note that it is possible to replace the handler with a new handler, even on the predefined TYPEs. See APPLYTYPE, NEWTYPE and PRINTTYPE.
 
+**See Also:** `APPLYTYPE`, `PRINTTYPE`
+
 ---
 
 ### EXPAND
 **Usage:** `<EXPAND value>`
 
 MDL built-in function that performs the first EVAL of the value. In case the value is a MACRO only the first EVAL is done.
+
+**See Also:** `DEFMAC`
 
 ---
 
@@ -735,10 +879,14 @@ ZIL library function that sets per-file compilation flags. Calling <FILE-FLAGS> 
 
 MDL built-in function that returns the size, in bytes, of the file on channel. FILE-LENGTH returns FALSE if the file is closed.
 
+**See Also:** `OPEN`
+
 ---
 
 ### FLOAD
 **Usage:** `<FLOAD filename>`
+
+**Alias of:** `INSERT-FILE`
 
 MDL built-in function.
 
@@ -751,10 +899,14 @@ MDL built-in function.
 
 MDL built-in function that creates a FORM without evaluating it. This is analogous to LIST and VECTOR but with "<>" instead of "()" or "[]". In many cases it is possible to use QUOTE to achieve the same result.
 
+**See Also:** `EVAL`, `QUOTE`
+
 ---
 
 ### FREQUENT-WORDS?
 **Usage:** `<FREQUENT-WORDS?>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 ZIL library predicate.
 
@@ -777,6 +929,8 @@ The arg-list may contain required arguments and these special tokens (in order):
 * "AUX" (alias "EXTRA"): Local variables, optionally initialized via (name default).
 * "NAME" (alias "ACT"): Followed by an ATOM naming the function's activation (equivalent to placing activation before arg-list).
 
+**See Also:** `DEFINE`
+
 ---
 
 ### FUNNY-GLOBALS?
@@ -788,21 +942,31 @@ If needed, ZILF will move the extra variables into a table (GLOBAL-VARS-TABLE) a
 
 > **Note:** This translation is mostly transparent to game source code, but it can’t be used for global variables that are ever referenced indirectly by number. ZILF uses a simple heuristic to try to identify those variables and reserve “real” global variable slots for them.
 
+**See Also:** `ResGlobalVarsTable`
+
 ---
 
 ### G=?
 **Usage:** `<G=? value1 value2>`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL and Z-code predicate that returns true if value1 is greater than or equal to value2, otherwise false.
+
+**See Also:** `=?`, `G?`
 
 ---
 
 ### G?
 **Usage:** `<G? value1 value2>`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL built-in predicate that returns true if value1 is greater than value2, otherwise the predicate returns false.
 
 > **Note:** 'G' means "is greater than."
+
+**See Also:** `G=?`, `GRTR?`
 
 ---
 
@@ -811,12 +975,16 @@ MDL built-in predicate that returns true if value1 is greater than value2, other
 
 MDL built-in predicate that returns true if atom has a GVAL (global value).
 
+**See Also:** `GBOUND?`, `GUNASSIGN`
+
 ---
 
 ### GBOUND?
 **Usage:** `<GBOUND? atom>`
 
 MDL built-in predicate that returns true if the atom ever had a global value.
+
+**See Also:** `GASSIGNED?`
 
 ---
 
@@ -831,6 +999,8 @@ MDL built-in function that causes garbage collection.
 
 ### GC-MON
 **Usage:** `<GC-MON>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 MDL built-in function.
 
@@ -852,6 +1022,8 @@ A decl pattern may contain:
 
 > **Note:** See DECL?, DECL-CHECK, GET-DECL, and PUT-DECL for checking and aliasing declaration patterns.
 
+**See Also:** `DECL-CHECK`, `DECL?`, `GET-DECL`, `PUT-DECL`
+
 ---
 
 ### GET-DECL
@@ -861,10 +1033,16 @@ MDL built-in function that returns the pattern defined to the item. It returns F
 
 > **Note:** See DECL?, GDECL and PUT-DECL for more on declaration patterns.
 
+**See Also:** `GDECL`, `OFFSET`
+
 ---
 
 ### GETB
 **Usage:** `<GETB table offset>`
+
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `GETB`, Inform `loadb`
 
 ZIL library function (<GETB table index>) and Z-code built-in (<GETB table offset>) that returns the 1-byte record stored at the given byte offset (usable both outside and inside ROUTINEs). Note that table is an address in memory so the BYTE that is returned is at table+offset. It is legal to use, for example, 0 as an address to retrieve information from the header.
 
@@ -872,7 +1050,7 @@ Also see BACK, GET, PUT, PUTB and REST.
 
 > **Note:** ZILF supports GETB in all versions.
 
-**History:** Zapf syntax: GETB, Inform syntax: loadb
+**See Also:** `GET`
 
 ---
 
@@ -883,12 +1061,14 @@ MDL built-in returns the property-value stored under indicator on item. If no va
 
 > **Note:** See ASSOCIATIONS, AVALUE, INDICATOR, ITEM, NEXT and PUTPROP.
 
+**See Also:** `NEXT`, `PUTPROP`
+
 ---
 
 ### GLOBAL
 **Usage:** `<GLOBAL atom default-value [decl] [size]>`
 
-ZIL library function that declares a global variable atom, which can laater be used inside a ROUTINE. The variable is initialized with default-value.
+ZIL library function that declares a global variable atom, which can later be used inside a ROUTINE. The variable is initialized with default-value.
 
 > **Note:** ZILF ignores the DECL because DECL is checked in code that runs at compile time (i.e. MDL code); however, there is no type checking for compiled code inside routines, at runtime or compile time.
 >
@@ -915,6 +1095,8 @@ MDL built-in function that expands the vector with end and/or beginning number o
 
 MDL built-in function that unassigns global atom.
 
+**See Also:** `GASSIGNED?`
+
 ---
 
 ### GVAL
@@ -922,14 +1104,20 @@ MDL built-in function that unassigns global atom.
 
 **Alternative Usage:** `,atom`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL built-in function that gets the value of the global atom.
 
 > **Note:** Typically used in its alternate form ",atom".
+
+**See Also:** `LVAL`
 
 ---
 
 ### IFFLAG
 **Usage:** `<IFFLAG (condition body ...) ...>`
+
+**Z-Machine Version:** All versions (1+)
 
 ZIL library function that returns the result as soon as any body is evaluated. If no body is evaluated, the function returns FALSE. Each condition is either:
 
@@ -940,6 +1128,8 @@ ZIL library function that returns the result as soon as any body is evaluated. I
 
 > **Note:** As a consequence of the evaluation conditions (rules), undefined compilation flags are effectively TRUE.
 
+**See Also:** `COMPILATION-FLAG`
+
 ---
 
 ### ILIST
@@ -948,6 +1138,8 @@ ZIL library function that returns the result as soon as any body is evaluated. I
 MDL built-in function that returns a LIST with count items all set to init.
 
 > **Note:** ILIST means "implicit" or "iterated" list.
+
+**See Also:** `LIST`
 
 ---
 
@@ -971,6 +1163,8 @@ If the package-name is not available in the current environment, INCLUDE tries t
 >
 > See DEFINITIONS and INCLUDE-WHEN.
 
+**See Also:** `INCLUDE-WHEN`, `USE`, `USE-WHEN`
+
 ---
 
 ### INCLUDE-WHEN
@@ -981,6 +1175,8 @@ MDL package system that only activates the package-name if the condition evaluat
 > **Note:** INCLUDE-WHEN is mostly like INCLUDE.
 >
 > See DEFINITIONS and INCLUDE.
+
+**See Also:** `INCLUDE`
 
 ---
 
@@ -996,6 +1192,8 @@ ZIL library function that places the cursor at the position on channel. Default 
 
 MDL built-in function that returns the index-part of an OFFSET.
 
+**See Also:** `OFFSET`
+
 ---
 
 ### INDICATOR
@@ -1004,6 +1202,8 @@ MDL built-in function that returns the index-part of an OFFSET.
 MDL built-in function that returns the indicator part from an asoc entry, of TYPE ASOC, in the ASSOCIATION chain.
 
 > **Note:** See ASSOCIATIONS, AVALUE, GETPROP, ITEM, NEXT and PUTPROP.
+
+**See Also:** `AVALUE`, `ITEM`
 
 ---
 
@@ -1015,6 +1215,8 @@ MDL built-in function that creates an ATOM with the pname and inserts it into ob
 INSERT requires that you specify oblist, if you want to create an ATOM on the standard OBLIST, usually <1 .OBLIST>, you can use <PARSE string> instead.
 
 > **Note:** Note that you also can use trailers to both create the ATOM and the OBLIST (or one of them). atom!-oblist inserts the atom on the oblist and if one of them or both don’t exist, they are created.
+
+**See Also:** `BLOCK`
 
 ---
 
@@ -1029,6 +1231,8 @@ The filename can have an absolute or relative path. If no path is given, the com
 >
 > ZILF ignores all but the first argument.
 
+**See Also:** `FLOAD`, `XFLOAD`
+
 ---
 
 ### ISTRING
@@ -1038,16 +1242,22 @@ MDL built-in function that returns a STRING with count items all set to init (ch
 
 > **Note:** ISTRING is "implicit" or "iterated".
 
+**See Also:** `STRING`
+
 ---
 
 ### ITABLE
 **Usage:** `<ITABLE [specifier] count [(flags...)] defaults ...>`
+
+**Z-Machine Version:** All versions (1+)
 
 Defines a table of count elements filled with default values: either zeros or, if the default list is specified, the specified list of values repeated until the table is full.
 
 The optional specifier may be the atoms NONE, BYTE, or WORD. BYTE and WORD turn on the length marker (element 0 in the table contains the length of the table) and also set its form. This can also be done with the flags (see TABLE about flags).
 
 > **Note:** TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES.
+
+**See Also:** `TABLE`
 
 ---
 
@@ -1058,6 +1268,8 @@ MDL built-in function that returns the item part from an asoc entry, of TYPE ASO
 
 > **Note:** See ASSOCIATIONS, AVALUE, GETPROP, INDICATOR, NEXT and PUTPROP.
 
+**See Also:** `AVALUE`, `INDICATOR`
+
 ---
 
 ### IVECTOR
@@ -1067,21 +1279,31 @@ MDL built-in function that returns a VECTOR with count items all set to init.
 
 > **Note:** IVECTOR means "implicit" or "iterated" vector.
 
+**See Also:** `VECTOR`
+
 ---
 
 ### L=?
 **Usage:** `<L=? value1 value2>`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL and Z-code predicate that returns true if value1 is less than or equal to value2, otherwise false.
+
+**See Also:** `=?`, `L?`
 
 ---
 
 ### L?
 **Usage:** `<L? value1 value2>`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL built-in predicate that returns true if value1 is lower than value2 otherwise false.
 
 > **Note:** L means less than.
+
+**See Also:** `L=?`, `LESS?`
 
 ---
 
@@ -1108,6 +1330,8 @@ If change-chrset is false, the Z-machine character set won’t be changed, so th
 
 MDL built-in predicate  that returns TRUE if portion of the stack value occupies is still active, otherwise FALSE. Although LEGAL? works for all TYPEs, it’s only useful for those TYPEs that live on the stack, like TUPLE, activation and environment, all other types always return TRUE.
 
+**See Also:** `TypeACTIVATION`, `TypeENVIRONMENT`, `TypeTUPLE`
+
 ---
 
 ### LENGTH
@@ -1117,6 +1341,8 @@ MDL built-in function that returns the number of elements in structure. structur
 
 > **Note:** Note that TABLE is not a structure. Also see BACK, NTH, PUT, REST, SUBSTRUC and TOP.
 
+**See Also:** `STRUCTURED?`
+
 ---
 
 ### LENGTH?
@@ -1125,6 +1351,8 @@ MDL built-in function that returns the number of elements in structure. structur
 MDL built-in predicate that returns false if LENGTH of structure is greater than limit, otherwise true (it actually returns LENGTH of structure).
 
 > **Note:** LENGTH? answers the question: "is LENGTH of structure less or equal to limit?"
+
+**See Also:** `STRUCTURED?`
 
 ---
 
@@ -1144,6 +1372,8 @@ MDL built-in function that returns a list of containing values.
 
 > **Note:** A list is a collection of items where each item has a pointer to the next item in the collection. This makes it easy to add and insert items in lists but a list is always forward looking. See more about LIST structure in The MDL Programming Language, Appendix 1.
 
+**See Also:** `CONS`, `ILIST`, `PUTREST`
+
 ---
 
 ### LONG-WORDS?
@@ -1153,12 +1383,16 @@ ZIL library predicate that  tells the compiler whether to generate the CONSTANT 
 
 > **Note:** LONG-WORDS-TABLE contains an entry for each vocab word whose length exceeds the maximum word length for the selected Z-machine version (6 Z-characters for V3, or 9 Z-characters for V4+). The table is prefixed by the number of entries, and each entry consists of a word pointer followed by a string giving the printed form of the word. Note: The ZILF Reference Guide code example has a typo referencing ,LONG-WORD-TABLE instead of ,LONG-WORDS-TABLE (corrected in this ontology's example).
 
+**See Also:** `ResLongWordsTable`
+
 ---
 
 ### LOOKUP
 **Usage:** `<LOOKUP string oblist>`
 
 MDL built-in function that returns the ATOM with PNAME string from oblist. It returns FALSE if no ATOM is found.
+
+**See Also:** `BLOCK`
 
 ---
 
@@ -1169,10 +1403,16 @@ MDL built-in function that  is just like PARSE with the exception that LPARSE re
 
 > **Note:** LPARSE means "list parse." ZILF requires that the second argument is 10 if a lookup-oblist is given.
 
+**See Also:** `PARSE`
+
 ---
 
 ### LSH
 **Usage:** `<LSH number places>`
+
+**Z-Machine Version:** All versions (1+)
+
+**Alias of:** `SHIFT`
 
 MDL built-in function that is a bitwise shift, shifting number left when places is positive and right if it is negative. When right shifting, the sign is not preserved (0 is always shifted in). For example.
 
@@ -1183,9 +1423,13 @@ MDL built-in function that is a bitwise shift, shifting number left when places 
 ### LTABLE
 **Usage:** `<LTABLE [(flags ...)] values ...>`
 
-Z-code built-in function that Defines a table containing the specified values and with the LENGTH flag.
+**Z-Machine Version:** All versions (1+)
+
+Z-code built-in function that defines a table containing the specified values and with the LENGTH flag.
 
 > **Note:** See TABLE for more information about LENGTH and other flags.
+
+**See Also:** `TABLE`
 
 ---
 
@@ -1194,11 +1438,15 @@ Z-code built-in function that Defines a table containing the specified values an
 
 **Alternative Usage:** `.name`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL built-in function (<LVAL atom [environment]>) that gets the local value of atom in the optional or current environment.
 
 Z-code built-in function (<LVAL name>) that gets the value of local variable name inside a ROUTINE.
 
-> **Note:** LVAL is more often used in its short for, which is .name.
+> **Note:** LVAL is more often used in its short form, which is .name.
+
+**See Also:** `GVAL`
 
 ---
 
@@ -1229,12 +1477,16 @@ One special case is if only finalf and applicable are given. In this case applic
 
 > **Note:** MAPF means "map first."
 
+**See Also:** `MAPLEAVE`, `MAPR`, `MAPRET`, `MAPSTOP`
+
 ---
 
 ### MAPLEAVE
 **Usage:** `<MAPLEAVE [value]>`
 
 MDL built-in function that leaves the MAPF or the MAPR immediately and makes the MAPF or the MAPR return the value (TRUE by default). This means that an eventual finalf in the MAPF or the MAPR never will be invoked.
+
+**See Also:** `MAPF`, `MAPR`
 
 ---
 
@@ -1252,6 +1504,8 @@ One special case is if only finalf and applicable are given. In this case applic
 
 > **Note:** MAPR means "map rest."
 
+**See Also:** `MAPF`, `MAPLEAVE`, `MAPRET`, `MAPSTOP`
+
 ---
 
 ### MAPRET
@@ -1261,6 +1515,8 @@ MDL built-in function that leaves the current iteration of the MAPF or the MAPR 
 
 > **Note:** Note that the MAPF or the MAPR continues to run through the iterations until one of the structs is out of elements.
 
+**See Also:** `MAPF`, `MAPR`
+
 ---
 
 ### MAPSTOP
@@ -1268,12 +1524,16 @@ MDL built-in function that leaves the current iteration of the MAPF or the MAPR 
 
 MDL built-in function, which is similar to MAPRET, however, after it adds the values to the TUPLE of arguments, it directly calls finalf and aborts all remaining iterations.
 
+**See Also:** `MAPF`, `MAPR`
+
 ---
 
 ### MAX
 **Usage:** `<MAX numbers ...>`
 
 MDL built-in function that returns the maximum number among numbers.
+
+**See Also:** `MIN`
 
 ---
 
@@ -1283,6 +1543,8 @@ MDL built-in function that returns the maximum number among numbers.
 MDL built-in function that  iterates through structure and returns <REST structure i>, where i is the index of the first element in structure that is =? with item.
 
 MEMBER returns false if the item is not found.
+
+**See Also:** `MEMQ`
 
 ---
 
@@ -1295,12 +1557,16 @@ MEMQ returns false if the item is not found.
 
 > **Note:** MEMQ means "member quick."
 
+**See Also:** `MEMBER`
+
 ---
 
 ### MIN
 **Usage:** `<MIN numbers ...>`
 
 MDL built-in function that returns the minimum number among numbers.
+
+**See Also:** `MAX`
 
 ---
 
@@ -1311,10 +1577,16 @@ MDL built-in function that creates and returns a new empty OBLIST named name. If
 
 > **Note:** MOBLIST means "make oblist."
 
+**See Also:** `BLOCK`
+
 ---
 
 ### MOD
 **Usage:** `<MOD number1 number2>`
+
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `MOD`, Inform `mod`
 
 MDL built-in function that divides 32-bit FIX number1 by non-zero number2 and returns the remainder.
 
@@ -1322,14 +1594,14 @@ Z-code built-in function that returns the remainder of 16-bit signed division (n
 
 > **Note:** ZILF supports MOD in all versions.
 
-**History:** Zapf syntax: MOD, Inform syntax: mod
-
 ---
 
 ### MSETG
 **Usage:** `<MSETG atom value>`
 
-ZIL library function that defines an atom with value that will never be changed. The atom can is accessed inside a ROUTINE with GVAL (or ,) just like a GLOBAL atom. Defining a MSETG (CONSTANT) instead of a GLOBAL when possible can be vital information the compiler can use for optimization.
+**Alias of:** `CONSTANT`
+
+ZIL library function that defines an atom with value that will never be changed. The atom is accessed inside a ROUTINE with GVAL (or ,) just like a GLOBAL atom. Defining a MSETG (CONSTANT) instead of a GLOBAL when possible can be vital information the compiler can use for optimization.
 
 > **Note:** MSETG means "manifest set global," which is an alias for CONSTANT.
 
@@ -1338,23 +1610,33 @@ ZIL library function that defines an atom with value that will never be changed.
 ### N==?
 **Usage:** `<N==? value1 value2>`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL and Z-code predicate that returns FALSE if value1 and value2 are the same object (or in Z-code, if value1 equals any of value2..valueN), otherwise TRUE. Opposite of ==?.
 
 > **Note:** ZILF defines "the same object" more loosely than classic MDL (strings with equal text and LVALs/GVALs referencing the same ATOM are considered ==?). See ==?.
+
+**See Also:** `==?`
 
 ---
 
 ### N=?
 **Usage:** `<N=? value1 value2>`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL and Z-code predicate that returns false if value1 and value2 are structurally equal (or equal to any subsequent argument in Z-code), otherwise true. Opposite of =?.
 
-> **Note:** Note: The ZILF Reference Guide MDL example erroneously states <N=? .X 1> returns True when X is 1; N=? returns FALSE for equal values.
+> **Note:** The ZILF Reference Guide MDL example erroneously states <N=? .X 1> returns True when X is 1; N=? returns FALSE for equal values.
+
+**See Also:** `=?`
 
 ---
 
 ### NEVER-ZAP-TO-SOURCE-DIRECTORY?
 **Usage:** `<NEVER-ZAP-TO-SOURCE-DIRECTORY?>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 ZIL library predicate.
 
@@ -1371,6 +1653,8 @@ MDL built-in function that creates a new TYPE with the name, name and the same P
 >
 > See APPLYTYPE, EVALTYPE and PRINTTYPE.
 
+**See Also:** `CHTYPE`, `DEFSTRUCT`, `PRIMTYPE`, `TYPE`, `TYPEPRIM`
+
 ---
 
 ### NEXT
@@ -1380,16 +1664,22 @@ MDL built-in function that returns the next asoc entry, of TYPE ASOC, in the ASS
 
 > **Note:** See ASSOCIATIONS, AVALUE, GETPROP, INDICATOR, ITEM and PUTPROP.
 
+**See Also:** `GETPROP`, `PUTPROP`
+
 ---
 
 ### NOT
 **Usage:** `<NOT value>`
+
+**Z-Machine Version:** All versions (1+)
 
 MDL built-in function (<NOT value>) that returns true if value is #FALSE (<>), otherwise false (0 is truthy in MDL).
 
 Z-code built-in function (<NOT expression>) that returns boolean NOT (1 if expression is 0, otherwise 0).
 
 > **Note:** This is a boolean (logical) "not."
+
+**See Also:** `AND`
 
 ---
 
@@ -1403,6 +1693,8 @@ MDL built-in function that returns the element at index in structure. Valid valu
 > **Note:** Note that TABLE is not a structure.
 >
 > Also see BACK, LENGTH, PUT, REST, SUBSTRUC and TOP.
+
+**See Also:** `SUBSTRUC`
 
 ---
 
@@ -1429,9 +1721,9 @@ ZIL library function that creates an object with the internal objectname, name. 
 
 *  THINGS is an optional property.  This creates one or more simple “pseudo-objects”. Each object has three parts: a LIST of adjectives (FALSE if none), a LIST of nouns and the name of the action-routine to call when this object is accessed. In early Infocom games this property was called PSEUDO and had a slightly different syntax.
 
-*  ACTION is defined as (ACTION routine-name). This is the OBJECTs action-routine. For OBJECTs action-routines there is no argument. SIZE  Size of OBJECT (for inventory handling).
+*  ACTION is defined as (ACTION routine-name). This is the OBJECTs action-routine. For OBJECTs action-routines there is no argument.
 
-*  SiZE is the size of OBJECT (for inventory handling).
+*  SIZE is the size of OBJECT (for inventory handling).
 
 *  VALUE is the value of OBJECT (for scoring purposes).
 
@@ -1439,9 +1731,11 @@ ZIL library function that creates an object with the internal objectname, name. 
 
 *  CAPACITY is the capacity of the OBJECT if it is a container.
 
-*  CONTFCN is a routine that is called on the container when OBJECTs inside the container are handled (used raretly).
+*  CONTFCN is a routine that is called on the container when OBJECTs inside the container are handled (used rarely).
 
 > **Note:** See Learning ZIL, Steve E. Meretzky and ZIL Course, Marc S. Blank for more on properties, flagbits and how to write and design games.
+
+**See Also:** `ArgMOBJDESC`, `ArgMOBJDESCQ`, `LocGenericObjects`, `LocGlobalObjects`, `LocLocalGlobals`, `LocROOMS`, `ORDER-OBJECTS?`, `ORDER-TREE?`, `PRINTD`, `ROOM`
 
 ---
 
@@ -1449,6 +1743,8 @@ ZIL library function that creates an object with the internal objectname, name. 
 **Usage:** `<OBLIST? atom>`
 
 MDL built-in predicate that returns the OBLIST that contains the atom. If the atom is not in any OBLIST it returns FALSE.
+
+**See Also:** `BLOCK`
 
 ---
 
@@ -1463,6 +1759,8 @@ The index is an integer and the structure-decl follow the normal rules for a dec
 >
 > GET-DECL and PUT-DECL can be used to examine and change the decl of the OFFSET and INDEX returns the index of an OFFSET.
 
+**See Also:** `GET-DECL`, `INDEX`, `PUT-DECL`, `TypeOFFSET`
+
 ---
 
 ### OPEN
@@ -1472,14 +1770,20 @@ MDL built-in function that opens the file at path for input.
 
 > **Note:** The second argument must always be "READ" in ZILF and the path is specified like in Linux (forward slashes etc.) and uppercase/lowercase can be significant, depending on the host system.
 
+**See Also:** `CLOSE`, `FILE-LENGTH`, `READSTRING`
+
 ---
 
 ### OR
 **Usage:** `<OR expressions...>`
 
+**Z-Machine Version:** All versions (1+)
+
 MDL built-in function that is a boolean OR. Requires that one of the expressions evaluates to true to return true. Exits on the first expression that evaluates to true (rest of expressions are not evaluated).
 
 > **Note:** Outside a routine (MDL), OR returns #FALSE if all expressions are false, or the value of the first non-false expression (0 is truthy). Inside a routine (Z-code), 0 is false, so OR returns 0 if all expressions are false or the value of the first non-zero expression.
+
+**See Also:** `AND`, `OR?`
 
 ---
 
@@ -1488,10 +1792,16 @@ MDL built-in function that is a boolean OR. Requires that one of the expressions
 
 MDL built-in function that returns the same result as OR with the difference that all expressions are evaluated.
 
+**See Also:** `OR`
+
 ---
 
 ### ORB
 **Usage:** `<ORB numbers ...>`
+
+**Z-Machine Version:** All versions (1+)
+
+**Alias of:** `BOR`
 
 MDL built-in function that performs a bitwise OR.
 
@@ -1500,9 +1810,11 @@ MDL built-in function that performs a bitwise OR.
 ### ORDER-FLAGS?
 **Usage:** `<ORDER-FLAGS? LAST objects ...>`
 
-Belonging to the ZIL library, each of the objects is an atom naming a flag, as seen in the (FLAGS ...) clause of an OBJECTdefinition.
+Belonging to the ZIL library, each of the objects is an atom naming a flag, as seen in the (FLAGS ...) clause of an OBJECT definition.
 
 The only ordering allowed is LAST, which causes the named flags to be added to the list of “flags requiring high numbers”, which are assigned the highest flag numbers so they may be distinguished from zero. Flags mentioned in the (FIND ...) clause of SYNTAX definitions are already added to this list by default.
+
+**See Also:** `PropFlags`
 
 ---
 
@@ -1527,6 +1839,8 @@ For the purpose of object ordering, “rooms” include all objects defined with
 
 > **Note:** Note that there are two ways the compiler can learn about an object: some objects are explicitly “defined” using ROOM or OBJECT, whereas the existence of others is merely implied when the objects are “mentioned” as part of another object’s definition (in a LOC or direction property).
 
+**See Also:** `OBJECT`, `ROOM`
+
 ---
 
 ### ORDER-TREE?
@@ -1539,6 +1853,8 @@ The object tree is defined by three fields on each object, named in the Z-Machin
 The atom must be REVERSE-DEFINED to force objects to be linked in the reverse order of their definitions. That is, the child of an object X is the last object in the source code whose definition contains (LOC X); the sibling of that child is the next to last object in the source code that contains (LOC X); and so on.
 
 By default, if ORDER-TREE? is not used, the order is the same as REVERSE-DEFINED except for the first defined child, which remains the first object linked. That is, the child of an object X is the first object in the source code whose definition contains (LOC X); the sibling of that child is the last object that contains (LOC X); the sibling of that child in turn is the next to last object that contains (LOC X); and so on.
+
+**See Also:** `OBJECT`, `ROOM`
 
 ---
 
@@ -1565,6 +1881,8 @@ When you decide to use a package by USE or USE-WHEN the OBLIST package-name is c
 >
 > See DEFINITIONS, ENDPACKAGE, ENTRY, RENTRY, USE and USE-WHEN.
 
+**See Also:** `ENTRY`, `RENTRY`, `ZPACKAGE`, `ZZPACKAGE`
+
 ---
 
 ### PARSE
@@ -1574,10 +1892,14 @@ MDL built-in function that takes a string, text, and returns the first MDL objec
 
 > **Note:** ZILF requires that the second argument is 10 if a lookup-oblist is supplied.
 
+**See Also:** `LEX`, `LPARSE`
+
 ---
 
 ### PICFILE
 **Usage:** `<PICFILE>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 ZIL library function that is a compiler directive used to associate a graphics resource file with a game, and Infocom's version of PICFILE translates to a ZAP .PICFILE directive.
 
@@ -1588,9 +1910,13 @@ ZIL library function that is a compiler directive used to associate a graphics r
 ### PLTABLE
 **Usage:** `<PLTABLE [flags ...] values ...>`
 
+**Z-Machine Version:** All versions (1+)
+
 ZIL library function that defines a table containing the specified values and with the PURE and LENGTH flag (see TABLE about LENGTH, PURE and other flags).
 
 > **Note:** TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES.
+
+**See Also:** `TABLE`
 
 ---
 
@@ -1601,6 +1927,8 @@ MDL built-in function for "printed name", which returns a newly created string c
 
 > **Note:** PNAME never prints an ATOMs trailers, unlike UNPARSE, and is therefore quicker.
 
+**See Also:** `ATOM`, `SPNAME`, `UNPARSE`
+
 ---
 
 ### PRIMTYPE
@@ -1610,12 +1938,16 @@ MDL built-in function that evaluates to the primitive type of value.
 
 > **Note:** The primitive types are  ATOM, FIX, LIST, STRING, TABLE and VECTOR.
 
+**See Also:** `NEWTYPE`, `TYPE?`
+
 ---
 
 ### PRIN1
 **Usage:** `<PRIN1 value [channel]>`
 
 MDL built-in function that prints the evaluated representation of value to channel (default for channel is <LVAL OUTCHAN> - the console). PRIN1 also returns the evaluated representation of value.
+
+**See Also:** `PRINC`, `PRINT-MANY`
 
 ---
 
@@ -1626,18 +1958,22 @@ MDL built-in function that returns the evaluated representation of value.
 
 > **Note:** PRINC is just like PRIN1, except for STRING and CHARACTER where surrounding double quote (") and initial !\ is suppressed.
 
+**See Also:** `PRIN1`, `PRINT-MANY`
+
 ---
 
 ### PRINT
 **Usage:** `<PRINT value [channel]>`
+
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `PRINT`, Inform `print_paddr`
 
 MDL built-in function that prints a CRLF, the evaluated representation of value, and a space to channel, returning the evaluated value.
 
 Z-code built-in function (print_paddr) that prints a packed string from high memory pointed to by string.
 
 > **Note:** PRINT is just like PRIN1, except that it first prints a CRLF, then the evaluated representation of value and lastly a space.
-
-**History:** Zapf syntax: PRINT, Inform syntax: print_paddr
 
 ---
 
@@ -1647,6 +1983,8 @@ Z-code built-in function (print_paddr) that prints a packed string from high mem
 ZIL library function that prints multiple items to channel with the printer. The printer is usually PRINT, PRINC or PRIN1 but could actually be any FUNCTION that takes one argument. The printer is called repeatedly with one item at a time until the list of items is exhausted.
 
 > **Note:** If PRMANY-CRLF is given as an item, a CRLF is printed at that position.
+
+**See Also:** `PRIN1`, `PRINC`
 
 ---
 
@@ -1659,16 +1997,22 @@ MDL built-in function that tells the TYPE atom how it should be printed (PRIN1-s
 >
 > See APPLYTYPE, EVALTYPE and NEWTYPE.
 
+**See Also:** `APPLYTYPE`, `EVALTYPE`
+
 ---
 
 ### PROG
 **Usage:** `<PROG [activation] (bindings ...) [decl] expressions ...>`
+
+**Z-Machine Version:** All versions (1+)
 
 MDL built-in function that defines a program block with its own set of bindings. PROG is similar to BIND and REPEAT but unlike BIND it creates a default activation (like REPEAT) at the start of the block and doesn't have an automatic AGAIN at the end of the block (like REPEAT). It is possible to name an atom to the activation but it is not necessary. AGAIN and RETURN inside a PROG-block will start the block over or return from the block.
 
 The decl is used to specify the valid TYPE of the variables. In its simplest form decl is formatted like: #DECL ((X) FIX), meaning that X must be of the TYPE FIX. For more information on how to format the decl see GDECL.
 
 > **Note:** In Z-code (inside a ROUTINE), DO-FUNNY-RETURN? controls whether <RETURN value> exits the enclosing ROUTINE (when true, default in V5+) or the PROG block (when false, default in V3-4). Bare <RETURN> always exits the PROG block. Also see AGAIN, BIND, REPEAT and RETURN.
+
+**See Also:** `ResDoFunnyReturns`
 
 ---
 
@@ -1699,19 +2043,29 @@ The spec-pattern consists of two parts divided by an equal sign. The left side i
 
 *  (const value) creates a CONSTANT, name, containing value.
 
+**See Also:** `MAP-DIRECTIONS`, `ROOM`
+
 ---
 
 ### PTABLE
 **Usage:** `<PTABLE [(flags ...)] values ...>`
 
+**Z-Machine Version:** All versions (1+)
+
 ZIL library function that defines a table containing the specified values and with the PURE flag (see TABLE about PURE and other flags).
 
 > **Note:** TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES.
+
+**See Also:** `TABLE`
 
 ---
 
 ### PUT
 **Usage:** `<PUT table offset value>`
+
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `PUT`, Inform `storew`
 
 MDL built-in function (<PUT structure index new-value>) that sets the element at 1-based index in structure to new-value.
 
@@ -1721,7 +2075,7 @@ Also see BACK, GET, GETB, PUTB and REST.
 
 > **Note:** ZILF supports PUT in all versions.
 
-**History:** Zapf syntax: PUT, Inform syntax: storew
+**See Also:** `PUTB`, `SUBSTRUC`, `ZPUT`
 
 ---
 
@@ -1730,10 +2084,14 @@ Also see BACK, GET, GETB, PUTB and REST.
 
 MDL built-in function that  defines an alias, item, for a pattern. See DECL?, GDECL and GET-DECL for more on declaration patterns.
 
+**See Also:** `GDECL`, `OFFSET`
+
 ---
 
 ### PUT-PURE-HERE
 **Usage:** `<PUT-PURE-HERE>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 ZIL library function.
 
@@ -1744,13 +2102,17 @@ ZIL library function.
 ### PUTB
 **Usage:** `<PUTB table offset value>`
 
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `PUTB`, Inform `storeb`
+
 ZIL library function (<PUTB table index new-value>) and Z-code built-in (<PUTB table offset value>) that writes a 1-byte value into table at the given byte offset (usable both outside and inside ROUTINEs). The actual address is table-address+offset. Note that table can be a byte-address in dynamic memory.
 
 Also see BACK, GET, GETB, PUT and REST.
 
 > **Note:** ZILF supports PUTB in all versions.
 
-**History:** Zapf syntax: PUTB, Inform syntax: storeb
+**See Also:** `PUT`
 
 ---
 
@@ -1765,6 +2127,8 @@ MDL built-in function that stores value as an association on the item under the 
 >
 > See ASSOCIATIONS, AVALUE, GETPROP, INDICATOR, ITEM and NEXT.
 
+**See Also:** `GETPROP`, `NEXT`
+
 ---
 
 ### PUTREST
@@ -1774,6 +2138,8 @@ MDL built-in function that replaces the REST of list with new-rest and returns l
 
 Note that this actually changes the list.
 
+**See Also:** `LIST`
+
 ---
 
 ### QUIT
@@ -1781,13 +2147,15 @@ Note that this actually changes the list.
 
 **Alternative Usage:** `<QUIT>`
 
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `QUIT`, Inform `quit`
+
 MDL built-in function (<QUIT [exit-code]>) that exits ZILF interpreter mode and returns to the operating system with exit-code.
 
 Z-code built-in function (<QUIT>) that immediately halts Z-machine game execution (takes no arguments).
 
 > **Note:** ZILF supports QUIT in all versions.
-
-**History:** Zapf syntax: QUIT, Inform syntax: quit
 
 ---
 
@@ -1798,6 +2166,8 @@ Z-code built-in function (<QUIT>) that immediately halts Z-machine game executio
 
 MDL built-in function that returns unevaluated value.
 
+**See Also:** `FORM`
+
 ---
 
 ### READSTRING
@@ -1807,10 +2177,16 @@ MDL built-in function that reads bytes from the channel into buffer-str and retu
 
 > **Note:** READSTRING returns the actual number of bytes read and returns 0 when the EOF is reached.
 
+**See Also:** `OPEN`
+
 ---
 
 ### REMOVE
 **Usage:** `<REMOVE object>`
+
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `REMOVE`, Inform `remove_obj`
 
 MDL built-in function (<REMOVE pname oblist> or <REMOVE atom>) that removes an ATOM from an OBLIST.
 
@@ -1818,7 +2194,7 @@ Z-code built-in function (<REMOVE object>) that detaches object from its parent 
 
 > **Note:** ZILF supports REMOVE in all versions.
 
-**History:** Zapf syntax: REMOVE, Inform syntax: remove_obj
+**See Also:** `BLOCK`, `MOVE`
 
 ---
 
@@ -1829,16 +2205,22 @@ MDL built-in function that creates/moves one or more ATOMs to <ROOT> in a PACKAG
 
 > **Note:** See DEFINITIONS, ENTRY, INCLUDE, INCLUDE-WHEN, PACKAGE, USE, USE-WHEN.
 
+**See Also:** `PACKAGE`
+
 ---
 
 ### REPEAT
 **Usage:** `<REPEAT [activation] (bindings ...) [decl] expressions ...>`
+
+**Z-Machine Version:** All versions (1+)
 
 MDL built-in function that  defines a program block with its own set of bindings. REPEAT is similar to BIND and PROG but unlike BIND it creates a default activation (like PROG) at the start of the block but unlike PROG it also has an automatic AGAIN at the end of the block. It is possible to name an atom to the activation but it is not necessary. A REPEAT-block repeatedly executes expressions until it encounters a RETURN statement that will exit the block.
 
 The decl is used to specify the valid TYPE of the variables. In its simplest form decl is formatted like: #DECL ((X) FIX), meaning that X must be of the TYPE FIX. For more information on how to format the decl see GDECL.
 
 > **Note:** In Z-code (inside a ROUTINE), DO-FUNNY-RETURN? controls whether <RETURN value> exits the enclosing ROUTINE (when true, default in V5+) or the REPEAT block (when false, default in V3-4). Bare <RETURN> always exits the REPEAT block. Also see AGAIN, BIND, PROG and RETURN.
+
+**See Also:** `ResDoFunnyReturns`
 
 ---
 
@@ -1853,10 +2235,14 @@ This is usually used when there is a library that is inserted (like "parser.zil"
 >
 > See DEFAULT-DEFINITION and REPLACE-DEFINITION.
 
+**See Also:** `DEFAULT-DEFINITION`, `DELAY-DEFINITION`
+
 ---
 
 ### REST
 **Usage:** `<REST structure [count]>`
+
+**Z-Machine Version:** All versions (1+)
 
 MDL built-in function (<REST structure [count]>) that returns structure without its first count elements (default 1).
 
@@ -1868,10 +2254,16 @@ structure must be an object that STRUCTURED? evaluates to true.
 >
 > Also see BACK, LENGTH, NTH, PUT, SUBSTRUC and TOP.
 
+**See Also:** `ZREST`
+
 ---
 
 ### RETURN
 **Usage:** `<RETURN [value] [activation]>`
+
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `RETURN`, Inform `ret`
 
 MDL built-in function that  returns value from program-block defined by activation. True is returned if no value is specified. If activation is not specified RETURN will exit the current defined program-block where an automatic activation was created (PROG and REPEAT creates automatic activations, BIND does not).
 
@@ -1879,7 +2271,7 @@ In practice RETURN exits the current program-block and returns value  to the out
 
 > **Note:** In Z-code (inside a ROUTINE, Zapf: RETURN, Inform: ret), <RETURN [value] [activation]> returns 1 (true) if no value is given, or exits the specified/enclosing block; when DO-FUNNY-RETURN? is true (default V5+), <RETURN value> without an activation exits the ROUTINE. See AGAIN, BIND, DO, PROG and REPEAT.
 
-**History:** Zapf syntax: RETURN, Inform syntax: ret
+**See Also:** `ResDoFunnyReturns`
 
 ---
 
@@ -1927,6 +2319,8 @@ ZIL library function that creates a room-object with the internal objectname, na
 >
 > See Learning ZIL, Steve E. Meretzky and ZIL Course, Marc S. Blank for more on properties, flagbits and how to write and design games.
 
+**See Also:** `ArgMBEG`, `ArgMEND`, `ArgMENTER`, `ArgMLOOK`, `OBJECT`, `ORDER-OBJECTS?`, `ORDER-TREE?`, `PRINTD`, `PROPDEF`
+
 ---
 
 ### ROOT
@@ -1935,6 +2329,8 @@ ZIL library function that creates a room-object with the internal objectname, na
 MDL built-in function that returns the OBLIST containing names of primitives (the same as <2 .OBLIST>).
 
 > **Note:** Initially contains all predefined SUBRs or FSUBRs, as well as OBLIST, DEFAULT, T, etc.
+
+**See Also:** `BLOCK`
 
 ---
 
@@ -1970,20 +2366,24 @@ The flags are:
 
 *  CLEAN-STACK?  which tells the compiler to generate extra code to remove unneeded values from the stack. Without it, the compiler will generate smaller code in some cases, at the risk of potentially causing stack overflow at runtime.
 
-> **Note:** Note: The ZILF Reference Guide example erroneously writes <FILE-FLAGS CLEAN-STACK?> instead of <ROUTINE-FLAGS CLEAN-STACK?> (corrected in this ontology's example).
+> **Note:** The ZILF Reference Guide example erroneously writes <FILE-FLAGS CLEAN-STACK?> instead of <ROUTINE-FLAGS CLEAN-STACK?> (corrected in this ontology's example).
 
 ---
 
 ### SET
-**Usage:** `MDL: <SET atom value [environment]>,` | `Zapf: <SET name value>`
+**Usage:** `MDL: <SET atom value [environment]>` | `Zapf: <SET name value>`
 
-MDL built-in function that asigns a value to the local atom. It is possible to supply an environment for SET. See EVAL for more about the environment.
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `SET`, Inform `store`
+
+MDL built-in function that assigns a value to the local atom. It is possible to supply an environment for SET. See EVAL for more about the environment.
 
 Z-code built-in function that stores value in local variable name.
 
 > **Note:** ZILF supports SET in all versions.
 
-**History:** Zapf syntax: SET, Inform syntax: store
+**See Also:** `SETG`
 
 ---
 
@@ -2016,25 +2416,33 @@ The tokens that can have changed default behaviour are:
 >
 > See DEFSTRUCT for more on user defined structures.
 
+**See Also:** `DEFSTRUCT`
+
 ---
 
 ### SETG
-**Usage:** `MDL: <SETG atom value>,` | `Zapf: <SETG name value>`
+**Usage:** `MDL: <SETG atom value>` | `Zapf: <SETG name value>`
+
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `SETG`, Inform `store`
 
 MDL built-in function that assigns a value to the global atom. If an atom is already assigned a value, it is changed.
 
-Z-code built-in function that Store value in global variable name. The name variable must be declared with GLOBAL outside the ROUTINE.
+Z-code built-in function that stores value in global variable name. The name variable must be declared with GLOBAL outside the ROUTINE.
 
 > **Note:** ZILF supports SETG in all versions.
 
-**History:** Zapf syntax: SETG, Inform syntax: store
+**See Also:** `SET`, `SETG20`
 
 ---
 
 ### SETG20
 **Usage:** `<SETG20 atom value>`
 
-ZIL library function that assigs a value to the global atom. If an atom is already assigned a value, it is changed. SETG20 is an alias for SETG.
+**Alias of:** `SETG`
+
+ZIL library function that assigns a value to the global atom. If an atom is already assigned a value, it is changed. SETG20 is an alias for SETG.
 
 ---
 
@@ -2050,10 +2458,14 @@ If additional vectors are supplied all vectors can have their own record length 
 
 SORT returns the first sorted vector.
 
+**See Also:** `VECTOR`
+
 ---
 
 ### SPNAME
 **Usage:** `<SPNAME atom>`
+
+**Alias of:** `PNAME`
 
 MDL built-in function for "shared printed name", which should return the same string of the atom's pname that is in its OBLIST (i.e. pointing to the same storage and therefore not able to change or modify).
 
@@ -2068,12 +2480,14 @@ MDL built-in function that returns a concatenated string of all values. values c
 
 > **Note:** A string is a block of contiguous bytes where each byte holds a character. See more about STRING  structure in The MDL Programming Language, Appendix 1.
 
+**See Also:** `ASCII`, `ISTRING`
+
 ---
 
 ### STRUCTURED?
 **Usage:** `<STRUCTURED? value>`
 
-MDL bulit-in predicate that returns true if value is of a structured TYPE. The structured TYPEs are:
+MDL built-in predicate that returns true if value is of a structured TYPE. The structured TYPEs are:
 
 *  CHANNEL
 
@@ -2099,6 +2513,8 @@ MDL bulit-in predicate that returns true if value is of a structured TYPE. The s
 
 *  VECTOR
 
+**See Also:** `EMPTY?`, `LENGTH`, `LENGTH?`
+
 ---
 
 ### SUBSTRUC
@@ -2108,9 +2524,11 @@ MDL built-in function that copies an amount number of elements, starting at rest
 
 Default value for rest is 0 and default value for amount is LENGTH – rest (in other words, copies from rest to end of structure-from).
 
-structure-from must be of PRIMTYPE LIST, VECTOR or STRING and structure-to must be of the same PRIMTYPE as struture-from and have enough room for the SUBSTRUC to fit.
+structure-from must be of PRIMTYPE LIST, VECTOR or STRING and structure-to must be of the same PRIMTYPE as structure-from and have enough room for the SUBSTRUC to fit.
 
 Also see BACK, LENGTH, NTH, PUT, REST and TOP.
+
+**See Also:** `BACK`, `NTH`, `PUT`, `TOP`
 
 ---
 
@@ -2123,12 +2541,14 @@ ZILF compiler directive that tells the compiler how to treat warnings. NONE is t
 
 *  NONE doesn't suppress any warnings.
 
-*  codes suppresses listet warning codes.
+*  codes suppresses listed warning codes.
 
 ---
 
 ### TABLE
 **Usage:** `<TABLE [(flags ...)] values ...>`
+
+**Z-Machine Version:** All versions (1+)
 
 ZIL library function that defines a table containing the specified values. The following flags control the table format.
 
@@ -2150,6 +2570,8 @@ The flag LENGTH is implied in LTABLE and PLTABLE. The flag PURE is implied in PT
 
 > **Note:** TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES.
 
+**See Also:** `ITABLE`, `LTABLE`, `PLTABLE`, `PTABLE`
+
 ---
 
 ### TELL-TOKENS
@@ -2157,10 +2579,14 @@ The flag LENGTH is implied in LTABLE and PLTABLE. The flag PURE is implied in PT
 
 ZIL library function that replaces current TELL-TOKENS with the specified list of pattern and form. These can then be used in TELL. See ADD-TELL-TOKENS for a description of pattern and form.
 
+**See Also:** `ADD-TELL-TOKENS`, `TELL`
+
 ---
 
 ### TIME
 **Usage:** `<TIME>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 MDL built-in function that is used for measuring CPU execution time, typically used for debugging ZILCH.
 
@@ -2174,6 +2600,8 @@ MDL built-in function that is used for measuring CPU execution time, typically u
 MDL built-in function that returns array with all elements put back in  array. TOP only works on the structures VECTOR or STRING (arrays) and not on a LIST (a LIST is only pointing forward).
 
 > **Note:** The returned array is not a copy but pointing to the same array with another starting element. Also see BACK, NTH, PUT, REST and SUBSTRUC.
+
+**See Also:** `BACK`, `SUBSTRUC`
 
 ---
 
@@ -2193,6 +2621,8 @@ MDL built-in function that is just like a VECTOR with the only difference that a
 
 MDL built-in function that evaluates to the type of value. See also ALLTYPES.
 
+**See Also:** `NEWTYPE`
+
 ---
 
 ### TYPE?
@@ -2200,12 +2630,16 @@ MDL built-in function that evaluates to the type of value. See also ALLTYPES.
 
 MDL built-in predicate that evaluates to type-i only if <==? type-i > is true. It is faster and gives more information than OR-ing tests for each TYPE. If the test fails for all type-i’s, TYPE? returns #FALSE ().
 
+**See Also:** `ALLTYPES`, `PRIMTYPE`, `VALID-TYPE?`
+
 ---
 
 ### TYPEPRIM
 **Usage:** `<TYPEPRIM type>`
 
 MDL built-in function that evaluates to the primitive type of type. The primitive types are  ATOM, FIX, LIST, STRING, TABLE and VECTOR.
+
+**See Also:** `NEWTYPE`
 
 ---
 
@@ -2216,12 +2650,16 @@ MDL built-in function that unassigns the local atom (removes its LVAL).
 
 > **Note:** It is possible to supply an environment for UNASSIGN. See EVAL for more about the environment. (Note: the ZILF Reference Guide text erroneously says 'global atom', though its example and MDL semantics apply to local LVALs; use GUNASSIGN for global atoms.)
 
+**See Also:** `ASSIGNED?`
+
 ---
 
 ### UNPARSE
 **Usage:** `<UNPARSE value>`
 
 MDL built-in function that returns a STRING representation of value. Unlike PNAME, UNPARSE prints an ATOM's trailers if required.
+
+**See Also:** `PNAME`
 
 ---
 
@@ -2237,6 +2675,8 @@ If the package-name is not available in the current environment, USE tries to lo
 >
 > See PACKAGE and USE-WHEN.
 
+**See Also:** `INCLUDE`
+
 ---
 
 ### USE-WHEN
@@ -2246,25 +2686,31 @@ MDL package system that is exactly like USE but only activates the package-name 
 
 > **Note:** See PACKAGE and USE.
 
+**See Also:** `INCLUDE`
+
 ---
 
 ### VALID-TYPE?
 **Usage:** `<VALID-TYPE? atom>`
 
-MDL build-in function that returns the TYPE if the atom is a valid name of a TYPE (the atom name is in ALLTYPES), otherwise FALSE.
+MDL built-in function that returns the TYPE if the atom is a valid name of a TYPE (the atom name is in ALLTYPES), otherwise FALSE.
+
+**See Also:** `TYPE?`
 
 ---
 
 ### VALUE
-**Usage:** `MDL: <VALUE atom [environment]>,` | `Zapf: <VALUE name/number>`
+**Usage:** `MDL: <VALUE atom [environment]>` | `Zapf: <VALUE name/number>`
+
+**Z-Machine Version:** All versions (1+)
+
+**Assembly Syntax:** ZAPF `VALUE`, Inform `load`
 
 MDL built-in function that returns the value of an atom. If  the atom has an LVAL then the LVAL is returned, otherwise the GVAL of the atom is returned. It is possible to supply an environment for VALUE. See EVAL for more about the environment.
 
 Z-code built-in function that loads name/number. Note that this command is mostly redundant and rarely used.
 
 > **Note:** ZILF supports VALUE in all versions.
-
-**History:** Zapf syntax: VALUE, Inform syntax: load
 
 ---
 
@@ -2278,6 +2724,8 @@ MDL built-in function that  returns a VECTOR of containing values.
 A VECTOR is a collection of items that occupies a continuous block of memory. This makes it easy to traverse a VECTOR both forward and backward but costly to add or insert items in the VECTOR. See more about VECTOR structure in The MDL Programming Language, Appendix 1.
 
 > **Note:** Note that in MDL there is another type of vector, UVECTOR (uniform vector). In an UVECTOR every item is of the same TYPE which makes an UVECTOR more space efficient. ZILF does not support UVECTOR but treats short form definitions of an UVECTOR as a ordinary VECTOR  (![1 2 3!] --> [1 2 3]).
+
+**See Also:** `IVECTOR`, `SORT`
 
 ---
 
@@ -2306,10 +2754,14 @@ Version 8
 
 > **Note:** In version ZIP the status line is drawn by the interpreter and the argument TIME specifies that the status line should display hh:mm instead of score and moves. Global variable 2, usually SCORE, holds the hour-part and global variable 3, usually MOVES, holds the minute-part.
 
+**See Also:** `CHECK-VERSION?`, `VERSION?`, `ZIP-OPTIONS`
+
 ---
 
 ### VERSION?
 **Usage:** `<VERSION? (version-spec body ...) ...>`
+
+**Z-Machine Version:** All versions (1+)
 
 ZIL library predicate (outside ROUTINE) and Z-code conditional (inside ROUTINE) that selects different code blocks depending on the Z-machine VERSION (at runtime inside a routine, checked against header ZVERSION bytes 0-1).
 
@@ -2321,6 +2773,8 @@ Valid version-spec values:
 * 7
 * 8
 * ELSE / T
+
+**See Also:** `VERSION`
 
 ---
 
@@ -2335,6 +2789,8 @@ ZILF compiler directive that when set to TRUE, it tells the compiler to convert 
 
 ### XFLOAD
 **Usage:** `<XFLOAD filename>`
+
+**Alias of:** `INSERT-FILE`
 
 ZIL library function that inserts file with filename at this point. If extension is omitted, ".zil" is assumed.
 
@@ -2352,6 +2808,8 @@ MDL built-in function that is a bitwise exclusive OR.
 ### ZGET
 **Usage:** `<ZGET table index>`
 
+**Alias of:** `GET`
+
 ZIL library function that returns WORD-record (2 bytes) stored at index. TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES.
 
 > **Note:** ZGET is equivalent to the Z-code built-in GET.
@@ -2362,6 +2820,8 @@ ZIL library function that returns WORD-record (2 bytes) stored at index. TABLE i
 
 ### ZIP-OPTIONS
 **Usage:** `<ZIP-OPTIONS {BIG | COLOR | DISPLAY | MENU | MOUSE | SOUND | UNDO} ...>`
+
+**Z-Machine Version:** 5- (COLOR, DISPLAY, MOUSE, SOUND, UNDO), 6- (MENU)
 
 ZIL library function that sets the corresponding bits in the header. This tells the Z-machine that runs the game, the interpreter, that the game intends to use these functions.
 
@@ -2377,10 +2837,14 @@ ZIL library function that sets the corresponding bits in the header. This tells 
 
 > **Note:** If it is unable to provide the requested functionality, the interpreter can clear the bits in return.
 
+**See Also:** `VERSION`
+
 ---
 
 ### ZPACKAGE
 **Usage:** `<ZPACKAGE package-name>`
+
+**Alias of:** `PACKAGE`
 
 ZIL library function that is an alias for PACKAGE.
 
@@ -2388,6 +2852,8 @@ ZIL library function that is an alias for PACKAGE.
 
 ### ZPUT
 **Usage:** `<ZPUT table index new-value>`
+
+**Alias of:** `PUT`
 
 ZIL library function that puts a 16-bit WORD new-value in the table at word position index. The actual address is table-address+index*2.
 
@@ -2400,6 +2866,8 @@ ZIL library function that puts a 16-bit WORD new-value in the table at word posi
 ### ZREST
 **Usage:** `<ZREST table bytes>`
 
+**Alias of:** `REST`
+
 ZIL library function that returns table without its first bytes. TABLE is a ZIL-specific structure that can be used both outside and inside ROUTINES. ZREST is equivalent to the Z-code built-in REST.
 
 > **Note:** This is not a copy of the table, it is pointing to the same table with another starting address.
@@ -2410,6 +2878,8 @@ ZIL library function that returns table without its first bytes. TABLE is a ZIL-
 
 ### ZSECTION
 **Usage:** `<ZSECTION package-name>`
+
+**Alias of:** `DEFINITIONS`
 
 ZIL library function that is an alias for DEFINITIONS.
 
@@ -2427,6 +2897,8 @@ The default starting ROUTINE for a compiled ZIL program is the ROUTINE GO. ZSTAR
 ### ZSTR-OFF
 **Usage:** `<ZSTR-OFF>`
 
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
+
 ZIL library function.
 
 > **Note:** ZILF ignores this and always returns FALSE.
@@ -2435,6 +2907,8 @@ ZIL library function.
 
 ### ZSTR-ON
 **Usage:** `<ZSTR-ON>`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 ZIL library function.
 
@@ -2445,12 +2919,16 @@ ZIL library function.
 ### ZZPACKAGE
 **Usage:** `<ZZPACKAGE package-name>`
 
+**Alias of:** `PACKAGE`
+
 ZIL library function that is an alias for PACKAGE.
 
 ---
 
 ### ZZSECTION
 **Usage:** `<ZZSECTION package-name>`
+
+**Alias of:** `DEFINITIONS`
 
 ZIL library function that is an alias for DEFINITIONS.
 

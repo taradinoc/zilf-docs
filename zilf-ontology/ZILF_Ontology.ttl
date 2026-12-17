@@ -834,7 +834,7 @@ zilf:CATCH rdf:type owl:NamedIndividual ,
            skos:related zilf:THROW ;
            skos:definition "Used in conjunction with THROW, this Z-code built-in function returns the current state of the stack (the \"stack frame\"). Also see THROW."@en ;
            skos:editorialNote "ZILF supports CATCH in versions 5-."@en ;
-           skos:example "<SETG CATCH-POINT <CATCH>>  ;  Saves the current stack fram in global variable."@en ;
+           skos:example "<SETG CATCH-POINT <CATCH>>  ;  Saves the current stack frame in global variable."@en ;
            skos:historyNote "Zapf syntax: CATCH, Inform syntax: catch"@en ;
            zilf:zapfSyntax "CATCH"^^xsd:string ;
            zilf:informSyntax "catch"^^xsd:string ;
@@ -998,7 +998,7 @@ zilf:CLOSE rdf:type owl:NamedIndividual ,
            skos:inScheme zilf:ZILF_Scheme ;
            skos:related zilf:OPEN ;
            skos:definition "MDL built-in function that closes the channel opened by OPEN and returns the channel."@en ;
-           skos:editorialNote "See READSTRING for and example of CLOSE."@en ;
+           skos:editorialNote "See READSTRING for an example of CLOSE."@en ;
            skos:prefLabel "<CLOSE channel>"@en .
 
 
@@ -1049,7 +1049,7 @@ IFFLAG."""@en ;
                       skos:editorialNote "A call to COMPILATION-FLAG with an already defined ATOM changes the value of the ATOM."@en ;
                       skos:example """<COMPILATION-FLAG MYFLAG>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  T
-<COMPILATION-FLAG “MYFLAG” 123>
+<COMPILATION-FLAG \"MYFLAG\" 123>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  123"""@en ;
                       skos:prefLabel "<COMPILATION-FLAG atom-or-string [value]>"@en .
 
@@ -1068,7 +1068,7 @@ The flag can then be read by COMPILATION-FLAG-VALUE or used as a condition in IF
                               skos:editorialNote "A call to COMPILATION-FLAG-DEFAULT with an already defined ATOM doesn't change the value of the ATOM."@en ;
                               skos:example """<COMPILATION-FLAG-DEFAULT MYFLAG T>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  T
-<COMPILATION-FLAG “MYFLAG” 123>
+<COMPILATION-FLAG \"MYFLAG\" 123>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  123
 <COMPILATION-FLAG-DEFAULT MYFLAG T>
 <COMPILATION-FLAG-VALUE MYFLAG>  ;  123"""@en ;
@@ -1181,7 +1181,7 @@ zilf:CONSTANT rdf:type owl:NamedIndividual ,
               skos:broader zilf:CoreFunctions ;
               skos:inScheme zilf:ZILF_Scheme ;
            skos:related zilf:MSETG ;
-              skos:definition "ZIL library function that defines an atom with value that will never be changed. The atom can is accessed inside a ROUTINE with GVAL (or ,) just like a GLOBAL atom. Defining a CONSTANT instead of a GLOBAL when possible can be vital information the compiler can use for optimization."@en ;
+              skos:definition "ZIL library function that defines an atom with value that will never be changed. The atom is accessed inside a ROUTINE with GVAL (or ,) just like a GLOBAL atom. Defining a CONSTANT instead of a GLOBAL when possible can be vital information the compiler can use for optimization."@en ;
               skos:editorialNote "MSETG is an alias for CONSTANT."@en ;
               skos:example """<CONSTANT MSG-CANT-DO-THAT \"You can't do that!\">
 ...
@@ -1681,7 +1681,7 @@ zilf:DEFINE-SEGMENT rdf:type owl:NamedIndividual ,
                     skos:broader zilf:CoreFunctions ;
                     skos:inScheme zilf:ZILF_Scheme ;
                     skos:definition "ZIL library function."@en ;
-                    skos:editorialNote "ZILF ignores this an always returns false."@en ;
+                    skos:editorialNote "ZILF ignores this and always returns false."@en ;
            zilf:zilfIgnored "true"^^xsd:boolean ;
                     skos:prefLabel "<DEFINE-SEGMENT>"@en .
 
@@ -2011,7 +2011,7 @@ zilf:DIV rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "DIV"^^xsd:string ;
            zilf:informSyntax "div"^^xsd:string ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
-           skos:editorialNote "Note: The ZILF Reference Guide Z-code example erroneously writes <* 20 5 2> instead of </ 20 5 2> (corrected in this ontology's example)."@en ;
+           skos:editorialNote "The ZILF Reference Guide Z-code example erroneously writes <* 20 5 2> instead of </ 20 5 2> (corrected in this ontology's example)."@en ;
            skos:prefLabel "</ numbers ...>"@en .
 
 
@@ -2327,7 +2327,7 @@ zilf:ERASE rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
            skos:broader zilf:ZCodeBuiltIns ;
            skos:inScheme zilf:ZILF_Scheme ;
-           skos:definition """Z-code built-in function that erases from the current cursor position. This functions behavior is dependent on the supported version.
+           skos:definition """Z-code built-in function that erases from the current cursor position. This function's behavior is dependent on the supported version.
 
 Versions 4 and 5: if the value is 1, erase from the current cursor position to the end of its line in the current window. If the value is anything other than 1, do nothing.
 
@@ -2510,7 +2510,7 @@ zilf:FONT rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
           skos:broader zilf:ZCodeBuiltIns ;
           skos:inScheme zilf:ZILF_Scheme ;
-          skos:definition """Z-code built-in function that Sets current font to number. Returns old fonts number. If the font number is not available 0, return false.
+          skos:definition """Z-code built-in function that sets current font to number. Returns old fonts number. If the font number is not available 0, return false.
 
 The following numbers map to font types.
 1 := Normal font
@@ -2553,7 +2553,7 @@ zilf:FSET rdf:type owl:NamedIndividual ,
            skos:related <http://example.org/zilf/FSET?> ,
                         zilf:FCLEAR ,
                         zilf:PropFlags ;
-          skos:definition "Z-code built-in function adds flag to object."@en ;
+          skos:definition "Z-code built-in function that adds flag to object."@en ;
           skos:editorialNote "ZILF supports FSET in all versions."@en ;
           skos:example "<FSET ,TRAP-DOOR ,OPENBIT> --> Marks the trap-door as open"@en ;
           skos:historyNote "Zapf syntax: FSET, Inform syntax: set_attr"@en ;
@@ -2912,7 +2912,7 @@ zilf:GLOBAL rdf:type owl:NamedIndividual ,
                     zilf:CoreFunction ;
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
-            skos:definition "ZIL library function that declares a global variable atom, which can laater be used inside a ROUTINE. The variable is initialized with default-value."@en ;
+            skos:definition "ZIL library function that declares a global variable atom, which can later be used inside a ROUTINE. The variable is initialized with default-value."@en ;
             skos:editorialNote """ZILF ignores the DECL because DECL is checked in code that runs at compile time (i.e. MDL code); however, there is no type checking for compiled code inside routines, at runtime or compile time.
 
 For example, the following:
@@ -3256,7 +3256,7 @@ The filename can have an absolute or relative path. If no path is given, the com
 
 ZILF ignores all but the first argument."""@en ;
                  skos:example """<INSERT-FILE \"rooms\">  ;  Include \"rooms.zil\" from current directory
-<INSERT-FILE \"zillib/parser\">  ;  Include \"parser.zil\" from subdir \"zilllib\""""@en ;
+<INSERT-FILE \"zillib/parser\">  ;  Include \"parser.zil\" from subdir \"zillib\""""@en ;
                  skos:prefLabel "<INSERT-FILE filename>"@en .
 
 
@@ -3602,7 +3602,7 @@ zilf:LTABLE rdf:type owl:NamedIndividual ,
                       zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
            skos:related zilf:TABLE ;
-            skos:definition "Z-code built-in function that Defines a table containing the specified values and with the LENGTH flag."@en ;
+            skos:definition "Z-code built-in function that defines a table containing the specified values and with the LENGTH flag."@en ;
             skos:editorialNote "See TABLE for more information about LENGTH and other flags."@en ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
             skos:prefLabel "<LTABLE [(flags ...)] values ...>"@en .
@@ -3622,7 +3622,7 @@ zilf:LVAL rdf:type owl:NamedIndividual ,
           skos:definition """MDL built-in function (<LVAL atom [environment]>) that gets the local value of atom in the optional or current environment.
 
 Z-code built-in function (<LVAL name>) that gets the value of local variable name inside a ROUTINE."""@en ;
-          skos:editorialNote "LVAL is more often used in its short for, which is .name."@en ;
+          skos:editorialNote "LVAL is more often used in its short form, which is .name."@en ;
           skos:example """<SET X 5>
 <LVAL X>  ;  5
 .X  ;  5"""@en ;
@@ -4096,7 +4096,7 @@ zilf:MSETG rdf:type owl:NamedIndividual ,
            skos:broader zilf:CoreFunctions ;
            skos:inScheme zilf:ZILF_Scheme ;
            skos:related zilf:CONSTANT ;
-           skos:definition "ZIL library function that defines an atom with value that will never be changed. The atom can is accessed inside a ROUTINE with GVAL (or ,) just like a GLOBAL atom. Defining a MSETG (CONSTANT) instead of a GLOBAL when possible can be vital information the compiler can use for optimization."@en ;
+           skos:definition "ZIL library function that defines an atom with value that will never be changed. The atom is accessed inside a ROUTINE with GVAL (or ,) just like a GLOBAL atom. Defining a MSETG (CONSTANT) instead of a GLOBAL when possible can be vital information the compiler can use for optimization."@en ;
            skos:editorialNote "MSETG means \"manifest set global,\" which is an alias for CONSTANT."@en ;
            skos:example """<MSETG MSG-CANT-DO-THAT \"You can't do that!\">
 ...
@@ -4272,9 +4272,9 @@ zilf:OBJECT rdf:type owl:NamedIndividual ,
 
 *  THINGS is an optional property.  This creates one or more simple “pseudo-objects”. Each object has three parts: a LIST of adjectives (FALSE if none), a LIST of nouns and the name of the action-routine to call when this object is accessed. In early Infocom games this property was called PSEUDO and had a slightly different syntax.
 
-*  ACTION is defined as (ACTION routine-name). This is the OBJECTs action-routine. For OBJECTs action-routines there is no argument. SIZE  Size of OBJECT (for inventory handling).
+*  ACTION is defined as (ACTION routine-name). This is the OBJECTs action-routine. For OBJECTs action-routines there is no argument.
 
-*  SiZE is the size of OBJECT (for inventory handling).
+*  SIZE is the size of OBJECT (for inventory handling).
 
 *  VALUE is the value of OBJECT (for scoring purposes).
 
@@ -4282,7 +4282,7 @@ zilf:OBJECT rdf:type owl:NamedIndividual ,
 
 *  CAPACITY is the capacity of the OBJECT if it is a container.
 
-*  CONTFCN is a routine that is called on the container when OBJECTs inside the container are handled (used raretly)."""@en ;
+*  CONTFCN is a routine that is called on the container when OBJECTs inside the container are handled (used rarely)."""@en ;
             skos:editorialNote "See Learning ZIL, Steve E. Meretzky and ZIL Course, Marc S. Blank for more on properties, flagbits and how to write and design games."@en ;
             skos:example """<OBJECT LAMP
   (IN LIVING-ROOM)
@@ -4541,7 +4541,7 @@ zilf:PICINF rdf:type owl:NamedIndividual ,
                     zilf:ZCodeBuiltIn ;
             skos:broader zilf:ZCodeBuiltIns ;
             skos:inScheme zilf:ZILF_Scheme ;
-            skos:definition "Z-code built-in function that Writes picture data from picture-number into table. Word 0 of table holds picture width and word 1 holds picture height. Then follows the picture data. If picture-number is 0, the number of available pictures is written into word 0 of table and release number of picture file is written into word 1."@en ;
+            skos:definition "Z-code built-in function that writes picture data from picture-number into table. Word 0 of table holds picture width and word 1 holds picture height. Then follows the picture data. If picture-number is 0, the number of available pictures is written into word 0 of table and release number of picture file is written into word 1."@en ;
             skos:editorialNote "ZILF currently supports PICINF in versions 6-. (Note: the ZILF Reference Guide example has a typo calling PICINFO instead of PICINF.)"@en ;
             skos:example """<GLOBAL MYPIC <ITABLE 2048 0>>
 <PICINF 1 ,MYPIC>  ;  Writes picture data into MYPIC"""@en ;
@@ -4940,7 +4940,7 @@ See APPLYTYPE, EVALTYPE and NEWTYPE."""@en ;
 <PRINTTYPE ROMAN FIX>
 <=? <PRINTTYPE ROMAN> <>>  ;  T
 #ROMAN 2020  ;  2020
-;  \"Change in ROMAN doesn’t affect ROMAN2\"
+;  \"Change in ROMAN doesn't affect ROMAN2\"
 
 #ROMAN2 2020  ;  MMXX
 <PRINTTYPE FIX ,ROMAN-PRINT>  ;  \"Works on built-in too!\"
@@ -5719,7 +5719,7 @@ Version 5 -,
 * Byte 5, Start position (in text) of first word
 * Byte 6-9, Second word"""@en ;
           skos:editorialNote "`<READ text parse>`  ;  Versions 1-3"@en ;
-          skos:example """; See The Inform Designer’s Manual (ch. §2.5, p. 44-46) for more details about READ.
+          skos:example """; See The Inform Designer's Manual (ch. §2.5, p. 44-46) for more details about READ.
 <GLOBAL READBUF <ITABLE BYTE 63>>
 <GLOBAL PARSEBUF <ITABLE BYTE 28>>
 <ROUTINE READ-TEST (\"AUX\" WORDS WLEN WSTART WEND)
@@ -5810,7 +5810,7 @@ zilf:RENTRY rdf:type owl:NamedIndividual ,
 <SETG ANSWER 42>
 <RENTRY ANSWER>
 <ENDPACKAGE>
-,ANSWER  ;  42 ;”Accessible without previous USE”"""@en ;
+,ANSWER  ;  42 ;\"Accessible without previous USE\""""@en ;
             skos:prefLabel "<RENTRY atoms ...>"@en .
 
 
@@ -6144,7 +6144,7 @@ The flags are:
 
 *  CLEAN-STACK?  which tells the compiler to generate extra code to remove unneeded values from the stack. Without it, the compiler will generate smaller code in some cases, at the risk of potentially causing stack overflow at runtime."""@en ;
                    skos:example "<ROUTINE-FLAGS CLEAN-STACK?>"@en ;
-           skos:editorialNote "Note: The ZILF Reference Guide example erroneously writes <FILE-FLAGS CLEAN-STACK?> instead of <ROUTINE-FLAGS CLEAN-STACK?> (corrected in this ontology's example)."@en ;
+           skos:editorialNote "The ZILF Reference Guide example erroneously writes <FILE-FLAGS CLEAN-STACK?> instead of <ROUTINE-FLAGS CLEAN-STACK?> (corrected in this ontology's example)."@en ;
                    skos:prefLabel "<ROUTINE-FLAGS CLEAN-STACK?>"@en .
 
 
@@ -6287,7 +6287,7 @@ zilf:SET rdf:type owl:NamedIndividual ,
                       zilf:ZCodeBuiltIns ;
          skos:inScheme zilf:ZILF_Scheme ;
            skos:related zilf:SETG ;
-         skos:definition """MDL built-in function that asigns a value to the local atom. It is possible to supply an environment for SET. See EVAL for more about the environment.
+         skos:definition """MDL built-in function that assigns a value to the local atom. It is possible to supply an environment for SET. See EVAL for more about the environment.
 
 Z-code built-in function that stores value in local variable name."""@en ;
          skos:editorialNote "ZILF supports SET in all versions."@en ;
@@ -6351,7 +6351,7 @@ zilf:SETG rdf:type owl:NamedIndividual ,
                        zilf:ZCodeBuiltIns ;
           skos:definition """MDL built-in function that assigns a value to the global atom. If an atom is already assigned a value, it is changed.
 
-Z-code built-in function that Store value in global variable name. The name variable must be declared with GLOBAL outside the ROUTINE."""@en ;
+Z-code built-in function that stores value in global variable name. The name variable must be declared with GLOBAL outside the ROUTINE."""@en ;
           skos:editorialNote "ZILF supports SETG in all versions."@en ;
           skos:example "MDL/Zapf: <SETG MYVAR 42>  ;  Store 42 in global atom MYVAR"@en ;
           skos:historyNote "Zapf syntax: SETG, Inform syntax: store"@en ;
@@ -6373,7 +6373,7 @@ zilf:SETG20 rdf:type owl:NamedIndividual ,
             skos:broader zilf:CoreFunctions ;
             skos:inScheme zilf:ZILF_Scheme ;
            skos:related zilf:SETG ;
-            skos:definition "ZIL library function that assigs a value to the global atom. If an atom is already assigned a value, it is changed. SETG20 is an alias for SETG."@en ;
+            skos:definition "ZIL library function that assigns a value to the global atom. If an atom is already assigned a value, it is changed. SETG20 is an alias for SETG."@en ;
             skos:example "<SETG20 MYVAR 42> ; Store 42 in global atom MYVAR"@en ;
            zilf:aliasOf zilf:SETG ;
             skos:prefLabel "<SETG20 atom value>"@en .
@@ -6533,7 +6533,7 @@ zilf:SUBSTRUC rdf:type owl:NamedIndividual ,
 
 Default value for rest is 0 and default value for amount is LENGTH – rest (in other words, copies from rest to end of structure-from).
 
-structure-from must be of PRIMTYPE LIST, VECTOR or STRING and structure-to must be of the same PRIMTYPE as struture-from and have enough room for the SUBSTRUC to fit.
+structure-from must be of PRIMTYPE LIST, VECTOR or STRING and structure-to must be of the same PRIMTYPE as structure-from and have enough room for the SUBSTRUC to fit.
 
 Also see BACK, LENGTH, NTH, PUT, REST and TOP."""@en ;
               skos:example """<SUBSTRUC \"ABCD\" 1 2>
@@ -6589,7 +6589,7 @@ The search-flags HAVE, MANY and TAKE define the following rules for the OBJECT:
 
 *  MANY indicates that is possible to use multiple OBJECTs with this verb.
 
-*  TAKE indicates that if the OBJECT is not in  the player’s inventory but takeble the parser attempts to take the OBJECT, an so called implicit take is performed, before
+*  TAKE indicates that if the OBJECT is not in  the player’s inventory but takeable the parser attempts to take the OBJECT, a so-called implicit take is performed, before
 continuing (the OBJECT is moved to the player’s inventory and the parser prints something like “[Taken.]”).
 
 The search-flags CARRIED, HELD, IN-ROOM and ON-GROUND can be seen as hints to the parser where to first look for the OBJECT. These flags define the scope for the search. Note that these flags are only hints to the parser and if the OBJECT is not in the defined scope the parser continues the search in the other scopes before it fails. The default value for scope is that all flags are set.
@@ -7776,7 +7776,7 @@ zilf:ZZSECTION rdf:type owl:NamedIndividual ,
            zilf:zapfSyntax "ADD"^^xsd:string ;
            zilf:informSyntax "add"^^xsd:string ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
-           skos:editorialNote "Note: The ZILF Reference Guide example erroneously prints 7 for <+ 2 3 4> instead of 9 (corrected in this ontology's example)."@en ;
+           skos:editorialNote "The ZILF Reference Guide example erroneously prints 7 for <+ 2 3 4> instead of 9 (corrected in this ontology's example)."@en ;
            skos:prefLabel "<+ numbers ...>"@en .
 
 
@@ -7979,7 +7979,7 @@ If no environment is supplied, the environment defaults to current scope. See EV
 <UNASSIGN X>
 <ASSIGNED? X>  ;  False
 <BOUND? X>  ;  True"""@en ;
-           skos:editorialNote "Note: The ZILF Reference Guide example erroneously calls GBOUND?, GUNASSIGN, and GASSIGNED? instead of BOUND?, UNASSIGN, and ASSIGNED? (corrected in this ontology's example)."@en ;
+           skos:editorialNote "The ZILF Reference Guide example erroneously calls GBOUND?, GUNASSIGN, and GASSIGNED? instead of BOUND?, UNASSIGN, and ASSIGNED? (corrected in this ontology's example)."@en ;
                                  skos:prefLabel "<BOUND? atom [environment]>"@en .
 
 
@@ -8135,7 +8135,7 @@ If no environment is supplied, the environment defaults to current scope. See EV
                              skos:broader zilf:ZCodeBuiltIns ;
                              skos:inScheme zilf:ZILF_Scheme ;
            skos:related <http://example.org/zilf/0?> ;
-                             skos:definition "Z-code built-in predicate that tests is expression evaluates to false."@en ;
+                             skos:definition "Z-code built-in predicate that tests if expression evaluates to false."@en ;
                              skos:editorialNote "ZILF supports F? in all versions."@en ;
                              skos:example """<F? <=? 1 1>>  ;  False
 <F? <=? 1 2>>  ;  True"""@en ;
@@ -8542,7 +8542,7 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
            skos:example """<N=? 1 1>  ;  FALSE
 <N=? 1 2>  ;  TRUE"""@en ;
            zilf:minZMachineVersion "1"^^xsd:integer ;
-           skos:editorialNote "Note: The ZILF Reference Guide MDL example erroneously states <N=? .X 1> returns True when X is 1; N=? returns FALSE for equal values."@en ;
+           skos:editorialNote "The ZILF Reference Guide MDL example erroneously states <N=? .X 1> returns True when X is 1; N=? returns FALSE for equal values."@en ;
            skos:prefLabel "<N=? value1 value2>"@en .
 
 
@@ -8621,7 +8621,7 @@ In version 5, 7 and 8 the rec-spec describes the field where bit 7 is set for wo
                                        skos:broader zilf:CoreFunctions ;
                                        skos:inScheme zilf:ZILF_Scheme ;
            skos:related zilf:PropFlags ;
-                                       skos:definition """Belonging to the ZIL library, each of the objects is an atom naming a flag, as seen in the (FLAGS ...) clause of an OBJECTdefinition.
+                                       skos:definition """Belonging to the ZIL library, each of the objects is an atom naming a flag, as seen in the (FLAGS ...) clause of an OBJECT definition.
 
 The only ordering allowed is LAST, which causes the named flags to be added to the list of “flags requiring high numbers”, which are assigned the highest flag numbers so they may be distinguished from zero. Flags mentioned in the (FIND ...) clause of SYNTAX definitions are already added to this list by default."""@en ;
                                        skos:prefLabel "<ORDER-FLAGS? LAST objects ...>"@en .
@@ -8701,7 +8701,7 @@ By default, if ORDER-TREE? is not used, the order is the same as REVERSE-DEFINED
            skos:related <http://example.org/zilf/EMPTY?> ,
                         <http://example.org/zilf/LENGTH?> ,
                         zilf:LENGTH ;
-                                      skos:definition """MDL bulit-in predicate that returns true if value is of a structured TYPE. The structured TYPEs are:
+                                      skos:definition """MDL built-in predicate that returns true if value is of a structured TYPE. The structured TYPEs are:
 
 *  CHANNEL
 
@@ -8744,7 +8744,7 @@ By default, if ORDER-TREE? is not used, the order is the same as REVERSE-DEFINED
 
 *  NONE doesn't suppress any warnings.
 
-*  codes suppresses listet warning codes."""@en ;
+*  codes suppresses listed warning codes."""@en ;
                                              skos:example """;  \"Examples must be compiled with -w, otherwise warnings is always suppressed.\"
 
 ;  \"Compiles with warnings\"
@@ -8804,7 +8804,7 @@ By default, if ORDER-TREE? is not used, the order is the same as REVERSE-DEFINED
                                       skos:broader zilf:CoreFunctions ;
                                       skos:inScheme zilf:ZILF_Scheme ;
            skos:related <http://example.org/zilf/TYPE?> ;
-                                      skos:definition "MDL build-in function that returns the TYPE if the atom is a valid name of a TYPE (the atom name is in ALLTYPES), otherwise FALSE."@en ;
+                                      skos:definition "MDL built-in function that returns the TYPE if the atom is a valid name of a TYPE (the atom name is in ALLTYPES), otherwise FALSE."@en ;
                                       skos:example """<VALID-TYPE? VECTOR>  ;  VECTOR
 <VALID-TYPE? FOO>  ;  #FALSE
 <NEWTYPE FOO FIX>
@@ -8861,7 +8861,7 @@ Valid version-spec values:
 <GLOBAL X 5>
 <ROUTINE GO () <TELL N .X>>
 
-;\"Don’t compile with error [ZIL0204]\"
+;\"Don't compile with error [ZIL0204]\"
 <WARN-AS-ERROR? T>
 <GLOBAL X 5>
 <ROUTINE GO () <TELL N .X>>"""@en ;

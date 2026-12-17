@@ -11,12 +11,16 @@ Compiler-reserved constants, global variables (GVALs), local variables (LVALs), 
 
 GVAL table used to define custom search flags in Version 6 new parser games.
 
+**See Also:** `FlagADJACENT`, `FlagALL`, `FlagEVERYWHERE`, `FlagMOBY`, `FlagOFFGROUND`, `FlagPOCKETS`, `FlagROOM`, `NewParserArchitecture`
+
 ---
 
 ### ResActions
 **Usage:** `ACTIONS`
 
 Reserved GVAL pointing to the compiler-generated table of verb action-routine packed addresses.
+
+**See Also:** `TableActions`
 
 ---
 
@@ -43,6 +47,8 @@ Reserved GVAL (default: <> in V3-4, T in V5-) controlling whether <RETURN value>
 
 > **Note:** The ZILF Reference Guide uses DO-FUNNY-RETURNS? in Appendix C, DO-FUNNY-RETURN? in the PROG/REPEAT descriptions, and FUNNY-RETURN? in PROG/REPEAT code examples.
 
+**See Also:** `PROG`, `REPEAT`, `RETURN`
+
 ---
 
 ### ResFalseValue
@@ -63,6 +69,8 @@ Reserved CONSTANT (default: 2) returned by RFATAL.
 **Usage:** `GLOBAL-VARS-TABLE`
 
 Compiler-generated table used when FUNNY-GLOBALS? (or DEFINE-GLOBALS) is enabled to store global variables beyond the Z-machine's 240-global limit.
+
+**See Also:** `FUNNY-GLOBALS?`
 
 ---
 
@@ -92,6 +100,8 @@ Reserved CONSTANT automatically set by the compiler to the object number of the 
 
 Compiler-generated CONSTANT table created when LONG-WORDS? is enabled, mapping truncated vocabulary word pointers (exceeding 6 Z-chars in V3 or 9 in V4+) to their full printed strings.
 
+**See Also:** `LONG-WORDS?`
+
 ---
 
 ### ResMdlZil
@@ -104,7 +114,11 @@ FILE-FLAGS flag instructing ZILF to treat top-level SETG as GLOBAL and DEFINE as
 ### ResNewParser
 **Usage:** `NEW-PARSER?`
 
+**Z-Machine Version:** 6 (primarily V6 YZIP; also usable in V3 with 4-byte lexical words)
+
 Reserved GVAL (undefined by default); set via <SETG NEW-PARSER? T> to enable the Version 6 new parser vocabulary/syntax format.
+
+**See Also:** `NewParserArchitecture`
 
 ---
 
@@ -134,12 +148,16 @@ Predefined OBLIST storing external package OBLISTs created by PACKAGE and DEFINI
 
 Reserved GVAL pointing to the compiler-generated table of verb preaction-routine packed addresses.
 
+**See Also:** `TablePreactions`
+
 ---
 
 ### ResPrepositions
 **Usage:** `PREPOSITIONS`
 
 Compiler-defined constant pointing to the preposition lookup table (mapping vocabulary addresses to preposition numbers).
+
+**See Also:** `TablePrepositions`
 
 ---
 
@@ -181,6 +199,8 @@ Predefined OBLIST (<2 .OBLIST> by default, returned by <ROOT>) containing all bu
 ### ResSentenceEnds
 **Usage:** `SENTENCE-ENDS?`
 
+**Z-Machine Version:** 6+
+
 Reserved FILE-FLAG (Version 6) instructing the compiler to treat two spaces after a period or question mark as a sentence end in TELL.
 
 ---
@@ -190,10 +210,14 @@ Reserved FILE-FLAG (Version 6) instructing the compiler to treat two spaces afte
 
 Reserved GVAL pointing to the compiler-generated table of verb syntax pointers.
 
+**See Also:** `TableVerbs`
+
 ---
 
 ### ResZapToSourceDirectory
 **Usage:** `ZAP-TO-SOURCE-DIRECTORY?`
+
+**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)
 
 FILE-FLAGS flag from historical ZILCH controlling output directory placement; ignored by ZILF.
 
