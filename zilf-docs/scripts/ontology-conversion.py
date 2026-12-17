@@ -42,9 +42,120 @@ def get_local_name(uri):
     return str(uri).split("/")[-1]
 
 
-def get_related_names(graph, subject, predicate):
-    """Returns sorted local names for object-property targets."""
-    return sorted({get_local_name(obj) for obj in graph.objects(subject, predicate)})
+def get_related_uris(graph, subject, predicate):
+    """Returns target URIs deterministically sorted by local name."""
+    targets = list(set(graph.objects(subject, predicate)))
+    targets.sort(key=get_local_name)
+    return targets
+
+
+def github_slug(heading_text):
+    """Converts a Markdown heading into a GitHub-flavored Markdown anchor slug."""
+    slug = heading_text.strip().lower()
+    slug = re.sub(r"[^a-z0-9 _-]", "", slug)
+    slug = slug.replace(" ", "-")
+    return slug
+
+
+def build_link_map(g):
+    """Maps every concept and section container URI to its list of (filename, anchor) targets."""
+    link_map = {}
+
+    def register(uri, filename, anchor):
+        link_map.setdefault(uri, [])
+        entry = (filename, anchor)
+        if entry not in link_map[uri]:
+            link_map[uri].append(entry)
+
+    # Register top-level pages and sub-containers
+    container_targets = {
+        ZILF.LanguageFundamentals: ("language-fundamentals.md", ""),
+        ZILF.DataTypes: ("language-fundamentals.md", github_slug("Data Types")),
+        ZILF.LexicalAndEvaluationRules: ("language-fundamentals.md", github_slug("Lexical and Evaluation Rules")),
+        ZILF.CoreFunctions: ("core-functions.md", ""),
+        ZILF.ZCodeBuiltIns: ("z-code-built-ins.md", ""),
+        ZILF.ObjectSystem: ("object-system.md", ""),
+        ZILF.ObjectProperties: ("object-system.md", github_slug("Object Properties")),
+        ZILF.PropFlags: ("object-system.md", github_slug("Flags")),
+        ZILF.SpecialLocations: ("object-system.md", github_slug("Special Object Locations")),
+        ZILF.ActionArguments: ("object-system.md", github_slug("Room & Description Action Arguments")),
+        ZILF.ParserSystem: ("parser-system.md", ""),
+        ZILF.SyntaxFlags: ("parser-system.md", github_slug("Syntax Search & Scope Flags")),
+        ZILF.PartOfSpeechConstants: ("parser-system.md", github_slug("Part-of-Speech Constants (P1?* & PS?*)")),
+        ZILF.NewParserPartsOfSpeech: ("parser-system.md", github_slug("Version 6 New Parser Parts of Speech")),
+        ZILF.NewParserWordFlags: ("parser-system.md", github_slug("Version 6 New Parser Word Flags")),
+        ZILF.ParserTables: ("parser-system.md", github_slug("Appendix D: Internal Parser Tables & New Parser")),
+        ZILF.ZMachineOpcodes: ("z-machine-opcodes.md", ""),
+        ZILF.HeaderFields: ("header-fields.md", ""),
+        ZILF.OrdinaryHeaderFields: ("header-fields.md", github_slug("Ordinary Header Fields")),
+        ZILF.ExtendedHeaderFields: ("header-fields.md", github_slug("Extended Header Fields")),
+        ZILF.ReservedSymbols: ("reserved-symbols.md", ""),
+    }
+
+    for uri, (fname, anchor) in container_targets.items():
+        register(uri, fname, anchor)
+
+    # Register individual concepts in canonical page order
+    page_groups = [
+        ("language-fundamentals.md", get_sorted_children(g, ZILF.DataTypes)),
+        ("language-fundamentals.md", get_sorted_children(g, ZILF.LexicalAndEvaluationRules)),
+        ("core-functions.md", get_sorted_children(g, ZILF.CoreFunctions)),
+        ("z-code-built-ins.md", get_sorted_children(g, ZILF.ZCodeBuiltIns)),
+        ("object-system.md", get_sorted_children(
+            g, ZILF.ObjectSystem, exclude=[ZILF.ObjectProperties, ZILF.SpecialLocations, ZILF.ActionArguments]
+        )),
+        ("object-system.md", get_sorted_children(g, ZILF.ObjectProperties, exclude=[ZILF.PropFlags])),
+        ("object-system.md", get_sorted_children(g, ZILF.PropFlags)),
+        ("object-system.md", get_sorted_children(g, ZILF.SpecialLocations)),
+        ("object-system.md", get_sorted_children(g, ZILF.ActionArguments)),
+        ("parser-system.md", get_sorted_children(
+            g,
+            ZILF.ParserSystem,
+            exclude=[
+                ZILF.SyntaxFlags,
+                ZILF.PartOfSpeechConstants,
+                ZILF.NewParserPartsOfSpeech,
+                ZILF.NewParserWordFlags,
+                ZILF.ParserTables,
+            ],
+        )),
+        ("parser-system.md", get_sorted_children(g, ZILF.SyntaxFlags)),
+        ("parser-system.md", get_sorted_children(g, ZILF.PartOfSpeechConstants)),
+        ("parser-system.md", get_sorted_children(g, ZILF.NewParserPartsOfSpeech)),
+        ("parser-system.md", get_sorted_children(g, ZILF.NewParserWordFlags)),
+        ("parser-system.md", get_sorted_children(g, ZILF.ParserTables)),
+        ("z-machine-opcodes.md", get_sorted_children(g, ZILF.ZMachineOpcodes)),
+        ("header-fields.md", get_sorted_children(g, ZILF.OrdinaryHeaderFields)),
+        ("header-fields.md", get_sorted_children(g, ZILF.ExtendedHeaderFields)),
+        ("reserved-symbols.md", get_sorted_children(g, ZILF.ReservedSymbols)),
+    ]
+
+    for fname, subjects in page_groups:
+        for subj in subjects:
+            register(subj, fname, github_slug(get_local_name(subj)))
+
+    return link_map
+
+
+def format_concept_link(uri, current_file, link_map):
+    """Formats a concept URI as a clickable Markdown link, preferring same-page anchors."""
+    name = get_local_name(uri)
+    targets = link_map.get(uri)
+    if not targets:
+        return f"`{name}`"
+
+    # Prefer an anchor on the current page if the concept is listed here
+    for fname, anchor in targets:
+        if fname == current_file:
+            if anchor:
+                return f"[`{name}`](#{anchor})"
+            return f"[`{name}`](./{fname})"
+
+    # Otherwise link to the primary page for the concept
+    fname, anchor = targets[0]
+    if anchor:
+        return f"[`{name}`](./{fname}#{anchor})"
+    return f"[`{name}`](./{fname})"
 
 
 def format_example(example_str):
@@ -130,16 +241,25 @@ def format_blockquote(prefix, text):
 
 
 def format_zmachine_version(g, subj):
-    """Builds a human-readable Z-machine version string from ontology properties."""
+    """Builds a uniform, human-readable Z-machine version string from ontology properties."""
     version_range = get_literal(g, subj, ZILF.zMachineVersionRange)
     if version_range:
-        return version_range
+        vr = version_range.strip()
+        # Normalize bare shorthand ranges for uniform phrasing across all pages
+        if re.fullmatch(r"\d+\+", vr):
+            return "All versions (1+)" if vr == "1+" else f"Versions {vr}"
+        if re.fullmatch(r"\d+-\d+", vr):
+            return f"Versions {vr}"
+        m_only = re.fullmatch(r"(\d+)\s+only", vr, flags=re.IGNORECASE)
+        if m_only:
+            return f"Version {m_only.group(1)} only"
+        return vr
 
     min_v = get_literal(g, subj, ZILF.minZMachineVersion)
     max_v = get_literal(g, subj, ZILF.maxZMachineVersion)
 
     if min_v and max_v:
-        return f"Version {min_v}" if min_v == max_v else f"Versions {min_v}-{max_v}"
+        return f"Version {min_v} only" if min_v == max_v else f"Versions {min_v}-{max_v}"
     if min_v:
         return "All versions (1+)" if min_v == "1" else f"Versions {min_v}+"
     if max_v:
@@ -163,7 +283,7 @@ def get_sorted_children(g, parent, exclude=None):
     return subjects
 
 
-def append_concept_documentation(g, subj, lines):
+def append_concept_documentation(g, subj, lines, current_file, link_map):
     """Helper to append standard and extended OWL/SKOS documentation fields."""
     name = get_local_name(subj)
     usage = get_literal(g, subj, SKOS.prefLabel)
@@ -179,8 +299,9 @@ def append_concept_documentation(g, subj, lines):
     zapf_syntax = get_literal(g, subj, ZILF.zapfSyntax)
     inform_syntax = get_literal(g, subj, ZILF.informSyntax)
     zilf_ignored = get_literal(g, subj, ZILF.zilfIgnored)
-    aliases = get_related_names(g, subj, ZILF.aliasOf)
-    related = [r for r in get_related_names(g, subj, SKOS.related) if r not in aliases]
+    alias_uris = get_related_uris(g, subj, ZILF.aliasOf)
+    alias_set = set(alias_uris)
+    related_uris = [u for u in get_related_uris(g, subj, SKOS.related) if u not in alias_set]
 
     lines.append(f"\n### {name}")
 
@@ -218,9 +339,9 @@ def append_concept_documentation(g, subj, lines):
             "**Compatibility:** Ignored by ZILF (recognized for legacy Infocom/MDL compatibility only)\n"
         )
 
-    if aliases:
-        alias_list = ", ".join(f"`{a}`" for a in aliases)
-        lines.append(f"**Alias of:** {alias_list}\n")
+    if alias_uris:
+        alias_links = ", ".join(format_concept_link(u, current_file, link_map) for u in alias_uris)
+        lines.append(f"**Alias of:** {alias_links}\n")
 
     if definition:
         lines.append(f"{definition}\n")
@@ -239,9 +360,9 @@ def append_concept_documentation(g, subj, lines):
         if not is_redundant_asm:
             lines.append(f"**History:** {history}\n")
 
-    if related:
-        related_list = ", ".join(f"`{r}`" for r in related)
-        lines.append(f"**See Also:** {related_list}\n")
+    if related_uris:
+        related_links = ", ".join(format_concept_link(u, current_file, link_map) for u in related_uris)
+        lines.append(f"**See Also:** {related_links}\n")
 
     lines.append("---")
 
@@ -278,8 +399,9 @@ included in the section entitled "GNU Free Documentation License".
     write_file("index.md", content)
 
 
-def generate_language_fundamentals(g):
+def generate_language_fundamentals(g, link_map):
     """Generates language-fundamentals.md (DataTypes and LexicalAndEvaluationRules)."""
+    filename = "language-fundamentals.md"
     lines = [
         "[← Back to Main Index](./index.md)",
         "",
@@ -298,7 +420,7 @@ def generate_language_fundamentals(g):
         if dt_def:
             lines.append(f"*{dt_def}*")
         for dt in data_types:
-            append_concept_documentation(g, dt, lines)
+            append_concept_documentation(g, dt, lines, filename, link_map)
 
     # 2. Lexical and Evaluation Rules
     lex_rules = get_sorted_children(g, ZILF.LexicalAndEvaluationRules)
@@ -308,31 +430,34 @@ def generate_language_fundamentals(g):
         if lr_def:
             lines.append(f"*{lr_def}*")
         for lr in lex_rules:
-            append_concept_documentation(g, lr, lines)
+            append_concept_documentation(g, lr, lines, filename, link_map)
 
-    write_file("language-fundamentals.md", "\n".join(lines))
+    write_file(filename, "\n".join(lines))
 
 
-def generate_core_functions(g):
+def generate_core_functions(g, link_map):
     """Generates core-functions.md."""
+    filename = "core-functions.md"
     lines = ["[← Back to Main Index](./index.md)", "", "# Core Functions", "---"]
     for subj in get_sorted_children(g, ZILF.CoreFunctions):
-        append_concept_documentation(g, subj, lines)
+        append_concept_documentation(g, subj, lines, filename, link_map)
 
-    write_file("core-functions.md", "\n".join(lines))
+    write_file(filename, "\n".join(lines))
 
 
-def generate_z_code_built_ins(g):
+def generate_z_code_built_ins(g, link_map):
     """Generates z-code-built-ins.md for ROUTINE instructions."""
+    filename = "z-code-built-ins.md"
     lines = ["[← Back to Main Index](./index.md)", "", "# Z-Code Built-ins", "---"]
     for subj in get_sorted_children(g, ZILF.ZCodeBuiltIns):
-        append_concept_documentation(g, subj, lines)
+        append_concept_documentation(g, subj, lines, filename, link_map)
 
-    write_file("z-code-built-ins.md", "\n".join(lines))
+    write_file(filename, "\n".join(lines))
 
 
-def generate_object_system(g):
+def generate_object_system(g, link_map):
     """Generates object-system.md."""
+    filename = "object-system.md"
     lines = [
         "[← Back to Main Index](./index.md)",
         "",
@@ -350,12 +475,12 @@ def generate_object_system(g):
         ZILF.ObjectSystem,
         exclude=[ZILF.ObjectProperties, ZILF.SpecialLocations, ZILF.ActionArguments],
     ):
-        append_concept_documentation(g, ent, lines)
+        append_concept_documentation(g, ent, lines, filename, link_map)
 
     # 2. Properties
     lines.append("\n## Object Properties")
     for p in get_sorted_children(g, ZILF.ObjectProperties, exclude=[ZILF.PropFlags]):
-        append_concept_documentation(g, p, lines)
+        append_concept_documentation(g, p, lines, filename, link_map)
 
     # 3. Flags
     lines.append("\n## Flags")
@@ -363,7 +488,7 @@ def generate_object_system(g):
     if flags_def:
         lines.append(f"*{flags_def}*")
     for f in get_sorted_children(g, ZILF.PropFlags):
-        append_concept_documentation(g, f, lines)
+        append_concept_documentation(g, f, lines, filename, link_map)
 
     # 4. Special Object Locations
     special_locs = get_sorted_children(g, ZILF.SpecialLocations)
@@ -373,7 +498,7 @@ def generate_object_system(g):
         if sl_def:
             lines.append(f"*{sl_def}*")
         for loc in special_locs:
-            append_concept_documentation(g, loc, lines)
+            append_concept_documentation(g, loc, lines, filename, link_map)
 
     # 5. Room & Description Action Arguments
     action_args = get_sorted_children(g, ZILF.ActionArguments)
@@ -383,15 +508,16 @@ def generate_object_system(g):
         if aa_def:
             lines.append(f"*{aa_def}*")
         for arg in action_args:
-            append_concept_documentation(g, arg, lines)
+            append_concept_documentation(g, arg, lines, filename, link_map)
 
-    write_file("object-system.md", "\n".join(lines))
+    write_file(filename, "\n".join(lines))
 
 
-def generate_parser_system(g):
+def generate_parser_system(g, link_map):
     """Generates parser-system.md including SyntaxFlags, PartOfSpeechConstants,
     Version 6 New Parser Parts of Speech & Word Flags, and Appendix D ParserTables.
     """
+    filename = "parser-system.md"
     lines = ["[← Back to Main Index](./index.md)", "", "# Parser System", "---"]
 
     # 1. Parser Directives (ADD-WORD, BUZZ, DIRECTIONS, SYNONYM, SYNTAX, VOC, etc.)
@@ -406,7 +532,7 @@ def generate_parser_system(g):
             ZILF.ParserTables,
         ],
     ):
-        append_concept_documentation(g, c, lines)
+        append_concept_documentation(g, c, lines, filename, link_map)
 
     # 2. Syntax Search & Scope Flags (Classic + Version 6 New Parser)
     syntax_flags = get_sorted_children(g, ZILF.SyntaxFlags)
@@ -416,7 +542,7 @@ def generate_parser_system(g):
         if sf_def:
             lines.append(f"*{sf_def}*")
         for sf in syntax_flags:
-            append_concept_documentation(g, sf, lines)
+            append_concept_documentation(g, sf, lines, filename, link_map)
 
     # 3. Part-of-Speech Constants (P1?* & PS?*)
     pos_consts = get_sorted_children(g, ZILF.PartOfSpeechConstants)
@@ -426,7 +552,7 @@ def generate_parser_system(g):
         if pos_def:
             lines.append(f"*{pos_def}*")
         for pc in pos_consts:
-            append_concept_documentation(g, pc, lines)
+            append_concept_documentation(g, pc, lines, filename, link_map)
 
     # 4. Version 6 New Parser Parts of Speech
     np_pos = get_sorted_children(g, ZILF.NewParserPartsOfSpeech)
@@ -436,7 +562,7 @@ def generate_parser_system(g):
         if np_pos_def:
             lines.append(f"*{np_pos_def}*")
         for pos in np_pos:
-            append_concept_documentation(g, pos, lines)
+            append_concept_documentation(g, pos, lines, filename, link_map)
 
     # 5. Version 6 New Parser Word Flags
     np_wflags = get_sorted_children(g, ZILF.NewParserWordFlags)
@@ -446,7 +572,7 @@ def generate_parser_system(g):
         if np_wf_def:
             lines.append(f"*{np_wf_def}*")
         for wf in np_wflags:
-            append_concept_documentation(g, wf, lines)
+            append_concept_documentation(g, wf, lines, filename, link_map)
 
     # 6. Appendix D: Internal Parser Tables & New Parser
     parser_tables = get_sorted_children(g, ZILF.ParserTables)
@@ -456,13 +582,14 @@ def generate_parser_system(g):
         if pt_def:
             lines.append(f"*{pt_def}*")
         for pt in parser_tables:
-            append_concept_documentation(g, pt, lines)
+            append_concept_documentation(g, pt, lines, filename, link_map)
 
-    write_file("parser-system.md", "\n".join(lines))
+    write_file(filename, "\n".join(lines))
 
 
-def generate_z_machine_opcodes(g):
+def generate_z_machine_opcodes(g, link_map):
     """Generates z-machine-opcodes.md (Appendix A)."""
+    filename = "z-machine-opcodes.md"
     lines = [
         "[← Back to Main Index](./index.md)",
         "",
@@ -473,13 +600,14 @@ def generate_z_machine_opcodes(g):
         "---",
     ]
     for op in get_sorted_children(g, ZILF.ZMachineOpcodes):
-        append_concept_documentation(g, op, lines)
+        append_concept_documentation(g, op, lines, filename, link_map)
 
-    write_file("z-machine-opcodes.md", "\n".join(lines))
+    write_file(filename, "\n".join(lines))
 
 
-def generate_header_fields(g):
+def generate_header_fields(g, link_map):
     """Generates header-fields.md (Appendix B: Ordinary & Extended Header Fields)."""
+    filename = "header-fields.md"
     lines = [
         "[← Back to Main Index](./index.md)",
         "",
@@ -498,7 +626,7 @@ def generate_header_fields(g):
         if ord_def:
             lines.append(f"*{ord_def}*")
         for field in ordinary:
-            append_concept_documentation(g, field, lines)
+            append_concept_documentation(g, field, lines, filename, link_map)
 
     # 2. Extended Header Fields
     extended = get_sorted_children(g, ZILF.ExtendedHeaderFields)
@@ -508,13 +636,14 @@ def generate_header_fields(g):
         if ext_def:
             lines.append(f"*{ext_def}*")
         for field in extended:
-            append_concept_documentation(g, field, lines)
+            append_concept_documentation(g, field, lines, filename, link_map)
 
-    write_file("header-fields.md", "\n".join(lines))
+    write_file(filename, "\n".join(lines))
 
 
-def generate_reserved_symbols(g):
+def generate_reserved_symbols(g, link_map):
     """Generates reserved-symbols.md (Appendix C)."""
+    filename = "reserved-symbols.md"
     lines = [
         "[← Back to Main Index](./index.md)",
         "",
@@ -525,9 +654,9 @@ def generate_reserved_symbols(g):
         "---",
     ]
     for sym in get_sorted_children(g, ZILF.ReservedSymbols):
-        append_concept_documentation(g, sym, lines)
+        append_concept_documentation(g, sym, lines, filename, link_map)
 
-    write_file("reserved-symbols.md", "\n".join(lines))
+    write_file(filename, "\n".join(lines))
 
 
 def generate_cookbook(g):
@@ -612,15 +741,16 @@ def main():
         return
 
     g = load_ontology()
+    link_map = build_link_map(g)
     generate_index_md()
-    generate_language_fundamentals(g)
-    generate_core_functions(g)
-    generate_z_code_built_ins(g)
-    generate_object_system(g)
-    generate_parser_system(g)
-    generate_z_machine_opcodes(g)
-    generate_header_fields(g)
-    generate_reserved_symbols(g)
+    generate_language_fundamentals(g, link_map)
+    generate_core_functions(g, link_map)
+    generate_z_code_built_ins(g, link_map)
+    generate_object_system(g, link_map)
+    generate_parser_system(g, link_map)
+    generate_z_machine_opcodes(g, link_map)
+    generate_header_fields(g, link_map)
+    generate_reserved_symbols(g, link_map)
     generate_cookbook(g)
     print("\nZILF documentation generation complete!")
 
